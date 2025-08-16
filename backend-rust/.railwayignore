@@ -1,0 +1,9 @@
+target/
+*.md
+.git/
+.DS_Store
+.env
+.env.local
+.env.production
+test_integration.rs
+*.log

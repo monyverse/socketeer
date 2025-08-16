@@ -1,0 +1,26 @@
+name: orbitex-backend
+services:
+- name: backend
+  source_dir: /
+  github:
+    repo: your-username/OrbitexExchange
+    branch: main
+  dockerfile_path: /Dockerfile
+  http_port: 3000
+  instance_count: 1
+  instance_size_slug: basic-xxs
+  routes:
+  - path: /
+  envs:
+  - key: RUST_LOG
+    value: info
+  - key: PORT
+    value: "3000"
+  - key: DATABASE_URL
+    value: ${DATABASE_URL}
+  - key: REDIS_URL
+    value: ${REDIS_URL}
+  - key: RABBITMQ_URL
+    value: ${RABBITMQ_URL}
+  - key: JWT_SECRET
+    value: ${JWT_SECRET}

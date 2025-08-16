@@ -1,0 +1,205 @@
+[package]
+name = "orbitex-backend"
+version = "0.1.0"
+edition = "2021"
+authors = ["Orbitex Team"]
+description = "High-Frequency Trading Cryptocurrency Exchange Backend"
+
+[dependencies]
+# Core async runtime
+tokio = { version = "1.35", features = ["full"] }
+tokio-util = { version = "0.7", features = ["codec"] }
+
+# Web framework for API
+axum = { version = "0.7", features = ["macros", "ws"] }
+tower = { version = "0.4", features = ["timeout", "limit"] }
+tower-http = { version = "0.5", features = ["cors", "trace", "compression-full"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Decimal arithmetic for financial calculations
+rust_decimal = { version = "1.32", features = ["serde"] }
+
+# Database
+sqlx = { version = "0.7", features = ["runtime-tokio-rustls", "postgres", "mysql", "chrono", "uuid", "json"] }
+redis = { version = "0.24", features = ["tokio-comp", "connection-manager"] }
+
+# Authentication & Security
+jsonwebtoken = "9.2"
+argon2 = "0.5"
+rand = "0.8"
+uuid = { version = "1.6", features = ["v4", "serde"] }
+
+# Cryptography
+sha2 = "0.10"
+hmac = "0.12"
+hex = "0.4"
+
+# High-performance data structures
+dashmap = "5.5"
+crossbeam = "0.8"
+parking_lot = "0.12"
+
+# Message queuing and async communication
+lapin = "3.0"
+futures = "0.3"
+async-channel = "2.1"
+
+# Logging and monitoring
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+metrics = "0.21"
+metrics-exporter-prometheus = "0.12"
+
+# Configuration
+config = "0.14"
+dotenv = "0.15"
+
+# Time handling
+chrono = { version = "0.4", features = ["serde"] }
+time = "0.3"
+
+# Validation
+validator = { version = "0.16", features = ["derive"] }
+
+# HTTP client
+reqwest = { version = "0.11", features = ["json", "rustls-tls"] }
+
+# WebSocket support
+tokio-tungstenite = "0.21"
+futures-util = "0.3"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Async traits
+async-trait = "0.1"
+
+# Phase 3E: Integration and Enhancement Dependencies
+# Service integration
+# reqwest already defined above
+
+# Risk management and analytics
+statrs = "0.16"
+num-traits = "0.2"
+
+# Compliance and reporting
+csv = "1.3"
+# xlsxwriter = "0.4"  # Commented out due to compilation issues
+
+# Advanced blockchain features
+web3 = "0.19"
+ethers = "2.0"
+secp256k1 = "0.28"
+
+# Smart contract deployment
+# solana-client = "1.17"  # Commented out due to dependency conflicts
+# solana-sdk = "1.17"     # Commented out due to dependency conflicts
+
+# Real-time monitoring
+websocket = "0.26"
+tungstenite = "0.20"
+
+# Advanced cryptography
+aes-gcm = "0.10"
+chacha20poly1305 = "0.10"
+
+# Data validation and sanitization
+sanitize-filename = "0.6"
+url = "2.4"
+
+# Advanced time handling
+chrono-tz = "0.8"
+
+# Configuration validation
+figment = "0.10"
+
+# Phase 3F: Production Deployment Dependencies
+# Testing
+tokio-test = "0.4"
+mockall = "0.12"
+wiremock = "0.5"
+testcontainers = "0.15"
+
+# Load testing
+criterion = { version = "0.5", features = ["html_reports"] }
+wrk = "0.1"
+
+# Monitoring and observability
+opentelemetry = "0.20"
+opentelemetry-jaeger = "0.19"
+tracing-opentelemetry = "0.21"
+prometheus = "0.13"
+prometheus_exporter = "0.8"
+
+# Health checks
+health = "0.2"
+# health_check = "0.1"  # Commented out - version not available
+
+# Deployment and configuration
+serde_yaml = "0.9"
+toml = "0.8"
+# dotenv already defined above
+
+# Database migrations
+sqlx-cli = "0.7"
+
+# Docker support
+# docker = "0.3"  # Commented out - version not available
+
+# Kubernetes support
+# k8s-openapi = "0.20"  # Commented out - requires feature flags
+# kube = "0.88"         # Commented out - requires feature flags
+
+# Backup and recovery
+tar = "0.4"
+flate2 = "1.0"
+walkdir = "2.4"
+
+# Phase 2: Infrastructure Upgrade Dependencies
+# Geographic routing (commented out due to serialization issues)
+# geo = "0.27"
+
+# Consensus and clustering (using available crates)
+# raft = "0.7"  # Commented out - not available
+# raft-rs = "0.7"  # Commented out - not available
+
+# Hardware acceleration (optional features)
+# cuda-runtime-sys = "0.3"  # Uncomment when CUDA is available
+# dpdk-rs = "0.1"          # Uncomment when DPDK is available
+
+# Advanced networking
+socket2 = "0.5"
+net2 = "0.2"
+
+# Performance monitoring (commented out due to dependency conflicts)
+# perf-event = "0.1"
+# perf-event-open = "0.1"
+
+# Memory management
+jemallocator = "0.5"
+
+# Development dependencies
+[dev-dependencies]
+tokio-test = "0.4"
+mockall = "0.12"
+testcontainers = "0.15"
+
+[workspace]
+members = [
+    "matching-engine"
+]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+opt-level = 0
+debug = true
