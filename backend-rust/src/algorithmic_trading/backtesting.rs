@@ -1,6 +1,7 @@
 use super::*;
 use crate::models::{Order, OrderSide, OrderType, OrderState};
 use rust_decimal::Decimal;
+use rust_decimal::prelude::{FromPrimitive, ToPrimitive};
 
 /// Backtest Configuration
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -184,6 +185,7 @@ impl BacktestingEngine {
             side: match signal.signal_type {
                 SignalType::Buy => OrderSide::Buy,
                 SignalType::Sell => OrderSide::Sell,
+                SignalType::Hold => return Ok(None), // Skip hold signals
             },
             quantity: position_size,
             price: execution_price,
@@ -253,6 +255,7 @@ impl BacktestingEngine {
         let slippage_multiplier = match signal_type {
             SignalType::Buy => 1.0 + self.config.slippage / 100.0,
             SignalType::Sell => 1.0 - self.config.slippage / 100.0,
+            SignalType::Hold => 1.0, // No slippage for hold signals
         };
         
         price * Decimal::from_f64(slippage_multiplier).unwrap_or(price)

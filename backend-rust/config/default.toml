@@ -1,7 +1,9 @@
 # Default configuration for Orbitex Backend
 
+auth_service_url = "http://localhost:3001"
+
 [database]
-postgres_url = "postgresql://orbitex:password@localhost:5432/orbitex"
+postgres_url = "postgresql://algorand:algorand@localhost:5443/indexerdb"
 mysql_url = ""
 pool_size = 10
 max_connections = 100
@@ -52,3 +54,8 @@ lockout_duration = 900
 prometheus_port = 9090
 health_check_interval = 30
 metrics_retention_days = 30
+
+[notifications]
+email = { smtp_host = "localhost", smtp_port = 587, username = "", password = "", from_address = "noreply@orbitex.com" }
+sms = { provider = "twilio", api_key = "", api_secret = "", from_number = "" }
+push = { provider = "firebase", api_key = "", api_secret = "" }

@@ -1,4 +1,5 @@
 use super::*;
+use rust_decimal::prelude::{FromPrimitive, ToPrimitive};
 use std::collections::HashMap;
 
 /// Performance Tracker
@@ -217,8 +218,8 @@ impl PerformanceTracker {
         let benchmark_performance = self.calculate_performance_metrics(&benchmark_data).await?;
 
         let comparison = BenchmarkComparison {
-            portfolio_performance,
-            benchmark_performance,
+            portfolio_performance: portfolio_performance.clone(),
+            benchmark_performance: benchmark_performance.clone(),
             excess_return: portfolio_performance.total_return - benchmark_performance.total_return,
             tracking_error: self.calculate_tracking_error(&portfolio_performance, &benchmark_performance).await?,
             information_ratio: self.calculate_information_ratio(&portfolio_performance, &benchmark_performance).await?,

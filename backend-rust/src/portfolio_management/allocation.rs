@@ -1,8 +1,8 @@
 use super::*;
+use rust_decimal::prelude::{FromPrimitive, ToPrimitive};
 use std::collections::HashMap;
 
 /// Allocation Manager
-#[derive(Debug)]
 pub struct AllocationManager {
     pub strategies: Arc<RwLock<HashMap<String, AllocationStrategy>>>,
     pub optimization_engine: Arc<OptimizationEngine>,
@@ -225,7 +225,7 @@ impl AllocationManager {
                         asset,
                         current_weight: *current_weight,
                         recommended_weight: optimal_weight,
-                        action: if deviation > 0.0 { "Increase" } else { "Decrease" },
+                        action: if deviation > 0.0 { "Increase".to_string() } else { "Decrease".to_string() },
                         priority: if deviation.abs() > 10.0 { "High" } else { "Medium" }.to_string(),
                         reason: format!("Deviation of {:.2}% from optimal allocation", deviation.abs()),
                     };
@@ -237,7 +237,7 @@ impl AllocationManager {
                     asset,
                     current_weight: 0.0,
                     recommended_weight: optimal_weight,
-                    action: "Add",
+                    action: "Add".to_string(),
                     priority: "Medium".to_string(),
                     reason: "New asset in optimal allocation".to_string(),
                 };
@@ -276,7 +276,6 @@ impl AllocationManager {
 }
 
 /// Optimization Engine
-#[derive(Debug)]
 pub struct OptimizationEngine {
     pub optimization_methods: HashMap<String, Box<dyn OptimizationMethod>>,
 }
@@ -295,13 +294,13 @@ impl OptimizationEngine {
         let optimizer = self.optimization_methods.get(method)
             .ok_or("Optimization method not found")?;
         
-        optimizer.optimize(problem).await
+        optimizer.optimize_sync(problem)
     }
 }
 
 /// Optimization Method Trait
 pub trait OptimizationMethod: Send + Sync {
-    async fn optimize(&self, problem: OptimizationProblem) -> Result<OptimizationResult, Box<dyn std::error::Error>>;
+    fn optimize_sync(&self, problem: OptimizationProblem) -> Result<OptimizationResult, Box<dyn std::error::Error>>;
 }
 
 /// Quadratic Optimizer
@@ -309,7 +308,7 @@ pub trait OptimizationMethod: Send + Sync {
 pub struct QuadraticOptimizer;
 
 impl OptimizationMethod for QuadraticOptimizer {
-    async fn optimize(&self, _problem: OptimizationProblem) -> Result<OptimizationResult, Box<dyn std::error::Error>> {
+    fn optimize_sync(&self, _problem: OptimizationProblem) -> Result<OptimizationResult, Box<dyn std::error::Error>> {
         // TODO: Implement quadratic programming optimization
         Ok(OptimizationResult {
             weights: HashMap::new(),
@@ -324,7 +323,7 @@ impl OptimizationMethod for QuadraticOptimizer {
 pub struct GeneticOptimizer;
 
 impl OptimizationMethod for GeneticOptimizer {
-    async fn optimize(&self, _problem: OptimizationProblem) -> Result<OptimizationResult, Box<dyn std::error::Error>> {
+    fn optimize_sync(&self, _problem: OptimizationProblem) -> Result<OptimizationResult, Box<dyn std::error::Error>> {
         // TODO: Implement genetic algorithm optimization
         Ok(OptimizationResult {
             weights: HashMap::new(),

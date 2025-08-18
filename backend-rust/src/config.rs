@@ -134,9 +134,23 @@ impl Config {
             .add_source(File::from(config_path.join("local.toml")).required(false))
             // Add environment variables with prefix "ORBITEX_"
             .add_source(Environment::with_prefix("ORBITEX").separator("_"))
+            // Add direct environment variables for Railway compatibility
+            .add_source(Environment::default().separator("_"))
+            // Add environment variables with custom mapping for database URLs
+            .add_source(Environment::with_prefix("").separator("_").try_parsing(true))
             .build()?;
 
-        config.try_deserialize()
+        let mut config: Config = config.try_deserialize()?;
+        
+        // Override port with PORT environment variable for Cloud Run
+        if let Ok(port) = env::var("PORT") {
+            if let Ok(port_num) = port.parse::<u16>() {
+                config.api.port = port_num;
+                tracing::info!("Using PORT environment variable: {}", port_num);
+            }
+        }
+        
+        Ok(config)
     }
 }
 

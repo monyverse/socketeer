@@ -16,6 +16,7 @@ use crate::services::Services;
 use crate::monitoring::Metrics;
 use crate::middleware::{AuthMiddleware, auth_middleware};
 use crate::session::SessionManager;
+use crate::mock_data::MockDataService;
 
 #[derive(Clone)]
 pub struct ApiServer {
@@ -25,6 +26,7 @@ pub struct ApiServer {
     metrics: Arc<Metrics>,
     auth_middleware: Arc<AuthMiddleware>,
     session_manager: Arc<SessionManager>,
+    mock_data: Arc<MockDataService>,
 }
 
 impl ApiServer {
@@ -34,15 +36,29 @@ impl ApiServer {
         full_config: Config,
         metrics: Arc<Metrics>,
     ) -> Result<Self, Box<dyn std::error::Error>> {
+        // Initialize Redis connection for session management - temporarily disabled
+        // let redis_client = redis::Client::open(full_config.redis.url.clone())?;
+        // let redis_manager = redis::aio::ConnectionManager::new(redis_client).await?;
+        
+        // TODO: Fix Redis connection - temporarily disabled
+        // let redis_client = redis::Client::open("redis://127.0.0.1:6379")?;
+        // let redis_manager = redis::aio::ConnectionManager::new(redis_client).await?;
+        
         // Initialize Redis connection for session management
-        let redis_client = redis::Client::open(full_config.redis.url.clone())?;
+        let redis_client = redis::Client::open(full_config.redis.url.as_str())?;
         let redis_manager = redis::aio::ConnectionManager::new(redis_client).await?;
         
         // Initialize authentication middleware
         let auth_middleware = Arc::new(AuthMiddleware::new(full_config.clone()));
         
-        // Initialize session manager
+        // Initialize session manager - temporarily disabled
+        // let session_manager = Arc::new(SessionManager::new(full_config.clone(), redis_manager));
+        
+        // TODO: Fix session manager - temporarily using dummy
         let session_manager = Arc::new(SessionManager::new(full_config.clone(), redis_manager));
+
+        // Initialize mock data service
+        let mock_data = Arc::new(MockDataService::new());
 
         Ok(Self {
             services,
@@ -51,11 +67,18 @@ impl ApiServer {
             metrics,
             auth_middleware,
             session_manager,
+            mock_data,
         })
     }
 
     pub async fn run(self) -> Result<(), Box<dyn std::error::Error>> {
-        let addr = format!("{}:{}", self.config.host, self.config.port);
+        // For Cloud Run, bind to 0.0.0.0 and use PORT environment variable
+        let port = std::env::var("PORT")
+            .unwrap_or_else(|_| self.config.port.to_string())
+            .parse::<u16>()
+            .unwrap_or(self.config.port);
+        
+        let addr = format!("0.0.0.0:{}", port);
         tracing::info!("API server starting on {}", addr);
 
         let app = self.create_router();
@@ -162,43 +185,53 @@ async fn handle_market_data_socket(_socket: WebSocket, _state: Arc<ApiServer>) {
 
 // Market data handlers
 async fn get_markets(
-    State(_state): State<Arc<ApiServer>>,
+    State(state): State<Arc<ApiServer>>,
 ) -> impl IntoResponse {
-    // TODO: Implement market listing
-    (StatusCode::OK, Json(json!({"markets": []})))
+    let markets = state.mock_data.get_markets();
+    (StatusCode::OK, Json(json!({"markets": markets})))
 }
 
 async fn get_orderbook(
     axum::extract::Path(market): axum::extract::Path<String>,
-    State(_state): State<Arc<ApiServer>>,
+    State(state): State<Arc<ApiServer>>,
 ) -> impl IntoResponse {
-    // TODO: Implement orderbook retrieval
-    (StatusCode::OK, Json(json!({"market": market, "bids": [], "asks": []})))
+    let orderbook = state.mock_data.get_orderbook(&market);
+    (StatusCode::OK, Json(orderbook))
 }
 
 async fn get_trades(
     axum::extract::Path(market): axum::extract::Path<String>,
-    State(_state): State<Arc<ApiServer>>,
+    State(state): State<Arc<ApiServer>>,
 ) -> impl IntoResponse {
-    // TODO: Implement trade history
-    (StatusCode::OK, Json(json!({"market": market, "trades": []})))
+    let trades = state.mock_data.get_trades(&market);
+    (StatusCode::OK, Json(json!({"market": market, "trades": trades})))
 }
 
 async fn get_ticker(
     axum::extract::Path(market): axum::extract::Path<String>,
-    State(_state): State<Arc<ApiServer>>,
+    State(state): State<Arc<ApiServer>>,
 ) -> impl IntoResponse {
-    // TODO: Implement ticker data
-    (StatusCode::OK, Json(json!({"market": market, "last_price": "0", "volume": "0"})))
+    let ticker = state.mock_data.get_ticker(&market);
+    (StatusCode::OK, Json(ticker))
 }
 
 // Trading handlers
 async fn create_order(
-    State(_state): State<Arc<ApiServer>>,
-    Json(_payload): Json<serde_json::Value>,
+    State(state): State<Arc<ApiServer>>,
+    Json(payload): Json<serde_json::Value>,
 ) -> impl IntoResponse {
-    // TODO: Implement order creation
-    (StatusCode::CREATED, Json(json!({"order_id": "placeholder", "status": "pending"})))
+    // Extract order details from payload
+    let market = payload["market"].as_str().unwrap_or("BTC-USD");
+    let side = payload["side"].as_str().unwrap_or("buy");
+    let order_type = payload["order_type"].as_str().unwrap_or("limit");
+    let size = payload["size"].as_str().unwrap_or("0.1");
+    let price = payload["price"].as_str().unwrap_or("45000.00");
+    
+    // For demo purposes, use a default user ID
+    let user_id = "user_123";
+    
+    let result = state.mock_data.create_order(user_id, market, side, order_type, size, price);
+    (StatusCode::CREATED, Json(result))
 }
 
 async fn get_orders(
@@ -208,63 +241,72 @@ async fn get_orders(
     // Extract user claims from request extensions
     match crate::middleware::extract_claims(&request) {
         Ok(claims) => {
-            // TODO: Implement order listing with user filtering
+            let orders = state.mock_data.get_orders(&claims.user_id.to_string());
             (StatusCode::OK, Json(json!({
-                "orders": [],
+                "orders": orders,
                 "user_id": claims.user_id
             })))
         }
         Err(_) => {
-            (StatusCode::UNAUTHORIZED, Json(json!({"error": "User not authenticated"})))
+            // For demo purposes, return orders for default user
+            let orders = state.mock_data.get_orders("user_123");
+            (StatusCode::OK, Json(json!({
+                "orders": orders,
+                "user_id": "user_123"
+            })))
         }
     }
 }
 
 async fn cancel_order(
     axum::extract::Path(order_id): axum::extract::Path<String>,
-    State(_state): State<Arc<ApiServer>>,
+    State(state): State<Arc<ApiServer>>,
 ) -> impl IntoResponse {
-    // TODO: Implement order cancellation
-    (StatusCode::OK, Json(json!({"order_id": order_id, "status": "cancelled"})))
+    match state.mock_data.cancel_order(&order_id) {
+        Some(result) => (StatusCode::OK, Json(result)),
+        None => (StatusCode::NOT_FOUND, Json(json!({"error": "Order not found"})))
+    }
 }
 
 async fn get_user_trades(
-    State(_state): State<Arc<ApiServer>>,
+    State(state): State<Arc<ApiServer>>,
 ) -> impl IntoResponse {
-    // TODO: Implement user trade history
-    (StatusCode::OK, Json(json!({"trades": []})))
+    let trades = state.mock_data.get_user_trades("user_123");
+    (StatusCode::OK, Json(json!({"trades": trades})))
 }
 
 // Account handlers
 async fn get_accounts(
-    State(_state): State<Arc<ApiServer>>,
+    State(state): State<Arc<ApiServer>>,
 ) -> impl IntoResponse {
-    // TODO: Implement account listing
-    (StatusCode::OK, Json(json!({"accounts": []})))
+    let accounts = state.mock_data.get_accounts();
+    (StatusCode::OK, Json(json!({"accounts": accounts})))
 }
 
 async fn get_balance(
     axum::extract::Path(currency): axum::extract::Path<String>,
-    State(_state): State<Arc<ApiServer>>,
+    State(state): State<Arc<ApiServer>>,
 ) -> impl IntoResponse {
-    // TODO: Implement balance retrieval
-    (StatusCode::OK, Json(json!({"currency": currency, "balance": "0", "locked": "0"})))
+    match state.mock_data.get_balance(&currency) {
+        Some(balance) => (StatusCode::OK, Json(balance)),
+        None => (StatusCode::NOT_FOUND, Json(json!({"error": "Currency not found"})))
+    }
 }
 
 async fn get_deposits(
     axum::extract::Path(currency): axum::extract::Path<String>,
-    State(_state): State<Arc<ApiServer>>,
+    State(state): State<Arc<ApiServer>>,
 ) -> impl IntoResponse {
-    // TODO: Implement deposit history
-    (StatusCode::OK, Json(json!({"currency": currency, "deposits": []})))
+    let deposits = state.mock_data.get_deposits(&currency);
+    (StatusCode::OK, Json(json!({"currency": currency, "deposits": deposits})))
 }
 
 async fn get_withdraws(
     axum::extract::Path(currency): axum::extract::Path<String>,
-    State(_state): State<Arc<ApiServer>>,
+    State(state): State<Arc<ApiServer>>,
 ) -> impl IntoResponse {
-    // TODO: Implement withdrawal history
-    (StatusCode::OK, Json(json!({"currency": currency, "withdraws": []})))
+    let withdraws = state.mock_data.get_withdraws(&currency);
+    (StatusCode::OK, Json(json!({"currency": currency, "withdraws": withdraws})))
 }
 
 // User handlers
@@ -275,17 +317,17 @@ async fn get_profile(
     // Extract user claims from request extensions
     match crate::middleware::extract_claims(&request) {
         Ok(claims) => {
-            (StatusCode::OK, Json(json!({
-                "user": {
-                    "id": claims.user_id,
-                    "email": claims.email,
-                    "risk_level": claims.risk_level,
-                    "permissions": claims.permissions
-                }
-            })))
+            match state.mock_data.get_user_profile(&claims.user_id.to_string()) {
+                Some(profile) => (StatusCode::OK, Json(json!({"user": profile}))),
+                None => (StatusCode::NOT_FOUND, Json(json!({"error": "User profile not found"})))
+            }
         }
         Err(_) => {
-            (StatusCode::UNAUTHORIZED, Json(json!({"error": "User not authenticated"})))
+            // For demo purposes, return default user profile
+            match state.mock_data.get_user_profile("user_123") {
+                Some(profile) => (StatusCode::OK, Json(json!({"user": profile}))),
+                None => (StatusCode::NOT_FOUND, Json(json!({"error": "User profile not found"})))
+            }
         }
     }
 }
@@ -299,10 +341,10 @@ async fn update_profile(
 }
 
 async fn get_api_keys(
-    State(_state): State<Arc<ApiServer>>,
+    State(state): State<Arc<ApiServer>>,
 ) -> impl IntoResponse {
-    // TODO: Implement API key listing
-    (StatusCode::OK, Json(json!({"api_keys": []})))
+    let api_keys = state.mock_data.get_api_keys();
+    (StatusCode::OK, Json(json!({"api_keys": api_keys})))
 }
 
 async fn create_api_key(

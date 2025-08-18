@@ -33,7 +33,7 @@ pub struct KYCApplication {
     pub notes: Vec<ComplianceNote>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub enum KYCStatus {
     Pending,
     UnderReview,
@@ -132,7 +132,7 @@ pub enum ActivityType {
     Other,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub enum AlertStatus {
     New,
     UnderInvestigation,

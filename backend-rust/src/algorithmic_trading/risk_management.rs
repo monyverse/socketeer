@@ -1,5 +1,6 @@
 use super::*;
 use crate::models::OrderSide;
+use rust_decimal::prelude::{FromPrimitive, ToPrimitive};
 use std::collections::HashMap;
 
 /// Algorithmic Risk Manager

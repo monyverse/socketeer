@@ -1,4 +1,5 @@
 use super::*;
+use rust_decimal::prelude::{FromPrimitive, ToPrimitive};
 use serde::{Deserialize, Serialize};
 
 /// Trading Signal
@@ -15,7 +16,7 @@ pub struct TradingSignal {
 }
 
 /// Signal Type
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Copy)]
 pub enum SignalType {
     Buy,
     Sell,
@@ -23,10 +24,9 @@ pub enum SignalType {
 }
 
 /// Signal Generator
-#[derive(Debug)]
 pub struct SignalGenerator {
     pub indicators: Arc<RwLock<std::collections::HashMap<String, TechnicalIndicator>>>,
-    pub signal_filters: Vec<SignalFilter>,
+    pub signal_filters: Vec<Box<dyn SignalFilter>>,
 }
 
 impl SignalGenerator {
@@ -49,7 +49,7 @@ impl SignalGenerator {
             let strategy_signals = self.generate_strategy_signals(data_point, &indicators, strategy).await?;
             
             // Apply signal filters
-            let filtered_signals = self.apply_filters(strategy_signals).await?;
+            let filtered_signals = self.apply_filters(strategy_signals)?;
             
             signals.extend(filtered_signals);
         }
@@ -225,14 +225,14 @@ impl SignalGenerator {
         Ok(signals)
     }
 
-    /// Apply signal filters
-    async fn apply_filters(&self, signals: Vec<TradingSignal>) -> Result<Vec<TradingSignal>, Box<dyn std::error::Error>> {
+        /// Apply signal filters
+    fn apply_filters(&self, signals: Vec<TradingSignal>) -> Result<Vec<TradingSignal>, Box<dyn std::error::Error>> {
         let mut filtered_signals = signals;
-
+        
         for filter in &self.signal_filters {
-            filtered_signals = filter.apply(filtered_signals).await?;
+            filtered_signals = filter.apply_sync(filtered_signals)?;
         }
-
+        
         Ok(filtered_signals)
     }
 
@@ -270,7 +270,7 @@ pub struct TechnicalIndicator {
 /// Signal Filter Trait
 pub trait SignalFilter: Send + Sync {
     fn name(&self) -> &str;
-    async fn apply(&self, signals: Vec<TradingSignal>) -> Result<Vec<TradingSignal>, Box<dyn std::error::Error>>;
+    fn apply_sync(&self, signals: Vec<TradingSignal>) -> Result<Vec<TradingSignal>, Box<dyn std::error::Error>>;
 }
 
 /// Strength Filter
@@ -290,7 +290,7 @@ impl SignalFilter for StrengthFilter {
         "StrengthFilter"
     }
 
-    async fn apply(&self, signals: Vec<TradingSignal>) -> Result<Vec<TradingSignal>, Box<dyn std::error::Error>> {
+    fn apply_sync(&self, signals: Vec<TradingSignal>) -> Result<Vec<TradingSignal>, Box<dyn std::error::Error>> {
         Ok(signals.into_iter()
             .filter(|signal| signal.strength >= self.min_strength)
             .collect())
@@ -314,7 +314,7 @@ impl SignalFilter for VolumeFilter {
         "VolumeFilter"
     }
 
-    async fn apply(&self, signals: Vec<TradingSignal>) -> Result<Vec<TradingSignal>, Box<dyn std::error::Error>> {
+    fn apply_sync(&self, signals: Vec<TradingSignal>) -> Result<Vec<TradingSignal>, Box<dyn std::error::Error>> {
         // TODO: Implement volume-based filtering
         Ok(signals)
     }

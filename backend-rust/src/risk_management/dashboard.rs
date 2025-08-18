@@ -5,6 +5,7 @@ use uuid::Uuid;
 use chrono::{DateTime, Utc};
 use tokio::sync::RwLock;
 use rust_decimal::Decimal;
+use rust_decimal::prelude::{FromPrimitive, ToPrimitive};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RiskMetrics {

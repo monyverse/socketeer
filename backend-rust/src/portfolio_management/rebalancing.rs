@@ -1,8 +1,9 @@
 use super::*;
-use crate::models::OrderSide;
+use crate::models::{OrderSide, Order};
+use rust_decimal::prelude::{FromPrimitive, ToPrimitive};
+use std::collections::HashMap;
 
 /// Rebalancing Engine
-#[derive(Debug)]
 pub struct RebalancingEngine {
     pub trading_service: Arc<crate::trading::TradingService>,
 }
@@ -109,6 +110,7 @@ impl RebalancingEngine {
 
     /// Execute a single rebalancing trade
     async fn execute_trade(&self, portfolio: &mut Portfolio, trade: RequiredTrade) -> Result<Option<Order>, Box<dyn std::error::Error>> {
+        let trade_side = trade.side.clone();
         let order = Order {
             base: crate::models::BaseModel {
                 id: Uuid::new_v4(),
@@ -116,27 +118,45 @@ impl RebalancingEngine {
                 updated_at: Utc::now(),
             },
             user_id: portfolio.user_id,
-            market: trade.asset.clone(),
-            side: trade.side,
+            market_id: trade.asset.clone(),
+            side: trade_side,
             order_type: crate::models::OrderType::Market,
             quantity: trade.quantity,
             price: None, // Market order
             filled_quantity: Decimal::ZERO,
-            average_price: None,
+            remaining_quantity: trade.quantity,
             state: crate::models::OrderState::Pending,
-            time_in_force: crate::models::TimeInForce::IOC,
-            expires_at: None,
+            stop_price: None,
+            time_in_force: crate::models::TimeInForce::ImmediateOrCancel,
+            post_only: false,
+            reduce_only: false,
+            iceberg: false,
+            iceberg_visible_quantity: None,
+            client_order_id: None,
+            source: crate::models::OrderSource::System,
+            sequence: 0,
+            maker_fee_rate: Decimal::ZERO,
+            taker_fee_rate: Decimal::ZERO,
+            total_fee: Decimal::ZERO,
+            fee_currency: "USD".to_string(),
+            locked_amount: Decimal::ZERO,
+            locked_currency: "USD".to_string(),
+            executed_at: None,
+            cancelled_at: None,
+            cancelled_reason: None,
+            cancelled_by: None,
+            updated_by: None,
+            version: 1,
         };
 
         // Submit order to trading service
-        let order_result = self.trading_service.submit_order(order.clone()).await?;
+        let order_id = self.trading_service.create_order(order.clone()).await?;
         
-        if let Some(_filled_order) = order_result {
-            // Update portfolio position
-            self.update_portfolio_position(portfolio, &trade).await?;
-        }
+        // Order was created successfully
+        // Update portfolio position
+        self.update_portfolio_position(portfolio, &trade).await?;
 
-        Ok(order_result)
+        Ok(Some(order))
     }
 
     /// Update portfolio position after trade execution

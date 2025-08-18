@@ -1,10 +1,10 @@
 use super::*;
 use crate::models::{Order, OrderSide, OrderType, OrderState, TimeInForce};
 use crate::trading::TradingService;
+use rust_decimal::prelude::{FromPrimitive, ToPrimitive};
 use std::sync::Arc;
 
 /// Strategy Execution Engine
-#[derive(Debug)]
 pub struct StrategyExecutionEngine {
     pub trading_service: Arc<TradingService>,
     pub active_executions: Arc<RwLock<std::collections::HashMap<Uuid, ActiveExecution>>>,
@@ -132,37 +132,27 @@ impl StrategyExecutionEngine {
             return Ok(None);
         }
 
-        let order = Order {
-            base: crate::models::BaseModel {
-                id: Uuid::new_v4(),
-                created_at: Utc::now(),
-                updated_at: Utc::now(),
-            },
-            user_id: execution.user_id,
-            market: signal.market.clone(),
-            side: match signal.signal_type {
+        let order = Order::new(
+            execution.user_id,
+            signal.market.clone(),
+            match signal.signal_type {
                 SignalType::Buy => OrderSide::Buy,
                 SignalType::Sell => OrderSide::Sell,
+                SignalType::Hold => return Ok(None), // Skip hold signals
             },
-            order_type: OrderType::Market,
+            OrderType::Market,
+            Some(signal.price),
             quantity,
-            price: None, // Market order
-            filled_quantity: Decimal::ZERO,
-            average_price: None,
-            state: OrderState::Pending,
-            time_in_force: TimeInForce::IOC, // Immediate or Cancel
-            expires_at: None,
-        };
+            TimeInForce::ImmediateOrCancel,
+        );
 
         // Submit order to trading service
-        let order_result = self.trading_service.submit_order(order.clone()).await?;
+        let order_id = self.trading_service.create_order(order.clone()).await?;
         
         // Update execution state
-        if order_result.is_some() {
-            self.update_execution_positions(execution, &signal, &quantity).await?;
-        }
+        self.update_execution_positions(execution, &signal, &quantity).await;
 
-        Ok(order_result)
+        Ok(Some(order))
     }
 
     fn calculate_position_size(&self, signal: &TradingSignal) -> Result<Decimal, Box<dyn std::error::Error>> {
@@ -188,6 +178,9 @@ impl StrategyExecutionEngine {
             }
             SignalType::Sell => {
                 *current_position -= quantity;
+            }
+            SignalType::Hold => {
+                // No position change for hold signals
             }
         }
 

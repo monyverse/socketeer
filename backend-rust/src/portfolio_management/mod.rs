@@ -14,9 +14,9 @@ use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 use chrono::{DateTime, Utc};
 use rust_decimal::Decimal;
+use rust_decimal::prelude::{FromPrimitive, ToPrimitive};
 
 /// Portfolio Management System
-#[derive(Debug)]
 pub struct PortfolioManagementSystem {
     pub portfolios: Arc<RwLock<std::collections::HashMap<Uuid, Portfolio>>>,
     pub rebalancing_jobs: Arc<RwLock<std::collections::HashMap<Uuid, RebalancingJob>>>,

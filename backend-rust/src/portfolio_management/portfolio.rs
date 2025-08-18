@@ -1,9 +1,9 @@
 use super::*;
 use crate::models::{Order, OrderSide, OrderType};
+use rust_decimal::prelude::{FromPrimitive, ToPrimitive};
 use std::collections::HashMap;
 
 /// Portfolio Operations
-#[derive(Debug)]
 pub struct PortfolioOperations {
     pub trading_service: Arc<crate::trading::TradingService>,
 }

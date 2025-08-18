@@ -13,6 +13,7 @@ mod notifications;
 mod monitoring;
 mod middleware;
 mod session;
+mod mock_data;
 
 // Phase 2: Infrastructure Upgrade Modules
 mod networking;
@@ -64,7 +65,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     info!("Metrics initialized");
 
     // Initialize database connections
-    let database = Database::new(&config.database).await?;
+    let database = Database::new(&config.database, &config.redis).await?;
     info!("Database connections established");
 
     // Initialize Phase 2 infrastructure components

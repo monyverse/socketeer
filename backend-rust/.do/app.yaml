@@ -1,26 +1,34 @@
 name: orbitex-backend
 services:
-- name: backend
+- name: orbitex-backend
   source_dir: /
   github:
     repo: your-username/OrbitexExchange
     branch: main
-  dockerfile_path: /Dockerfile
-  http_port: 3000
+  run_command: ./orbitex-backend
+  environment_slug: rust
   instance_count: 1
   instance_size_slug: basic-xxs
-  routes:
-  - path: /
+  health_check:
+    http_path: /health
   envs:
-  - key: RUST_LOG
-    value: info
-  - key: PORT
-    value: "3000"
   - key: DATABASE_URL
-    value: ${DATABASE_URL}
+    scope: RUN_AND_BUILD_TIME
+    value: ${postgres.DATABASE_URL}
   - key: REDIS_URL
-    value: ${REDIS_URL}
+    scope: RUN_AND_BUILD_TIME
+    value: ${redis.REDIS_URL}
   - key: RABBITMQ_URL
-    value: ${RABBITMQ_URL}
-  - key: JWT_SECRET
-    value: ${JWT_SECRET}
+    scope: RUN_AND_BUILD_TIME
+    value: ${rabbitmq.RABBITMQ_URL}
+
+databases:
+- name: postgres
+  engine: PG
+  version: "15"
+- name: redis
+  engine: REDIS
+  version: "7"
+- name: rabbitmq
+  engine: RABBITMQ
+  version: "3.9"

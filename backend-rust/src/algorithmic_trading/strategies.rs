@@ -1,6 +1,7 @@
 use super::*;
 use crate::models::Order;
 use rust_decimal::Decimal;
+use rust_decimal::prelude::{FromPrimitive, ToPrimitive};
 
 /// Strategy Implementation Trait
 pub trait StrategyImplementation: Send + Sync {
