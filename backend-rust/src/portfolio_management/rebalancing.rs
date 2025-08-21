@@ -5,12 +5,12 @@ use std::collections::HashMap;
 
 /// Rebalancing Engine
 pub struct RebalancingEngine {
-    pub trading_service: Arc<crate::trading::TradingService>,
+    pub trading_engine: Arc<crate::trading::TradingEngine>,
 }
 
 impl RebalancingEngine {
-    pub fn new(trading_service: Arc<crate::trading::TradingService>) -> Self {
-        Self { trading_service }
+    pub fn new(trading_engine: Arc<crate::trading::TradingEngine>) -> Self {
+        Self { trading_engine }
     }
 
     /// Calculate required trades for rebalancing
@@ -150,7 +150,20 @@ impl RebalancingEngine {
         };
 
         // Submit order to trading service
-        let order_id = self.trading_service.create_order(order.clone()).await?;
+        let create_request = crate::trading::CreateOrderRequest {
+            market: trade.asset.clone(),
+            side: if trade.quantity > Decimal::ZERO { crate::trading::OrderSide::Buy } else { crate::trading::OrderSide::Sell },
+            order_type: crate::trading::OrderType::Market,
+            quantity: trade.quantity.abs(),
+            price: None,
+            stop_price: None,
+            time_in_force: "IOC".to_string(),
+            post_only: Some(false),
+            reduce_only: Some(false),
+        };
+        
+        let order_response = self.trading_engine.create_order(order.user_id, create_request).await?;
+        let order_id = order_response.id;
         
         // Order was created successfully
         // Update portfolio position

@@ -1,51 +1,46 @@
-# Production configuration for Orbitex Backend (Railway)
+# Production configuration for Orbitex Backend (Google Cloud)
 # This file uses environment variables for sensitive configuration
 
-auth_service_url = "https://your-auth-service.railway.app"
+auth_service_url = "https://orbitex-auth-service-976099405307.us-central1.run.app"
 
 [database]
-# Railway PostgreSQL connection - will be overridden by DATABASE_URL env var
+# Google Cloud PostgreSQL 17 connection
 postgres_url = "postgresql://postgres:glwUgZWFHkmNJoyBXKKdVZXKsadoaFFc@hopper.proxy.rlwy.net:47945/railway"
 mysql_url = ""
 pool_size = 20
 max_connections = 50
 connection_timeout = 30
 
-[api]
-host = "0.0.0.0"
-port = 3000
-cors_origins = ["https://your-frontend.railway.app", "http://localhost:3001"]
-rate_limit_requests = 1000
-rate_limit_window = 60
-jwt_secret = "your-super-secret-jwt-key-change-this-in-production"
-jwt_expiration = 86400
-
-[trading]
-matching_engine_url = "http://localhost:8080"
-market_data_url = "http://localhost:8081"
-order_timeout = 30
-max_order_size = 1000000.0
-min_order_size = 0.0001
-price_precision = 8
-quantity_precision = 8
-
-[blockchain]
-bitcoin_rpc_url = "${BITCOIN_RPC_URL}"
-ethereum_rpc_url = "${ETHEREUM_RPC_URL}"
-confirmation_blocks = 6
-gas_limit = 21000
-gas_price = 20000000000
-
 [redis]
-# Railway Redis connection - will be overridden by REDIS_URL env var
+# Railway Redis connection (overridden by environment variable)
 url = "redis://default:vIUHEjwoypKrmNXUOTwKzvAYMPKKfOEG@gondola.proxy.rlwy.net:57565"
 pool_size = 15
 connection_timeout = 10
 
-[rabbitmq]
-url = "${RABBITMQ_URL}"
-prefetch_count = 10
-connection_timeout = 5
+[api]
+host = "0.0.0.0"
+port = 8080
+cors_origins = ["*"]
+rate_limit_requests = 1000
+rate_limit_window = 3600
+jwt_secret = "0ca368b9adc2aad05d3834f5aead1a647a3646cb34b7e05050890d0dc1b7da37"
+jwt_expiration = 3600000
+
+[trading]
+matching_engine_url = "http://localhost:8081"
+market_data_url = "http://localhost:8082"
+order_timeout = 30
+max_order_size = 1000000.0
+min_order_size = 0.001
+price_precision = 8
+quantity_precision = 8
+
+[blockchain]
+bitcoin_rpc_url = "http://localhost:8332"
+ethereum_rpc_url = "http://localhost:8545"
+confirmation_blocks = 6
+gas_limit = 21000
+gas_price = 20000000000
 
 [security]
 bcrypt_cost = 12
@@ -59,6 +54,6 @@ health_check_interval = 30
 metrics_retention_days = 30
 
 [notifications]
-email = { smtp_host = "${SMTP_HOST}", smtp_port = 587, username = "${SMTP_USERNAME}", password = "${SMTP_PASSWORD}", from_address = "${SMTP_FROM_ADDRESS}" }
-sms = { provider = "twilio", api_key = "${TWILIO_API_KEY}", api_secret = "${TWILIO_API_SECRET}", from_number = "${TWILIO_FROM_NUMBER}" }
-push = { provider = "firebase", api_key = "${FIREBASE_API_KEY}", api_secret = "${FIREBASE_API_SECRET}" }
+email_enabled = false
+sms_enabled = false
+push_enabled = false

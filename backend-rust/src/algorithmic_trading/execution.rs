@@ -1,20 +1,20 @@
 use super::*;
 use crate::models::{Order, OrderSide, OrderType, OrderState, TimeInForce};
-use crate::trading::TradingService;
+use crate::trading::TradingEngine;
 use rust_decimal::prelude::{FromPrimitive, ToPrimitive};
 use std::sync::Arc;
 
 /// Strategy Execution Engine
 pub struct StrategyExecutionEngine {
-    pub trading_service: Arc<TradingService>,
+    pub trading_engine: Arc<TradingEngine>,
     pub active_executions: Arc<RwLock<std::collections::HashMap<Uuid, ActiveExecution>>>,
     pub order_manager: Arc<OrderManager>,
 }
 
 impl StrategyExecutionEngine {
-    pub fn new(trading_service: Arc<TradingService>) -> Self {
+    pub fn new(trading_engine: Arc<TradingEngine>) -> Self {
         Self {
-            trading_service,
+            trading_engine,
             active_executions: Arc::new(RwLock::new(std::collections::HashMap::new())),
             order_manager: Arc::new(OrderManager::new()),
         }
@@ -132,22 +132,40 @@ impl StrategyExecutionEngine {
             return Ok(None);
         }
 
+        let side = match signal.signal_type {
+            SignalType::Buy => crate::trading::OrderSide::Buy,
+            SignalType::Sell => crate::trading::OrderSide::Sell,
+            SignalType::Hold => return Ok(None), // Skip hold signals
+        };
+
+        let create_request = crate::trading::CreateOrderRequest {
+            market: signal.market.clone(),
+            side: side.clone(),
+            order_type: crate::trading::OrderType::Market,
+            quantity,
+            price: Some(signal.price),
+            stop_price: None,
+            time_in_force: "IOC".to_string(),
+            post_only: Some(false),
+            reduce_only: Some(false),
+        };
+
+        // Submit order to trading service
+        let _order_response = self.trading_engine.create_order(execution.user_id, create_request).await?;
+        
+        // Convert response back to Order for return value
         let order = Order::new(
             execution.user_id,
             signal.market.clone(),
-            match signal.signal_type {
-                SignalType::Buy => OrderSide::Buy,
-                SignalType::Sell => OrderSide::Sell,
-                SignalType::Hold => return Ok(None), // Skip hold signals
+            match side {
+                crate::trading::OrderSide::Buy => OrderSide::Buy,
+                crate::trading::OrderSide::Sell => OrderSide::Sell,
             },
             OrderType::Market,
             Some(signal.price),
             quantity,
             TimeInForce::ImmediateOrCancel,
         );
-
-        // Submit order to trading service
-        let order_id = self.trading_service.create_order(order.clone()).await?;
         
         // Update execution state
         self.update_execution_positions(execution, &signal, &quantity).await;

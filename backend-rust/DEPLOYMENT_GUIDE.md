@@ -1,166 +1,208 @@
-# Orbitex Backend Deployment Guide
+# Orbitex Backend & Auth Service Deployment Guide
 
-## 🚀 Deployment Options
+## Overview
+This guide covers deploying the Orbitex backend and authentication services to Google Cloud Run using PostgreSQL 17 and Redis 7.2 instances.
 
-### 1. Railway (Recommended - Currently Limited Plan)
+## Prerequisites
 
-**Issue**: Your Railway account is on a limited plan that doesn't allow deployments.
+### 1. Google Cloud Setup
+- Google Cloud account with billing enabled
+- Google Cloud CLI (gcloud) installed and authenticated
+- Cloud Build API enabled
+- Cloud Run API enabled
 
-**Solution**: 
-1. Upgrade your Railway account at https://railway.com/account/plans
-2. Run: `railway up`
+### 2. Database Instances
+- **PostgreSQL 17**: `34.44.134.77:5432`
+  - Database: `orbitex_auth_db`
+  - User: `postgres`
+  - Password: `orteTeb23@4r`
+- **Redis 7.2**: `10.8.45.99:6379`
+  - No password required
 
-**Current Status**: ❌ Blocked by plan limitations
+### 3. Project Configuration
+- Project ID: `orbitex-exchange-976099405307`
+- Region: `us-central1`
 
-### 2. Docker Hub (Alternative)
+## Deployment Steps
 
-**Prerequisites**:
-- Docker Hub account
-- Docker CLI installed
-
-**Deploy**:
+### Step 1: Verify Google Cloud Authentication
 ```bash
-# Login to Docker Hub
-docker login
+# Check if authenticated
+gcloud auth list
 
-# Run deployment script
-./deploy-dockerhub.sh
+# If not authenticated, run:
+gcloud auth login
+gcloud config set project orbitex-exchange-976099405307
 ```
 
-**Benefits**:
-- ✅ Free tier available
-- ✅ Can deploy anywhere
-- ✅ Version control
-
-### 3. Heroku (Alternative)
-
-**Prerequisites**:
-- Heroku account
-- Heroku CLI installed
-
-**Deploy**:
+### Step 2: Deploy Auth Service
 ```bash
-# Login to Heroku
-heroku login
-
-# Create app (if not exists)
-heroku create orbitex-backend
-
-# Set buildpack
-heroku buildpacks:set heroku/docker
-
-# Deploy
-git push heroku main
+cd auth-service
+chmod +x cloud-build-deploy.sh
+./cloud-build-deploy.sh
 ```
 
-### 4. DigitalOcean App Platform
-
-**Prerequisites**:
-- DigitalOcean account
-- doctl CLI installed
-
-**Deploy**:
+### Step 3: Deploy Backend Service
 ```bash
-# Login to DigitalOcean
-doctl auth init
-
-# Deploy app
-doctl apps create --spec app.yaml
+cd backend-rust
+chmod +x cloud-build-deploy.sh
+./cloud-build-deploy.sh
 ```
 
-### 5. AWS ECS
-
-**Prerequisites**:
-- AWS account
-- AWS CLI configured
-
-**Deploy**:
+### Step 4: Verify Deployment
 ```bash
-# Build and push to ECR
-aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin $AWS_ACCOUNT.dkr.ecr.us-east-1.amazonaws.com
+# Check auth service
+curl https://orbitex-auth-service-976099405307.us-central1.run.app/health
 
-# Deploy to ECS
-aws ecs register-task-definition --cli-input-json file://task-definition.json
+# Check backend service
+curl https://orbitex-backend-976099405307.us-central1.run.app/health
 ```
 
-## 🔧 Environment Variables
+## Service URLs
 
-Set these environment variables in your deployment platform:
+### Production URLs
+- **Auth Service**: `https://orbitex-auth-service-976099405307.us-central1.run.app`
+- **Backend Service**: `https://orbitex-backend-976099405307.us-central1.run.app`
 
+### WebSocket URLs
+- **Backend WebSocket**: `wss://orbitex-backend-976099405307.us-central1.run.app`
+
+## Environment Variables
+
+### Auth Service Environment Variables
 ```bash
-DATABASE_URL=postgresql://orbitex:password@localhost:5432/orbitex
-REDIS_URL=redis://localhost:6379
-RABBITMQ_URL=amqp://guest:guest@localhost:5672
-JWT_SECRET=your-secret-key-change-in-production
-RUST_LOG=info
-PORT=3000
+DATABASE_URL=postgresql://postgres:orteTCF23r@34.44.134.77:5432/orbitex_auth_db
+REDIS_URL=redis://10.8.45.99:6379
+JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
+NODE_ENV=production
 ```
 
-## 📊 Health Check
+### Backend Service Environment Variables
+```bash
+DATABASE_URL=postgresql://postgres:orteTCF23r@34.44.134.77:5432/orbitex_auth_db
+REDIS_URL=redis://10.8.45.99:6379
+AUTH_SERVICE_URL=https://orbitex-auth-service-976099405307.us-central1.run.app
+JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
+NODE_ENV=production
+```
 
-The application exposes a health check endpoint at `/health` that returns:
-- ✅ 200 OK: Service is healthy
-- ❌ 503 Service Unavailable: Service is unhealthy
+## Database Configuration
 
-## 🔍 Monitoring
+### PostgreSQL 17 Connection Details
+- **Host**: `34.44.134.77`
+- **Port**: `5432`
+- **Database**: `orbitex_auth_db`
+- **Username**: `postgres`
+- **Password**: `orteTeb23@4r`
+- **Connection String**: `postgresql://postgres:orteTCF23r@34.44.134.77:5432/orbitex_auth_db`
 
-The application includes:
-- Prometheus metrics at `/metrics`
-- Health checks at `/health`
-- Structured logging with tracing
+### Redis 7.2 Connection Details
+- **Host**: `10.8.45.99`
+- **Port**: `6379`
+- **Password**: None
+- **Connection String**: `redis://10.8.45.99:6379`
 
-## 🚨 Troubleshooting
+## Monitoring and Logs
 
-### Railway Deployment Issues
-1. **Limited Plan**: Upgrade your Railway account
-2. **Build Failures**: Check Dockerfile and dependencies
-3. **Runtime Errors**: Check environment variables and logs
+### View Service Logs
+```bash
+# Auth service logs
+gcloud logs tail --service=orbitex-auth-service --region=us-central1
 
-### Docker Build Issues
-1. **Memory**: Ensure sufficient RAM for Rust compilation
-2. **Dependencies**: Check Cargo.toml for missing dependencies
-3. **Multi-stage**: Verify Dockerfile multi-stage build
+# Backend service logs
+gcloud logs tail --service=orbitex-backend --region=us-central1
+```
 
-### Runtime Issues
-1. **Database**: Ensure database is accessible
-2. **Ports**: Check port configuration and firewall
-3. **Dependencies**: Verify all services are running
+### Service Information
+```bash
+# Auth service details
+gcloud run services describe orbitex-auth-service --region=us-central1
 
-## 📈 Scaling
+# Backend service details
+gcloud run services describe orbitex-backend --region=us-central1
+```
 
-### Horizontal Scaling
-- Use load balancers
-- Deploy multiple instances
-- Use Redis for session storage
+## Health Checks
 
-### Vertical Scaling
-- Increase CPU/memory allocation
-- Optimize Rust compilation flags
-- Use connection pooling
+### Auth Service Health Endpoint
+```bash
+curl https://orbitex-auth-service-976099405307.us-central1.run.app/health
+```
 
-## 🔒 Security
+### Backend Service Health Endpoint
+```bash
+curl https://orbitex-backend-976099405307.us-central1.run.app/health
+```
 
-### Production Checklist
-- [ ] Change default passwords
-- [ ] Use HTTPS/TLS
-- [ ] Set secure JWT secrets
-- [ ] Configure CORS properly
-- [ ] Enable rate limiting
-- [ ] Set up monitoring and alerting
+## Troubleshooting
 
-## 📝 Next Steps
+### Common Issues
 
-1. **Choose deployment platform** based on your needs
-2. **Set up environment variables** for production
-3. **Configure monitoring** and alerting
-4. **Set up CI/CD** pipeline
-5. **Test deployment** thoroughly
-6. **Monitor performance** and optimize
+1. **Authentication Error**
+   ```bash
+   gcloud auth login
+   gcloud config set project orbitex-exchange-976099405307
+   ```
 
-## 🆘 Support
+2. **Database Connection Issues**
+   - Verify PostgreSQL instance is running
+   - Check firewall rules allow connections
+   - Verify credentials are correct
 
-For deployment issues:
-1. Check platform-specific documentation
-2. Review application logs
-3. Verify environment configuration
-4. Test locally with Docker Compose
+3. **Redis Connection Issues**
+   - Verify Redis instance is running
+   - Check network connectivity
+   - Verify no password is required
+
+4. **Service Deployment Failures**
+   - Check Cloud Build logs
+   - Verify Dockerfile is correct
+   - Check resource limits
+
+### Useful Commands
+
+```bash
+# List all Cloud Run services
+gcloud run services list --region=us-central1
+
+# Update service configuration
+gcloud run services update SERVICE_NAME --region=us-central1 --set-env-vars=KEY=VALUE
+
+# Delete service
+gcloud run services delete SERVICE_NAME --region=us-central1
+
+# View service traffic
+gcloud run services describe SERVICE_NAME --region=us-central1 --format="value(spec.traffic)"
+```
+
+## Security Considerations
+
+1. **JWT Secrets**: Change the default JWT secret in production
+2. **Database Passwords**: Use Google Secret Manager for sensitive data
+3. **CORS**: Configure CORS properly for production domains
+4. **HTTPS**: All Cloud Run services use HTTPS by default
+5. **Authentication**: Consider implementing proper authentication for admin endpoints
+
+## Performance Optimization
+
+1. **Resource Allocation**: Adjust CPU and memory based on load
+2. **Concurrency**: Optimize concurrency settings
+3. **Scaling**: Configure min/max instances based on traffic patterns
+4. **Caching**: Leverage Redis for session and data caching
+
+## Next Steps
+
+1. **Frontend Integration**: Update frontend applications to use the new service URLs
+2. **Monitoring**: Set up Cloud Monitoring and alerting
+3. **CI/CD**: Implement automated deployment pipelines
+4. **Backup**: Set up database backup strategies
+5. **SSL**: Configure custom domains with SSL certificates
+
+## Support
+
+For deployment issues or questions:
+1. Check Google Cloud Console logs
+2. Review service configuration files
+3. Test database connectivity
+4. Verify environment variables
+5. Check service health endpoints

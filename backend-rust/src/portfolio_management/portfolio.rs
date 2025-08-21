@@ -5,12 +5,12 @@ use std::collections::HashMap;
 
 /// Portfolio Operations
 pub struct PortfolioOperations {
-    pub trading_service: Arc<crate::trading::TradingService>,
+    pub trading_engine: Arc<crate::trading::TradingEngine>,
 }
 
 impl PortfolioOperations {
-    pub fn new(trading_service: Arc<crate::trading::TradingService>) -> Self {
-        Self { trading_service }
+    pub fn new(trading_engine: Arc<crate::trading::TradingEngine>) -> Self {
+        Self { trading_engine }
     }
 
     /// Add position to portfolio

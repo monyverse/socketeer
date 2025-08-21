@@ -1,0 +1,62 @@
+# Local development configuration for Orbitex Backend
+# Using Railway databases for real testing
+
+auth_service_url = "http://localhost:3001"
+
+[database]
+postgres_url = "postgresql://postgres:glwUgZWFHkmNJoyBXKKdVZXKsadoaFFc@hopper.proxy.rlwy.net:47945/railway"
+mysql_url = ""
+pool_size = 5
+max_connections = 20
+connection_timeout = 10
+
+[api]
+host = "0.0.0.0"
+port = 8080
+cors_origins = ["http://localhost:3000", "http://localhost:3001", "http://localhost:8080"]
+rate_limit_requests = 10000
+rate_limit_window = 60
+jwt_secret = "local-dev-secret-key"
+jwt_expiration = 86400
+
+[trading]
+matching_engine_url = "http://localhost:8080"
+market_data_url = "http://localhost:8081"
+order_timeout = 30
+max_order_size = 1000000.0
+min_order_size = 0.0001
+price_precision = 8
+quantity_precision = 8
+
+[blockchain]
+bitcoin_rpc_url = "http://localhost:8332"
+ethereum_rpc_url = "http://localhost:8545"
+confirmation_blocks = 6
+gas_limit = 21000
+gas_price = 20000000000
+
+[redis]
+url = "redis://default:vIUHEjwoypKrmNXUOTwKzvAYMPKKfOEG@gondola.proxy.rlwy.net:57565"
+pool_size = 10
+connection_timeout = 5
+
+[rabbitmq]
+url = "amqp://guest:guest@localhost:5672"
+prefetch_count = 10
+connection_timeout = 5
+
+[security]
+bcrypt_cost = 12
+session_timeout = 3600
+max_login_attempts = 5
+lockout_duration = 900
+
+[monitoring]
+prometheus_port = 9090
+health_check_interval = 30
+metrics_retention_days = 30
+
+[notifications]
+email = { smtp_host = "localhost", smtp_port = 587, username = "", password = "", from_address = "noreply@orbitex.com" }
+sms = { provider = "twilio", api_key = "", api_secret = "", from_number = "" }
+push = { provider = "firebase", api_key = "", api_secret = "" }

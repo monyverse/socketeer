@@ -9,6 +9,7 @@ pub mod withdraw;
 pub mod currency;
 pub mod blockchain;
 pub mod notification;
+pub mod api_key;
 
 pub use user::*;
 pub use market::*;
@@ -21,6 +22,7 @@ pub use withdraw::*;
 pub use currency::*;
 pub use blockchain::*;
 pub use notification::*;
+pub use api_key::*;
 
 use serde::{Deserialize, Serialize};
 use sqlx::FromRow;

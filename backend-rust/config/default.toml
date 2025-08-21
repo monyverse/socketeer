@@ -3,7 +3,7 @@
 auth_service_url = "http://localhost:3001"
 
 [database]
-postgres_url = "postgresql://algorand:algorand@localhost:5443/indexerdb"
+postgres_url = "postgresql://postgres:glwUgZWFHkmNJoyBXKKdVZXKsadoaFFc@hopper.proxy.rlwy.net:47945/railway"
 mysql_url = ""
 pool_size = 10
 max_connections = 100

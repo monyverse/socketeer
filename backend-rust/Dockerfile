@@ -14,25 +14,27 @@ RUN apt-get update && apt-get install -y \
 # Set working directory
 WORKDIR /app
 
-# Copy Cargo.toml first
+# Copy Cargo files for dependency caching
 COPY Cargo.toml ./
-
-# Copy matching-engine Cargo.toml
 COPY matching-engine/Cargo.toml matching-engine/
 
 # Create dummy source files to build dependencies
-RUN mkdir -p src matching-engine/src
-RUN echo "fn main() {}" > src/main.rs
-RUN echo "fn main() {}" > matching-engine/src/main.rs
+RUN mkdir -p src matching-engine/src && \
+    echo "fn main() {}" > src/main.rs && \
+    echo "fn main() {}" > matching-engine/src/main.rs
 
-# Build dependencies (this will create Cargo.lock if it doesn't exist)
-RUN cargo build --release
+# Build dependencies only (this will create Cargo.lock)
+RUN cargo build --release && \
+    rm src/main.rs matching-engine/src/main.rs
 
 # Copy actual source code
 COPY . .
 
 # Build the application
 RUN cargo build --release
+
+# Optional: Strip binary to reduce size
+RUN strip /app/target/release/orbitex-backend
 
 # Runtime stage
 FROM debian:bookworm-slim
@@ -44,33 +46,49 @@ RUN apt-get update && apt-get install -y \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
-# Create non-root user
-RUN useradd -r -s /bin/false app
+# Create non-root user with specific UID
+RUN useradd -r -u 1001 -s /bin/false app
 
 # Set working directory
 WORKDIR /app
 
 # Copy binary from builder stage
-COPY --from=builder /app/target/release/orbitex_backend /app/orbitex_backend
+COPY --from=builder /app/target/release/orbitex-backend /app/orbitex-backend
 
-# Copy config files
+# Copy configuration files
 COPY --from=builder /app/config /app/config
 
-# Change ownership to app user
+# Set ownership
 RUN chown -R app:app /app
 
-# Switch to app user
+# Switch to non-root user
 USER app
 
-# Expose port 8080 (Cloud Run default)
-EXPOSE 8080
+# Expose port (Cloud Run will override this with PORT env var)
+EXPOSE 3000
 
-# Set environment variable for Cloud Run
-ENV PORT=8080
+# Create a startup script for debugging and proper startup
+RUN echo '#!/bin/bash\n\
+set -e\n\
+echo "Starting orbitex-backend..."\n\
+echo "Current directory: $(pwd)"\n\
+echo "Files in current directory:"\n\
+ls -la\n\
+echo "Environment variables:"\n\
+echo "PORT: $PORT"\n\
+echo "RUN_MODE: $RUN_MODE"\n\
+echo "DATABASE_URL: ${DATABASE_URL:0:50}..."\n\
+echo "REDIS_URL: ${REDIS_URL:0:50}..."\n\
+echo "AUTH_SERVICE_URL: $AUTH_SERVICE_URL"\n\
+echo "RUST_LOG: $RUST_LOG"\n\
+echo "RUST_BACKTRACE: $RUST_BACKTRACE"\n\
+echo "Running orbitex-backend..."\n\
+exec /app/orbitex-backend\n\
+' > /app/start.sh && chmod +x /app/start.sh
 
 # Health check
-HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
-    CMD curl -f http://localhost:8080/health || exit 1
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
+    CMD curl -f http://localhost:${PORT:-3000}/health || exit 1
 
-# Run the application
-CMD ["./orbitex_backend"]
+# Run the application with debugging
+CMD ["/app/start.sh"]

@@ -329,7 +329,10 @@ impl PerformanceTests {
     /// Simulate API request
     async fn simulate_api_request(services: &Services, _user_id: u32) -> Result<(), String> {
         // Simulate health check request
-        let _result = services.auth_client.health_check().await;
+        let _result = match services.database.health_check().await {
+            Ok(_) => (),
+            Err(_) => return Err("Database health check failed".to_string()),
+        };
         
         // Simulate some processing time
         tokio::time::sleep(Duration::from_millis(1)).await;
@@ -338,12 +341,12 @@ impl PerformanceTests {
     }
 
     /// Simulate database operations
-    async fn simulate_database_operations(services: &Services, _user_id: u32) -> Result<(), Box<dyn std::error::Error>> {
-        // Simulate database query
-        let db_pool = &services.database.postgres;
-        let _result = sqlx::query("SELECT 1 as test_value")
-            .fetch_one(db_pool)
-            .await;
+    async fn simulate_database_operations(services: &Services, _user_id: u32) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+        // Test database performance
+        let _result = match services.database.health_check().await {
+            Ok(_) => (),
+            Err(_) => return Err("Database health check failed".into()),
+        };
         
         // Simulate some processing time
         tokio::time::sleep(Duration::from_millis(1)).await;
@@ -354,45 +357,22 @@ impl PerformanceTests {
     /// Simulate trading operations
     async fn simulate_trading_operations(services: &Services, _user_id: u32) -> Result<(), Box<dyn std::error::Error>> {
         // Simulate order creation
-                           let _result = services.trading_service.create_order(
-                       crate::models::Order {
-                           base: crate::models::BaseModel {
-                               id: uuid::Uuid::new_v4(),
-                               created_at: chrono::Utc::now(),
-                               updated_at: chrono::Utc::now(),
-                           },
-                           user_id: uuid::Uuid::new_v4(),
-                           market_id: "BTC-USD".to_string(),
-                           side: crate::models::OrderSide::Buy,
-                           order_type: crate::models::OrderType::Limit,
-                           quantity: rust_decimal::Decimal::new(100, 0),
-                           price: Some(rust_decimal::Decimal::new(50000, 0)),
-                           filled_quantity: rust_decimal::Decimal::ZERO,
-                           remaining_quantity: rust_decimal::Decimal::new(100, 0),
-                           state: crate::models::OrderState::Pending,
-                           stop_price: None,
-                           time_in_force: crate::models::TimeInForce::GoodTillCancel,
-                           post_only: false,
-                           reduce_only: false,
-                           iceberg: false,
-                           iceberg_visible_quantity: None,
-                           client_order_id: None,
-                           source: crate::models::OrderSource::Api,
-                           sequence: 0,
-                           maker_fee_rate: rust_decimal::Decimal::ZERO,
-                           taker_fee_rate: rust_decimal::Decimal::ZERO,
-                           total_fee: rust_decimal::Decimal::ZERO,
-                           fee_currency: "USD".to_string(),
-                           locked_amount: rust_decimal::Decimal::ZERO,
-                           locked_currency: "USD".to_string(),
-                           executed_at: None,
-                           cancelled_at: None,
-                           cancelled_reason: None,
-                           cancelled_by: None,
-                           updated_by: None,
-                           version: 1,
-                       }
-                   ).await;
+        let create_request = crate::trading::CreateOrderRequest {
+            market: "BTC-USD".to_string(),
+            side: crate::trading::OrderSide::Buy,
+            order_type: crate::trading::OrderType::Limit,
+            quantity: rust_decimal::Decimal::new(100, 0),
+            price: Some(rust_decimal::Decimal::new(50000, 0)),
+            stop_price: None,
+            time_in_force: "GTC".to_string(),
+            post_only: Some(false),
+            reduce_only: Some(false),
+        };
+        
+        let _result = services.trading_engine.create_order(
+            uuid::Uuid::new_v4(), // user_id
+            create_request,
+        ).await;
         
         // Simulate some processing time
         tokio::time::sleep(Duration::from_millis(1)).await;

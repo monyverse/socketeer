@@ -18,6 +18,21 @@ pub struct BackupConfig {
     pub parallel_backups: u32,
 }
 
+impl Default for BackupConfig {
+    fn default() -> Self {
+        Self {
+            backup_directory: "/tmp/backups".to_string(),
+            retention_days: 30,
+            backup_interval: std::time::Duration::from_secs(24 * 60 * 60), // 24 hours
+            compression_enabled: true,
+            encryption_enabled: false,
+            encryption_key: "".to_string(),
+            max_backup_size_mb: 1024, // 1GB
+            parallel_backups: 2,
+        }
+    }
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct BackupMetadata {
     pub id: uuid::Uuid,

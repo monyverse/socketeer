@@ -1,5 +1,4 @@
 use std::sync::Arc;
-use tokio::signal;
 use tracing::{info, error};
 
 mod config;
@@ -35,140 +34,94 @@ use database::Database;
 use api::ApiServer;
 use services::Services;
 use monitoring::Metrics;
-use networking::{NetworkManager, NetworkConfig};
-use loadbalancing::{LoadBalancer, LoadBalancerConfig};
-
-// Phase 3E: Integration and Enhancement imports
-use auth_client::AuthClient;
-use risk_management::{PositionMonitor, MarginManager, RiskLimits, RiskAlerts};
-use compliance::{RegulatoryReporting, AuditTrail};
-
-// Phase 3F: Production Deployment imports
-use testing::{IntegrationTests, PerformanceTests, SecurityTests, ComplianceTests, EndToEndTests};
-use deployment::{BlueGreenDeployment, MonitoringStack, BackupSystem, CICDPipeline};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    // Initialize logging
+    // Initialize tracing
     tracing_subscriber::fmt()
-        .with_env_filter("orbitex_backend=debug,tower_http=debug")
+        .with_env_filter("info")
         .init();
 
-    info!("Starting Orbitex Backend v{} (Phase 2 Infrastructure)", env!("CARGO_PKG_VERSION"));
+    info!("🚀 Starting Orbitex Backend...");
 
     // Load configuration
-    let config = Config::load()?;
-    info!("Configuration loaded successfully");
+    let config = match Config::load() {
+        Ok(cfg) => {
+            info!("✅ Configuration loaded successfully");
+            cfg
+        }
+        Err(e) => {
+            error!("❌ Failed to load configuration: {}", e);
+            return Err(e.into());
+        }
+    };
+
+    // Initialize database connection
+    let database = match Database::new(&config.database, &config.redis).await {
+        Ok(db) => {
+            info!("✅ Database connection established");
+            db
+        }
+        Err(e) => {
+            error!("❌ Failed to connect to database: {}", e);
+            error!("❌ Railway database connection failed. Please check your Railway credentials.");
+            error!("❌ Make sure the Railway databases are running and accessible.");
+            return Err(e.into());
+        }
+    };
 
     // Initialize metrics
-    let metrics = Arc::new(Metrics::new()?);
-    info!("Metrics initialized");
-
-    // Initialize database connections
-    let database = Database::new(&config.database, &config.redis).await?;
-    info!("Database connections established");
-
-    // Initialize Phase 2 infrastructure components
-    let network_config = NetworkConfig::default();
-    let network_manager = Arc::new(NetworkManager::new(network_config));
-    network_manager.initialize().await?;
-
-    let load_balancer_config = LoadBalancerConfig::default();
-    let load_balancer = LoadBalancer::new(load_balancer_config);
-    info!("Load balancer initialized");
-
-    // Initialize Phase 3E: Integration and Enhancement services
-    let auth_client = Arc::new(AuthClient::new(&config)?);
-    let audit_trail = Arc::new(AuditTrail::new(database.clone()));
-    let position_monitor = Arc::new(PositionMonitor::new(database.clone()));
-    let margin_manager = Arc::new(MarginManager::new(database.clone()));
-    let risk_limits = Arc::new(RiskLimits::new(database.clone()));
-    let risk_alerts = Arc::new(RiskAlerts::new(database.clone()));
-    let regulatory_reporting = Arc::new(RegulatoryReporting::new(database.clone(), audit_trail.clone()));
-    
-    info!("Phase 3E services initialized");
+    let metrics = match Metrics::new() {
+        Ok(m) => {
+            info!("✅ Metrics system initialized");
+            Arc::new(m)
+        }
+        Err(e) => {
+            error!("❌ Failed to initialize metrics: {}", e);
+            return Err(e.into());
+        }
+    };
 
     // Initialize services
-    let services = Arc::new(Services::new(
-        database.clone(),
-        config.clone(),
-        metrics.clone(),
-    ).await?);
-    info!("Services initialized");
+    let services = match Services::new(database, config.clone(), metrics.clone()).await {
+        Ok(svc) => {
+            info!("✅ Services initialized successfully");
+            Arc::new(svc)
+        }
+        Err(e) => {
+            error!("❌ Failed to initialize services: {}", e);
+            return Err(e.into());
+        }
+    };
 
     // Initialize API server
-    let api_server = ApiServer::new(
-        services.clone(),
+    let api_server = match ApiServer::new(
+        services,
         config.api.clone(),
-        config.clone(),
-        metrics.clone(),
-    ).await?;
-    info!("API server initialized");
-
-    // Start all services
-    let api_handle = tokio::spawn(async move { 
-        if let Err(e) = api_server.run().await {
-            error!("API server error: {}", e);
+        config,
+        metrics,
+    ).await {
+        Ok(server) => {
+            info!("✅ API server initialized successfully");
+            server
         }
-    });
+        Err(e) => {
+            error!("❌ Failed to initialize API server: {}", e);
+            return Err(e.into());
+        }
+    };
 
-    let trading_service = services.trading_service.clone();
-    let blockchain_service = services.blockchain_service.clone();
-    let notification_service = services.notification_service.clone();
+    info!("🎯 Starting API server...");
     
-    let trading_handle = tokio::spawn(async move { 
-        if let Err(e) = trading_service.run().await {
-            error!("Trading service error: {}", e);
+    // Run the API server
+    match api_server.run().await {
+        Ok(_) => {
+            info!("✅ API server stopped gracefully");
+            Ok(())
         }
-    });
-
-    let blockchain_handle = tokio::spawn(async move { 
-        if let Err(e) = blockchain_service.run().await {
-            error!("Blockchain service error: {}", e);
-        }
-    });
-
-    let notification_handle = tokio::spawn(async move { 
-        if let Err(e) = notification_service.run().await {
-            error!("Notification service error: {}", e);
-        }
-    });
-
-    // Start Phase 2 infrastructure components
-    let network_manager_clone = network_manager.clone();
-    let network_handle = tokio::spawn(async move {
-        if let Err(e) = network_manager_clone.start().await {
-            error!("Network manager error: {}", e);
-        }
-    });
-
-    info!("All services started successfully (Phase 2 Infrastructure)");
-
-    // Wait for shutdown signal
-    match signal::ctrl_c().await {
-        Ok(()) => {
-            info!("Received shutdown signal, stopping services...");
-        }
-        Err(err) => {
-            error!("Error waiting for shutdown signal: {}", err);
+        Err(e) => {
+            error!("❌ API server error: {}", e);
+            Err(e.into())
         }
     }
-
-    // Graceful shutdown
-    info!("Shutting down services...");
-    
-    // Stop Phase 2 services
-    if let Err(e) = network_manager.stop().await {
-        error!("Error stopping network manager: {}", e);
-    }
-    
-    // Cancel all tasks
-    api_handle.abort();
-    trading_handle.abort();
-    blockchain_handle.abort();
-    notification_handle.abort();
-    network_handle.abort();
-
-    info!("Orbitex Backend shutdown complete (Phase 2 Infrastructure)");
-    Ok(())
 }
