@@ -1,0 +1,106 @@
+services:
+  - type: web
+    name: orbitex
+    env: ruby
+    plan: starter
+    buildCommand: |
+      gem install bundler:2.4.22
+      bundle install --jobs 4 --retry 3
+      bundle exec rake assets:precompile
+      bundle exec rake db:migrate
+    startCommand: bundle exec puma --config config/puma.rb
+    healthCheckPath: /health
+    envVars:
+      - key: RAILS_ENV
+        value: production
+      - key: RAILS_MASTER_KEY
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: orbitex-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: orbitex-redis
+          property: connectionString
+      - key: TIMEZONE
+        value: UTC
+      - key: FORCE_SECURE_CONNECTION
+        value: true
+      - key: RAILS_LOG_TO_STDOUT
+        value: true
+      - key: DATABASE_ADAPTER
+        value: postgresql
+      - key: DATABASE_SUPPORT_JSON
+        value: true
+      - key: DATABASE_COLLATION
+        value: utf8_general_ci
+      - key: RAILS_MAX_THREADS
+        value: 16
+      - key: WEB_CONCURRENCY
+        value: 4
+      - key: SIDEKIQ_CONCURRENCY
+        value: 10
+      - key: SIDEKIQ_REDIS_POOL_SIZE
+        value: 10
+      - key: LOG_LEVEL
+        value: info
+      - key: ALLOWED_ORIGINS
+        value: "*"
+      - key: CORS_CREDENTIALS
+        value: false
+      - key: SENTRY_TRACES_SAMPLE_RATE
+        value: 0.1
+      - key: APP_VERSION
+        value: 1.0.0
+    autoDeploy: true
+    scaling:
+      minInstances: 1
+      maxInstances: 3
+      targetMemoryUtilizationPercent: 70
+      targetCPUUtilizationPercent: 70
+
+  - type: worker
+    name: orbitex-sidekiq
+    env: ruby
+    plan: starter
+    buildCommand: |
+      gem install bundler:2.4.22
+      bundle install --jobs 4 --retry 3
+    startCommand: bundle exec sidekiq -C config/sidekiq.yml
+    envVars:
+      - key: RAILS_ENV
+        value: production
+      - key: RAILS_MASTER_KEY
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: orbitex-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: orbitex-redis
+          property: connectionString
+      - key: SIDEKIQ_CONCURRENCY
+        value: 10
+      - key: SIDEKIQ_REDIS_POOL_SIZE
+        value: 10
+      - key: LOG_LEVEL
+        value: info
+    autoDeploy: true
+
+databases:
+  - name: orbitex-db
+    databaseName: orbitex
+    user: orbitex
+    plan: starter
+    ipAllowList: []
+
+services:
+  - type: redis
+    name: orbitex-redis
+    plan: starter
+    maxmemoryPolicy: allkeys-lru
+    ipAllowList: []

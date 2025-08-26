@@ -1,0 +1,11 @@
+#!/usr/bin/env ruby
+
+# encoding: UTF-8
+# frozen_string_literal: true
+
+# Ensure we're using the correct Ruby environment
+ENV['PATH'] = "#{ENV['HOME']}/.rbenv/shims:#{ENV['HOME']}/.rbenv/bin:#{ENV['PATH']}"
+
+APP_PATH = File.expand_path('../config/application', __dir__)
+require_relative '../config/boot'
+require 'rails/commands'

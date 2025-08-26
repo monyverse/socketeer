@@ -1,0 +1,10 @@
+source 'https://rubygems.org'
+# List your plugins here.
+
+# Custom gems - commented out for now as they're not available
+# gem 'orbitex-dash', '~> 2.6.1'
+# gem 'orbitex-litecoin', '~> 2.6.1'
+# gem 'orbitex-bitcoincash', '~> 2.6.1'
+# gem 'orbitex-ripple', '~> 2.6.1'
+# gem 'orbitex-bitgo', '~> 2.6.6'
+# gem 'orbitex-electrum', '~> 2.6.2'

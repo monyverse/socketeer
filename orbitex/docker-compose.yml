@@ -1,0 +1,137 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: orbitex_development
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes --requirepass password
+    healthcheck:
+      test: ["CMD", "redis-cli", "--no-auth-warning", "-a", "password", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  web:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      RAILS_ENV: development
+      DATABASE_URL: postgresql://postgres:password@db:5432/orbitex_development
+      REDIS_URL: redis://:password@redis:6379/0
+      DATABASE_ADAPTER: postgresql
+      DATABASE_HOST: db
+      DATABASE_USER: postgres
+      DATABASE_PASS: password
+      DATABASE_PORT: 5432
+      TIMEZONE: UTC
+      RAILS_LOG_TO_STDOUT: "true"
+      RAILS_SERVE_STATIC_FILES: "true"
+      # Security headers
+      FORCE_SSL: "false"
+      # Performance
+      RAILS_MAX_THREADS: 5
+      WEB_CONCURRENCY: 2
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - .:/home/app
+      - bundle_cache:/opt/vendor/bundle
+      - node_modules:/home/app/node_modules
+      - rails_cache:/home/app/tmp/cache
+    command: |
+      bash -c "
+        bundle install &&
+        bundle exec rails db:prepare &&
+        bundle exec rails server -b 0.0.0.0
+      "
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # Optional: Sidekiq for background jobs
+  sidekiq:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      RAILS_ENV: development
+      DATABASE_URL: postgresql://postgres:password@db:5432/orbitex_development
+      REDIS_URL: redis://:password@redis:6379/0
+      DATABASE_ADAPTER: postgresql
+      DATABASE_HOST: db
+      DATABASE_USER: postgres
+      DATABASE_PASS: password
+      DATABASE_PORT: 5432
+      TIMEZONE: UTC
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      web:
+        condition: service_started
+    volumes:
+      - .:/home/app
+      - bundle_cache:/opt/vendor/bundle
+    command: bundle exec sidekiq
+    restart: unless-stopped
+
+  # Optional: Mailhog for email testing
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    ports:
+      - "1025:1025"  # SMTP
+      - "8025:8025"  # Web UI
+    restart: unless-stopped
+
+  # Optional: Database admin tool
+  adminer:
+    image: adminer:4.8.1
+    ports:
+      - "8080:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+      ADMINER_DESIGN: hydra
+    depends_on:
+      - db
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+  bundle_cache:
+  node_modules:
+  rails_cache:
