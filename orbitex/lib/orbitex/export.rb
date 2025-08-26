@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module orbitex
+module Orbitex
   class Export
     def initialize; end
 

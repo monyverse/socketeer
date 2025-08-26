@@ -1,7 +1,7 @@
 # encoding: UTF-8
 # frozen_string_literal: true
 
-module orbitex
+module Orbitex
   class Import
     attr_accessor :data
 

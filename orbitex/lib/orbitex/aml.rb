@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module orbitex
+module Orbitex
   module AML
     class << self
       attr_accessor :adapter

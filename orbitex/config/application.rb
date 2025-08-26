@@ -9,12 +9,9 @@ require "rails/all"
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
 
-# Enable YAML aliases for Rails 7
-YAML.singleton_class.define_method(:load_file) do |file|
-  YAML.load_file(file, aliases: true)
-end
 
-module orbitex
+
+module Orbitex
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 7.1
@@ -45,11 +42,7 @@ module orbitex
     config.active_support.time_precision = 3
     
     # Session store configuration
-    config.session_store :redis_store, {
-      servers: [{ host: ENV.fetch('REDIS_HOST', 'localhost'), port: ENV.fetch('REDIS_PORT', 6379) }],
-      key: '_backend_rust_session',
-      expire_after: 1.day
-    }
+    config.session_store :cookie_store, key: '_orbitex_session'
     
     # Cache store configuration
     config.cache_store = :redis_cache_store, {

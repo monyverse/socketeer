@@ -1,7 +1,7 @@
 # encoding: UTF-8
 # frozen_string_literal: true
 
-namespace :auth-service do
+namespace :auth_service do
   desc 'Refresh access level for auth-service members.'
   task levels: :environment do
     url = "https://#{ENV.fetch('auth-service_DOMAIN')}/api/account"

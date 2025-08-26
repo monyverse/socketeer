@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module orbitex
+module Orbitex
   class Airdrop
     def process(src_user, params)
       Transfer.transaction do

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module orbitex
+module Orbitex
   module Upstream
     class Opendax < orbitex::Upstream::Base
       def initialize(config)
