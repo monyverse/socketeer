@@ -24,38 +24,20 @@ services:
         value: true
       - key: RAILS_LOG_TO_STDOUT
         value: true
-      - key: JWT_PUBLIC_KEY
+      - key: JWT_SECRET
         generateValue: true
-      - key: JWT_ALGORITHM
-        value: RS256
-      - key: JWT_AUDIENCE
-        value: orbitex
-      - key: JWT_ISSUED_AT_LEEWAY
-        value: "180"
-      - key: API_CORS_ORIGINS
-        value: "*"
-      - key: API_CORS_ALLOW_CREDENTIALS
-        value: "false"
-      - key: FORCE_SECURE_CONNECTION
-        value: "false"
-      - key: TIMEZONE
-        value: "UTC"
-      - key: URL_HOST
-        value: "orbitex.tech"
-      - key: URL_SCHEME
-        value: "https"
-      - key: METADATA_TITLE
-        value: "Orbitex Exchange"
-      - key: METADATA_DESCRIPTION
-        value: "The Opensource Cryptocurrency Exchange"
-      - key: METADATA_KEYWORDS
-        value: "orbitex,Opensource,Exchange,Cryptocurrency"
-      - key: MINIMUM_MEMBER_LEVEL_FOR_DEPOSIT
-        value: "3"
-      - key: MINIMUM_MEMBER_LEVEL_FOR_WITHDRAW
-        value: "3"
-      - key: MINIMUM_MEMBER_LEVEL_FOR_TRADING
-        value: "3"
+      - key: API_KEY_SECRET
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      - key: AUTH_SERVICE_URL
+        value: https://auth-service.onrender.com
+      - key: ORBISIGNER_URL
+        value: https://orbisigner.onrender.com
+      - key: RUN_MODE
+        value: production
+      - key: PORT
+        value: 3000
 
   - type: worker
     name: orbitex-sidekiq
@@ -65,7 +47,7 @@ services:
     buildCommand: |
       gem install bundler:2.4.22
       bundle install
-    startCommand: bundle exec sidekiq
+    startCommand: bundle exec sidekiq -C config/sidekiq.yml
     envVars:
       - key: DATABASE_URL
         fromDatabase:
@@ -77,8 +59,18 @@ services:
           property: connectionString
       - key: RAILS_ENV
         value: production
-      - key: RAILS_LOG_TO_STDOUT
-        value: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: API_KEY_SECRET
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      - key: AUTH_SERVICE_URL
+        value: https://auth-service.onrender.com
+      - key: ORBISIGNER_URL
+        value: https://orbisigner.onrender.com
+      - key: RUN_MODE
+        value: production
 
 databases:
   - name: orbitex-postgres
