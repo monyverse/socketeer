@@ -40,14 +40,14 @@ pub struct SessionInfo {
 
 pub struct SessionManager {
     config: Config,
-    redis: ConnectionManager,
+    redis: Option<ConnectionManager>,
     auth_service_url: String,
     http_client: reqwest::Client,
     session_cache: Arc<RwLock<std::collections::HashMap<String, SessionData>>>,
 }
 
 impl SessionManager {
-    pub fn new(config: Config, redis: ConnectionManager) -> Self {
+    pub fn new(config: Config, redis: Option<ConnectionManager>) -> Self {
         let auth_service_url = config.auth_service_url.clone();
         
         let http_client = reqwest::Client::builder()
@@ -148,12 +148,14 @@ impl SessionManager {
 
     /// Invalidate a session
     pub async fn invalidate_session(&self, session_id: &str) -> Result<(), anyhow::Error> {
-        // Remove from Redis
-        let session_key = format!("session:{}", session_id);
-        let _: () = redis::cmd("DEL")
-            .arg(&session_key)
-            .query_async(&mut self.redis.clone())
-            .await?;
+        // Remove from Redis if available
+        if let Some(redis) = &self.redis {
+            let session_key = format!("session:{}", session_id);
+            let _: () = redis::cmd("DEL")
+                .arg(&session_key)
+                .query_async(&mut redis.clone())
+                .await?;
+        }
 
         // Remove from cache
         self.remove_cached_session(session_id).await?;
@@ -167,73 +169,89 @@ impl SessionManager {
 
     /// Get all active sessions for a user
     pub async fn get_user_sessions(&self, user_id: Uuid) -> Result<Vec<Session>, anyhow::Error> {
-        let pattern = format!("session:*");
-        let keys: Vec<String> = redis::cmd("KEYS")
-            .arg(&pattern)
-            .query_async(&mut self.redis.clone())
-            .await?;
+        if let Some(redis) = &self.redis {
+            let pattern = format!("session:*");
+            let keys: Vec<String> = redis::cmd("KEYS")
+                .arg(&pattern)
+                .query_async(&mut redis.clone())
+                .await?;
 
-        let mut sessions = Vec::new();
-        for key in keys {
-            if let Ok(session) = self.get_session_from_redis(&key[8..]).await {
-                if session.user_id == user_id && session.is_active {
-                    sessions.push(session);
+            let mut sessions = Vec::new();
+            for key in keys {
+                if let Ok(session) = self.get_session_from_redis(&key[8..]).await {
+                    if session.user_id == user_id && session.is_active {
+                        sessions.push(session);
+                    }
                 }
             }
-        }
 
-        Ok(sessions)
+            Ok(sessions)
+        } else {
+            // Redis not available, return empty list
+            warn!("Redis not available, returning empty session list");
+            Ok(Vec::new())
+        }
     }
 
     /// Store session in Redis
     async fn store_session_in_redis(&self, session: &Session) -> Result<(), anyhow::Error> {
-        let session_key = format!("session:{}", session.id);
-        let session_json = serde_json::to_string(session)?;
-        
-        let _: () = redis::cmd("SETEX")
-            .arg(&session_key)
-            .arg(self.config.security.session_timeout)
-            .arg(&session_json)
-            .query_async(&mut self.redis.clone())
-            .await?;
+        if let Some(redis) = &self.redis {
+            let session_key = format!("session:{}", session.id);
+            let session_json = serde_json::to_string(session)?;
+            
+            let _: () = redis::cmd("SETEX")
+                .arg(&session_key)
+                .arg(self.config.security.session_timeout)
+                .arg(&session_json)
+                .query_async(&mut redis.clone())
+                .await?;
+        } else {
+            warn!("Redis not available, session not stored");
+        }
 
         Ok(())
     }
 
     /// Get session from Redis
     async fn get_session_from_redis(&self, session_id: &str) -> Result<Session, anyhow::Error> {
-        let session_key = format!("session:{}", session_id);
-        let session_json: Option<String> = redis::cmd("GET")
-            .arg(&session_key)
-            .query_async(&mut self.redis.clone())
-            .await?;
+        if let Some(redis) = &self.redis {
+            let session_key = format!("session:{}", session_id);
+            let session_json: Option<String> = redis::cmd("GET")
+                .arg(&session_key)
+                .query_async(&mut redis.clone())
+                .await?;
 
-        match session_json {
-            Some(json) => {
-                let session: Session = serde_json::from_str(&json)?;
-                Ok(session)
+            match session_json {
+                Some(json) => {
+                    let session: Session = serde_json::from_str(&json)?;
+                    Ok(session)
+                }
+                None => Err(anyhow!("Session not found")),
             }
-            None => Err(anyhow!("Session not found")),
+        } else {
+            Err(anyhow!("Redis not available"))
         }
     }
 
     /// Update session activity
     async fn update_session_activity(&self, session_id: &str) -> Result<(), anyhow::Error> {
-        let session_key = format!("session:{}", session_id);
-        let now = Utc::now();
-        
-        // Update last_activity in Redis
-        let _: () = redis::cmd("HSET")
-            .arg(&session_key)
-            .arg("last_activity")
-            .arg(now.timestamp())
-            .query_async(&mut self.redis.clone())
-            .await?;
+        if let Some(redis) = &self.redis {
+            let session_key = format!("session:{}", session_id);
+            let now = Utc::now();
+            
+            // Update last_activity in Redis
+            let _: () = redis::cmd("HSET")
+                .arg(&session_key)
+                .arg("last_activity")
+                .arg(now.timestamp())
+                .query_async(&mut redis.clone())
+                .await?;
+        }
 
         // Update cache
         let mut cache = self.session_cache.write().await;
         if let Some(session_data) = cache.get_mut(session_id) {
-            session_data.session_info.last_activity = now;
+            session_data.session_info.last_activity = Utc::now();
         }
 
         Ok(())
@@ -321,26 +339,30 @@ impl SessionManager {
 
     /// Clean up expired sessions
     pub async fn cleanup_expired_sessions(&self) -> Result<(), anyhow::Error> {
-        let pattern = "session:*";
-        let keys: Vec<String> = redis::cmd("KEYS")
-            .arg(pattern)
-            .query_async(&mut self.redis.clone())
-            .await?;
+        if let Some(redis) = &self.redis {
+            let pattern = "session:*";
+            let keys: Vec<String> = redis::cmd("KEYS")
+                .arg(pattern)
+                .query_async(&mut redis.clone())
+                .await?;
 
-        let now = Utc::now();
-        let mut expired_count = 0;
+            let now = Utc::now();
+            let mut expired_count = 0;
 
-        for key in keys {
-            if let Ok(session) = self.get_session_from_redis(&key[8..]).await {
-                if now > session.expires_at {
-                    self.invalidate_session(&session.id.to_string()).await?;
-                    expired_count += 1;
+            for key in keys {
+                if let Ok(session) = self.get_session_from_redis(&key[8..]).await {
+                    if now > session.expires_at {
+                        self.invalidate_session(&session.id.to_string()).await?;
+                        expired_count += 1;
+                    }
                 }
             }
-        }
 
-        if expired_count > 0 {
-            info!("Cleaned up {} expired sessions", expired_count);
+            if expired_count > 0 {
+                info!("Cleaned up {} expired sessions", expired_count);
+            }
+        } else {
+            warn!("Redis not available, skipping session cleanup");
         }
 
         Ok(())

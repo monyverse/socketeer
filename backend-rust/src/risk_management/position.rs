@@ -5,7 +5,7 @@ use uuid::Uuid;
 use chrono::{DateTime, Utc};
 use rust_decimal::Decimal;
 use rust_decimal::prelude::ToPrimitive;
-use tracing::{info, warn, error};
+use tracing::info;
 
 use crate::models::{Order, OrderSide};
 use crate::models::trade::Trade;

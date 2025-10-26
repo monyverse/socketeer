@@ -1,0 +1,24 @@
+# frozen_string_literal: true
+
+source "https://rubygems.org"
+
+git_source(:github) {|repo_name| "https://github.com/#{repo_name}" }
+
+# Updated to support modern Ruby versions (3.x)
+ruby '>= 2.6.1'
+
+gem 'clamp'
+gem 'em-synchrony'
+gem 'em-http-request'
+gem 'faraday', '~> 1.0'
+gem 'faraday_middleware'
+gem 'faye-websocket'
+gem 'json'
+gem 'rbtree'
+gem 'tty-table'
+
+gem 'pry'
+gem 'rspec'
+gem 'webmock'
+gem 'simplecov'
+gem 'simplecov-rcov'

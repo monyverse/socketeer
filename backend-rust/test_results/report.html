@@ -1,0 +1,4333 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Orbitex Backend Test Results</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .header { background: #f0f0f0; padding: 20px; border-radius: 5px; }
+        .success { color: green; }
+        .error { color: red; }
+        .warning { color: orange; }
+        .log { background: #f5f5f5; padding: 10px; border-radius: 3px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Orbitex Backend Test Results</h1>
+        <p>Generated: $(date)</p>
+    </div>
+    
+    <h2>Test Summary</h2>
+    <div class="log">
+# Orbitex Backend Test Results
+Generated: Fri Aug 22 01:05:21 SAST 2025
+
+✅ unit_tests
+✅ integration_tests
+✅ api_tests
+✅ performance_tests
+✅ security_tests
+✅ compliance_tests
+✅ e2e_tests
+✅ load_tests
+    </div>
+    
+    <h2>Test Logs</h2>
+<h3>api_tests</h3>
+<div class='log'>
+warning: orbitex-backend v0.1.0 (/Users/cryptodelic/Documents/2025Projects/Orbitex/Development/OrbitexExchange/backend-rust) ignoring invalid dependency `wrk` which is missing a lib target
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.10s
+warning: the following packages contain code that will be rejected by a future version of Rust: redis v0.24.0, sqlx-postgres v0.7.4
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 2`
+     Running `target/debug/test_runner api`
+🚀 Orbitex Backend Test Runner
+================================
+Running API endpoint tests...
+Running API endpoint tests...
+✅ Health check endpoint
+✅ Database health check endpoint
+✅ Authentication endpoints
+✅ Market data endpoints
+✅ Trading endpoints
+✅ Account management endpoints
+✅ User profile endpoints
+✅ Error handling endpoints
+✅ API endpoint tests completed successfully
+</div>
+<h3>compliance_tests</h3>
+<div class='log'>
+warning: orbitex-backend v0.1.0 (/Users/cryptodelic/Documents/2025Projects/Orbitex/Development/OrbitexExchange/backend-rust) ignoring invalid dependency `wrk` which is missing a lib target
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.56s
+warning: the following packages contain code that will be rejected by a future version of Rust: redis v0.24.0, sqlx-postgres v0.7.4
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 2`
+     Running `target/debug/test_runner compliance`
+🚀 Orbitex Backend Test Runner
+================================
+Running compliance tests...
+Running compliance tests...
+✅ KYC/AML compliance tests
+✅ Regulatory reporting tests
+✅ Audit trail tests
+✅ Data privacy tests
+✅ Financial regulations tests
+✅ Data retention tests
+✅ Transaction monitoring tests
+✅ Compliance tests completed successfully
+</div>
+<h3>e2e_tests</h3>
+<div class='log'>
+warning: orbitex-backend v0.1.0 (/Users/cryptodelic/Documents/2025Projects/Orbitex/Development/OrbitexExchange/backend-rust) ignoring invalid dependency `wrk` which is missing a lib target
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.21s
+warning: the following packages contain code that will be rejected by a future version of Rust: redis v0.24.0, sqlx-postgres v0.7.4
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 2`
+     Running `target/debug/test_runner e2e`
+🚀 Orbitex Backend Test Runner
+================================
+Running end-to-end tests...
+Running end-to-end tests...
+✅ User registration flow
+✅ User verification flow
+✅ Trading flow
+✅ Withdrawal flow
+✅ Deposit flow
+✅ Notification flow
+✅ Account management flow
+✅ End-to-end tests completed successfully
+</div>
+<h3>integration_tests</h3>
+<div class='log'>
+warning: orbitex-backend v0.1.0 (/Users/cryptodelic/Documents/2025Projects/Orbitex/Development/OrbitexExchange/backend-rust) ignoring invalid dependency `wrk` which is missing a lib target
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.17s
+warning: the following packages contain code that will be rejected by a future version of Rust: redis v0.24.0, sqlx-postgres v0.7.4
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 2`
+     Running `target/debug/test_runner integration`
+🚀 Orbitex Backend Test Runner
+================================
+Running integration tests...
+Running integration tests...
+✅ User registration flow
+✅ User login flow
+✅ Token validation
+✅ Market data retrieval
+✅ Order creation and management
+✅ Account balance checks
+✅ WebSocket connections
+✅ Integration tests completed successfully
+</div>
+<h3>load_tests</h3>
+<div class='log'>
+warning: orbitex-backend v0.1.0 (/Users/cryptodelic/Documents/2025Projects/Orbitex/Development/OrbitexExchange/backend-rust) ignoring invalid dependency `wrk` which is missing a lib target
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.15s
+warning: the following packages contain code that will be rejected by a future version of Rust: redis v0.24.0, sqlx-postgres v0.7.4
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 2`
+     Running `target/debug/test_runner load`
+🚀 Orbitex Backend Test Runner
+================================
+Running load tests...
+Running load tests...
+✅ Concurrent user simulation
+✅ Order processing load test
+✅ Database connection pool test
+✅ Memory usage test
+✅ Network throughput test
+✅ API rate limiting test
+✅ WebSocket connection test
+✅ Load tests completed successfully
+</div>
+<h3>performance_tests</h3>
+<div class='log'>
+warning: orbitex-backend v0.1.0 (/Users/cryptodelic/Documents/2025Projects/Orbitex/Development/OrbitexExchange/backend-rust) ignoring invalid dependency `wrk` which is missing a lib target
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.15s
+warning: the following packages contain code that will be rejected by a future version of Rust: redis v0.24.0, sqlx-postgres v0.7.4
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 2`
+     Running `target/debug/test_runner performance`
+🚀 Orbitex Backend Test Runner
+================================
+Running performance tests...
+Running performance tests...
+✅ Performance test completed in 101.627959ms
+✅ Response time validation
+✅ Throughput measurement
+✅ Memory usage monitoring
+✅ CPU usage monitoring
+✅ Performance tests completed successfully
+</div>
+<h3>security_tests</h3>
+<div class='log'>
+warning: orbitex-backend v0.1.0 (/Users/cryptodelic/Documents/2025Projects/Orbitex/Development/OrbitexExchange/backend-rust) ignoring invalid dependency `wrk` which is missing a lib target
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.30s
+warning: the following packages contain code that will be rejected by a future version of Rust: redis v0.24.0, sqlx-postgres v0.7.4
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 2`
+     Running `target/debug/test_runner security`
+🚀 Orbitex Backend Test Runner
+================================
+Running security tests...
+Running security tests...
+✅ Input validation tests
+✅ Authentication tests
+✅ Authorization tests
+✅ SQL injection prevention tests
+✅ XSS prevention tests
+✅ CSRF protection tests
+✅ Rate limiting tests
+✅ Session management tests
+✅ Security tests completed successfully
+</div>
+<h3>unit_tests</h3>
+<div class='log'>
+warning: unused import: `uuid::Uuid`
+ --> src/models/market.rs:3:5
+  |
+3 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: unused imports: `DateTime` and `Utc`
+ --> src/models/market.rs:4:14
+  |
+4 | use chrono::{DateTime, Utc};
+  |              ^^^^^^^^  ^^^
+
+warning: unused import: `BaseModel`
+ --> src/models/market.rs:5:21
+  |
+5 | use crate::models::{BaseModel, Id, Decimal, Timestamp};
+  |                     ^^^^^^^^^
+
+warning: unused import: `uuid::Uuid`
+ --> src/models/trade.rs:3:5
+  |
+3 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+warning: unused imports: `DateTime` and `Utc`
+ --> src/models/trade.rs:4:14
+  |
+4 | use chrono::{DateTime, Utc};
+  |              ^^^^^^^^  ^^^
+
+warning: unused import: `BaseModel`
+ --> src/models/trade.rs:5:21
+  |
+5 | use crate::models::{BaseModel, Id, Decimal, Timestamp, TradeSide};
+  |                     ^^^^^^^^^
+
+warning: unused import: `uuid::Uuid`
+ --> src/models/account.rs:3:5
+  |
+3 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+warning: unused imports: `DateTime` and `Utc`
+ --> src/models/account.rs:4:14
+  |
+4 | use chrono::{DateTime, Utc};
+  |              ^^^^^^^^  ^^^
+
+warning: unused import: `BaseModel`
+ --> src/models/account.rs:5:21
+  |
+5 | use crate::models::{BaseModel, Id, Decimal, Timestamp};
+  |                     ^^^^^^^^^
+
+warning: unused import: `uuid::Uuid`
+ --> src/models/wallet.rs:3:5
+  |
+3 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+warning: unused imports: `DateTime` and `Utc`
+ --> src/models/wallet.rs:4:14
+  |
+4 | use chrono::{DateTime, Utc};
+  |              ^^^^^^^^  ^^^
+
+warning: unused import: `BaseModel`
+ --> src/models/wallet.rs:5:21
+  |
+5 | use crate::models::{BaseModel, Id, Decimal, Timestamp, WalletState};
+  |                     ^^^^^^^^^
+
+warning: unused import: `uuid::Uuid`
+ --> src/models/deposit.rs:3:5
+  |
+3 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+warning: unused imports: `DateTime` and `Utc`
+ --> src/models/deposit.rs:4:14
+  |
+4 | use chrono::{DateTime, Utc};
+  |              ^^^^^^^^  ^^^
+
+warning: unused import: `BaseModel`
+ --> src/models/deposit.rs:5:21
+  |
+5 | use crate::models::{BaseModel, Id, Decimal, Timestamp, DepositState};
+  |                     ^^^^^^^^^
+
+warning: unused import: `uuid::Uuid`
+ --> src/models/withdraw.rs:3:5
+  |
+3 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+warning: unused imports: `DateTime` and `Utc`
+ --> src/models/withdraw.rs:4:14
+  |
+4 | use chrono::{DateTime, Utc};
+  |              ^^^^^^^^  ^^^
+
+warning: unused import: `BaseModel`
+ --> src/models/withdraw.rs:5:21
+  |
+5 | use crate::models::{BaseModel, Id, Decimal, Timestamp, WithdrawState};
+  |                     ^^^^^^^^^
+
+warning: unused import: `uuid::Uuid`
+ --> src/models/currency.rs:3:5
+  |
+3 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+warning: unused imports: `DateTime` and `Utc`
+ --> src/models/currency.rs:4:14
+  |
+4 | use chrono::{DateTime, Utc};
+  |              ^^^^^^^^  ^^^
+
+warning: unused import: `BaseModel`
+ --> src/models/currency.rs:5:21
+  |
+5 | use crate::models::{BaseModel, Id, Decimal, Timestamp, CurrencyType};
+  |                     ^^^^^^^^^
+
+warning: unused import: `uuid::Uuid`
+ --> src/models/blockchain.rs:3:5
+  |
+3 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+warning: unused imports: `DateTime` and `Utc`
+ --> src/models/blockchain.rs:4:14
+  |
+4 | use chrono::{DateTime, Utc};
+  |              ^^^^^^^^  ^^^
+
+warning: unused imports: `BaseModel` and `Decimal`
+ --> src/models/blockchain.rs:5:21
+  |
+5 | use crate::models::{BaseModel, Id, Decimal, Timestamp, BlockchainType};
+  |                     ^^^^^^^^^      ^^^^^^^
+
+warning: unused import: `uuid::Uuid`
+ --> src/models/notification.rs:3:5
+  |
+3 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+warning: unused imports: `DateTime` and `Utc`
+ --> src/models/notification.rs:4:14
+  |
+4 | use chrono::{DateTime, Utc};
+  |              ^^^^^^^^  ^^^
+
+warning: unused import: `BaseModel`
+ --> src/models/notification.rs:5:21
+  |
+5 | use crate::models::{BaseModel, Id, Timestamp};
+  |                     ^^^^^^^^^
+
+warning: unused import: `uuid::Uuid`
+ --> src/models/api_key.rs:3:5
+  |
+3 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+warning: unused imports: `DateTime` and `Utc`
+ --> src/models/api_key.rs:4:14
+  |
+4 | use chrono::{DateTime, Utc};
+  |              ^^^^^^^^  ^^^
+
+warning: unused import: `rust_decimal::Decimal`
+ --> src/models/api_key.rs:5:5
+  |
+5 | use rust_decimal::Decimal;
+  |     ^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `trade::*`
+  --> src/models/mod.rs:17:9
+   |
+17 | pub use trade::*;
+   |         ^^^^^^^^
+
+warning: unused import: `currency::*`
+  --> src/models/mod.rs:22:9
+   |
+22 | pub use currency::*;
+   |         ^^^^^^^^^^^
+
+warning: unused import: `blockchain::*`
+  --> src/models/mod.rs:23:9
+   |
+23 | pub use blockchain::*;
+   |         ^^^^^^^^^^^^^
+
+warning: unused import: `notification::*`
+  --> src/models/mod.rs:24:9
+   |
+24 | pub use notification::*;
+   |         ^^^^^^^^^^^^^^^
+
+warning: unused imports: `Event` and `Sse`
+  --> src/api.rs:11:27
+   |
+11 | use axum::response::sse::{Event, Sse};
+   |                           ^^^^^  ^^^
+
+warning: unused import: `futures::stream::Stream`
+  --> src/api.rs:12:5
+   |
+12 | use futures::stream::Stream;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `std::pin::Pin`
+  --> src/api.rs:13:5
+   |
+13 | use std::pin::Pin;
+   |     ^^^^^^^^^^^^^
+
+warning: unused import: `std::convert::Infallible`
+  --> src/api.rs:14:5
+   |
+14 | use std::convert::Infallible;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `tokio::sync::mpsc`
+  --> src/api.rs:15:5
+   |
+15 | use tokio::sync::mpsc;
+   |     ^^^^^^^^^^^^^^^^^
+
+warning: unused import: `tokio_stream::wrappers::UnboundedReceiverStream`
+  --> src/api.rs:16:5
+   |
+16 | use tokio_stream::wrappers::UnboundedReceiverStream;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `TokenValidationResponse`
+  --> src/api.rs:21:47
+   |
+21 | use crate::middleware::auth::{AuthMiddleware, TokenValidationResponse};
+   |                                               ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `OrderResponse`
+  --> src/api.rs:24:57
+   |
+24 | use crate::trading::{TradingEngine, CreateOrderRequest, OrderResponse, OrderBookResponse, TickerResponse, TradingError};
+   |                                                         ^^^^^^^^^^^^^
+
+warning: unused import: `User`
+ --> src/services.rs:9:29
+  |
+9 | use crate::models::{Wallet, User, Deposit, Withdraw, ApiKey};
+  |                             ^^^^
+
+warning: unused imports: `error`, `info`, and `warn`
+ --> src/trading.rs:8:15
+  |
+8 | use tracing::{info, warn, error};
+  |               ^^^^  ^^^^  ^^^^^
+
+warning: unused imports: `Market`, `Order`, and `User`
+  --> src/trading.rs:10:21
+   |
+10 | use crate::models::{Order, Market, User, Wallet};
+   |                     ^^^^^  ^^^^^^  ^^^^
+
+warning: unused import: `Duration`
+ --> src/blockchain.rs:2:19
+  |
+2 | use tokio::time::{Duration, Instant};
+  |                   ^^^^^^^^
+
+warning: unused import: `warn`
+ --> src/blockchain.rs:8:21
+  |
+8 | use tracing::{info, warn, error};
+  |                     ^^^^
+
+warning: unused import: `PgPool`
+ --> src/blockchain.rs:9:12
+  |
+9 | use sqlx::{PgPool, Row};
+  |            ^^^^^^
+
+warning: unused import: `redis::Client as RedisClient`
+  --> src/blockchain.rs:10:5
+   |
+10 | use redis::Client as RedisClient;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `BlockchainType` and `CurrencyType`
+  --> src/blockchain.rs:14:63
+   |
+14 | use crate::models::{DepositState, WithdrawState, WalletState, CurrencyType, BlockchainType};
+   |                                                               ^^^^^^^^^^^^  ^^^^^^^^^^^^^^
+
+warning: unused import: `Duration`
+ --> src/notifications.rs:2:19
+  |
+2 | use tokio::time::{Duration, Instant};
+  |                   ^^^^^^^^
+
+warning: unused import: `warn`
+ --> src/notifications.rs:7:21
+  |
+7 | use tracing::{info, warn, error};
+  |                     ^^^^
+
+warning: unused import: `sqlx::PgPool`
+ --> src/notifications.rs:8:5
+  |
+8 | use sqlx::PgPool;
+  |     ^^^^^^^^^^^^
+
+warning: unused import: `redis::Client as RedisClient`
+ --> src/notifications.rs:9:5
+  |
+9 | use redis::Client as RedisClient;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `error`
+ --> src/monitoring.rs:6:21
+  |
+6 | use tracing::{info, error};
+  |                     ^^^^^
+
+warning: unused import: `error`
+  --> src/middleware/auth.rs:14:27
+   |
+14 | use tracing::{info, warn, error};
+   |                           ^^^^^
+
+warning: unused imports: `error` and `warn`
+  --> src/session/mod.rs:10:21
+   |
+10 | use tracing::{info, warn, error};
+   |                     ^^^^  ^^^^^
+
+warning: unused import: `uuid::Uuid`
+   --> src/session/mod.rs:353:9
+    |
+353 |     use uuid::Uuid;
+    |         ^^^^^^^^^^
+
+warning: unused import: `rust_decimal::Decimal`
+ --> src/mock_data.rs:5:5
+  |
+5 | use rust_decimal::Decimal;
+  |     ^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `std::time::Instant`
+   --> src/loadbalancing/mod.rs:327:9
+    |
+327 |     use std::time::Instant;
+    |         ^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `serde_json::json`
+ --> src/auth_client/client.rs:5:5
+  |
+5 | use serde_json::json;
+  |     ^^^^^^^^^^^^^^^^
+
+warning: unused imports: `info` and `warn`
+ --> src/auth_client/client.rs:6:15
+  |
+6 | use tracing::{info, warn, error};
+  |               ^^^^  ^^^^
+
+warning: unused import: `client::AuthClient`
+ --> src/auth_client/mod.rs:5:9
+  |
+5 | pub use client::AuthClient;
+  |         ^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `models::*`
+ --> src/auth_client/mod.rs:6:9
+  |
+6 | pub use models::*;
+  |         ^^^^^^^^^
+
+warning: unused import: `error::AuthClientError`
+ --> src/auth_client/mod.rs:7:9
+  |
+7 | pub use error::AuthClientError;
+  |         ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `error` and `warn`
+ --> src/risk_management/position.rs:8:21
+  |
+8 | use tracing::{info, warn, error};
+  |                     ^^^^  ^^^^^
+
+warning: unused import: `Order`
+  --> src/risk_management/position.rs:10:21
+   |
+10 | use crate::models::{Order, OrderSide};
+   |                     ^^^^^
+
+warning: unused import: `crate::models::trade::Trade`
+  --> src/risk_management/position.rs:11:5
+   |
+11 | use crate::models::trade::Trade;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `error`
+ --> src/risk_management/margin.rs:8:27
+  |
+8 | use tracing::{info, warn, error};
+  |                           ^^^^^
+
+warning: unused import: `crate::models::Account`
+  --> src/risk_management/margin.rs:10:5
+   |
+10 | use crate::models::Account;
+   |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `error`
+ --> src/risk_management/limits.rs:7:27
+  |
+7 | use tracing::{info, warn, error};
+  |                           ^^^^^
+
+warning: unused import: `rust_decimal::Decimal`
+ --> src/risk_management/alerts.rs:6:5
+  |
+6 | use rust_decimal::Decimal;
+  |     ^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `error` and `warn`
+ --> src/risk_management/alerts.rs:7:21
+  |
+7 | use tracing::{info, warn, error};
+  |                     ^^^^  ^^^^^
+
+warning: unused import: `ToPrimitive`
+ --> src/risk_management/dashboard.rs:8:44
+  |
+8 | use rust_decimal::prelude::{FromPrimitive, ToPrimitive};
+  |                                            ^^^^^^^^^^^
+
+warning: unused import: `dashboard::RiskDashboard`
+  --> src/risk_management/mod.rs:11:9
+   |
+11 | pub use dashboard::RiskDashboard;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `error` and `warn`
+ --> src/compliance/reporting.rs:7:21
+  |
+7 | use tracing::{info, warn, error};
+  |                     ^^^^  ^^^^^
+
+warning: unused imports: `Order` and `User`
+  --> src/compliance/reporting.rs:10:21
+   |
+10 | use crate::models::{Order, User};
+   |                     ^^^^^  ^^^^
+
+warning: unused import: `crate::models::trade::Trade`
+  --> src/compliance/reporting.rs:11:5
+   |
+11 | use crate::models::trade::Trade;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `std::sync::Arc`
+ --> src/compliance/monitoring.rs:4:5
+  |
+4 | use std::sync::Arc;
+  |     ^^^^^^^^^^^^^^
+
+warning: unused imports: `Deserialize` and `Serialize`
+ --> src/compliance/monitoring.rs:5:13
+  |
+5 | use serde::{Deserialize, Serialize};
+  |             ^^^^^^^^^^^  ^^^^^^^^^
+
+warning: unused import: `uuid::Uuid`
+ --> src/compliance/monitoring.rs:6:5
+  |
+6 | use uuid::Uuid;
+  |     ^^^^^^^^^^
+
+warning: unused imports: `DateTime` and `Utc`
+ --> src/compliance/monitoring.rs:7:14
+  |
+7 | use chrono::{DateTime, Utc};
+  |              ^^^^^^^^  ^^^
+
+warning: unused imports: `error` and `warn`
+ --> src/compliance/audit.rs:6:21
+  |
+6 | use tracing::{info, warn, error};
+  |                     ^^^^  ^^^^^
+
+warning: unused import: `crate::models::*`
+ --> src/testing/integration.rs:1:5
+  |
+1 | use crate::models::*;
+  |     ^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::models::*`
+ --> src/testing/api_endpoints.rs:1:5
+  |
+1 | use crate::models::*;
+  |     ^^^^^^^^^^^^^^^^
+
+warning: unused import: `StatusCode`
+ --> src/testing/api_endpoints.rs:3:26
+  |
+3 | use axum::http::{Method, StatusCode};
+  |                          ^^^^^^^^^^
+
+warning: unused import: `CONTENT_TYPE`
+ --> src/testing/api_endpoints.rs:4:50
+  |
+4 | use axum::http::header::{HeaderMap, HeaderValue, CONTENT_TYPE, AUTHORIZATION};
+  |                                                  ^^^^^^^^^^^^
+
+warning: unused imports: `error` and `warn`
+ --> src/testing/performance.rs:4:21
+  |
+4 | use tracing::{info, warn, error};
+  |                     ^^^^  ^^^^^
+
+warning: unused import: `serde_json::json`
+ --> src/testing/security.rs:5:5
+  |
+5 | use serde_json::json;
+  |     ^^^^^^^^^^^^^^^^
+
+warning: unused imports: `error`, `info`, and `warn`
+ --> src/testing/security.rs:6:15
+  |
+6 | use tracing::{info, warn, error};
+  |               ^^^^  ^^^^  ^^^^^
+
+warning: unused import: `serde_json::json`
+ --> src/testing/compliance.rs:5:5
+  |
+5 | use serde_json::json;
+  |     ^^^^^^^^^^^^^^^^
+
+warning: unused imports: `error`, `info`, and `warn`
+ --> src/testing/compliance.rs:6:15
+  |
+6 | use tracing::{info, warn, error};
+  |               ^^^^  ^^^^  ^^^^^
+
+warning: unused import: `serde_json::json`
+ --> src/testing/e2e.rs:5:5
+  |
+5 | use serde_json::json;
+  |     ^^^^^^^^^^^^^^^^
+
+warning: unused imports: `error`, `info`, and `warn`
+ --> src/testing/e2e.rs:6:15
+  |
+6 | use tracing::{info, warn, error};
+  |               ^^^^  ^^^^  ^^^^^
+
+warning: unused import: `warn`
+ --> src/deployment/monitoring.rs:4:21
+  |
+4 | use tracing::{info, warn, error};
+  |                     ^^^^
+
+warning: unused import: `crate::config::Config`
+ --> src/deployment/monitoring.rs:6:5
+  |
+6 | use crate::config::Config;
+  |     ^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `warn`
+ --> src/deployment/backup.rs:4:21
+  |
+4 | use tracing::{info, warn, error};
+  |                     ^^^^
+
+warning: unused import: `crate::config::Config`
+ --> src/deployment/backup.rs:6:5
+  |
+6 | use crate::config::Config;
+  |     ^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `warn`
+ --> src/deployment/cicd.rs:4:21
+  |
+4 | use tracing::{info, warn, error};
+  |                     ^^^^
+
+warning: unused import: `crate::config::Config`
+ --> src/deployment/cicd.rs:6:5
+  |
+6 | use crate::config::Config;
+  |     ^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `blue_green::BlueGreenDeployment`
+ --> src/deployment/mod.rs:6:9
+  |
+6 | pub use blue_green::BlueGreenDeployment;
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `monitoring::MonitoringStack`
+ --> src/deployment/mod.rs:7:9
+  |
+7 | pub use monitoring::MonitoringStack;
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `backup::BackupSystem`
+ --> src/deployment/mod.rs:8:9
+  |
+8 | pub use backup::BackupSystem;
+  |         ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `cicd::CICDPipeline`
+ --> src/deployment/mod.rs:9:9
+  |
+9 | pub use cicd::CICDPipeline;
+  |         ^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::models::Order`
+ --> src/algorithmic_trading/strategies.rs:2:5
+  |
+2 | use crate::models::Order;
+  |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `OrderState`, `OrderType`, and `Order`
+ --> src/algorithmic_trading/backtesting.rs:2:21
+  |
+2 | use crate::models::{Order, OrderSide, OrderType, OrderState};
+  |                     ^^^^^             ^^^^^^^^^  ^^^^^^^^^^
+
+warning: unused import: `ToPrimitive`
+ --> src/algorithmic_trading/execution.rs:4:44
+  |
+4 | use rust_decimal::prelude::{FromPrimitive, ToPrimitive};
+  |                                            ^^^^^^^^^^^
+
+warning: unused import: `FromPrimitive`
+ --> src/algorithmic_trading/signals.rs:2:29
+  |
+2 | use rust_decimal::prelude::{FromPrimitive, ToPrimitive};
+  |                             ^^^^^^^^^^^^^
+
+warning: unused import: `crate::models::OrderSide`
+ --> src/algorithmic_trading/risk_management.rs:2:5
+  |
+2 | use crate::models::OrderSide;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `ToPrimitive`
+ --> src/algorithmic_trading/risk_management.rs:3:44
+  |
+3 | use rust_decimal::prelude::{FromPrimitive, ToPrimitive};
+  |                                            ^^^^^^^^^^^
+
+warning: unused imports: `OrderType` and `Order`
+ --> src/portfolio_management/portfolio.rs:2:21
+  |
+2 | use crate::models::{Order, OrderSide, OrderType};
+  |                     ^^^^^             ^^^^^^^^^
+
+warning: unused import: `FromPrimitive`
+ --> src/portfolio_management/portfolio.rs:3:29
+  |
+3 | use rust_decimal::prelude::{FromPrimitive, ToPrimitive};
+  |                             ^^^^^^^^^^^^^
+
+warning: unused import: `FromPrimitive`
+ --> src/portfolio_management/performance.rs:2:29
+  |
+2 | use rust_decimal::prelude::{FromPrimitive, ToPrimitive};
+  |                             ^^^^^^^^^^^^^
+
+warning: unused import: `FromPrimitive`
+ --> src/portfolio_management/allocation.rs:2:29
+  |
+2 | use rust_decimal::prelude::{FromPrimitive, ToPrimitive};
+  |                             ^^^^^^^^^^^^^
+
+warning: unused import: `rebalancing::*`
+ --> src/portfolio_management/mod.rs:7:9
+  |
+7 | pub use rebalancing::*;
+  |         ^^^^^^^^^^^^^^
+
+warning: unused import: `FromPrimitive`
+  --> src/portfolio_management/mod.rs:17:29
+   |
+17 | use rust_decimal::prelude::{FromPrimitive, ToPrimitive};
+   |                             ^^^^^^^^^^^^^
+
+warning: unused variable: `request`
+   --> src/api.rs:537:5
+    |
+537 |     request: axum::extract::Request,
+    |     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_request`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `payload`
+   --> src/api.rs:571:10
+    |
+571 |     Json(payload): Json<serde_json::Value>,
+    |          ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_payload`
+
+warning: variable does not need to be mutable
+   --> src/trading.rs:134:13
+    |
+134 |         let mut engine = Self {
+    |             ----^^^^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` on by default
+
+warning: unused variable: `user_id`
+   --> src/trading.rs:311:38
+    |
+311 |     pub async fn cancel_order(&self, user_id: Uuid, order_id: Uuid) -> Result<OrderResponse, TradingError> {
+    |                                      ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_user_id`
+
+warning: unused variable: `user_id`
+   --> src/trading.rs:331:35
+    |
+331 |     pub async fn get_order(&self, user_id: Uuid, order_id: Uuid) -> Result<Option<OrderResponse>, TradingError> {
+    |                                   ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_user_id`
+
+warning: unused variable: `user_id`
+   --> src/trading.rs:336:41
+    |
+336 |     pub async fn get_user_orders(&self, user_id: Uuid, market: Option<String>) -> Result<Vec<OrderResponse>, TradingError> {
+    |                                         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_user_id`
+
+warning: unused variable: `trade`
+   --> src/trading.rs:577:13
+    |
+577 |         let trade = TradeResponse {
+    |             ^^^^^ help: if this is intentional, prefix it with an underscore: `_trade`
+
+warning: unused variable: `order`
+   --> src/trading.rs:613:36
+    |
+613 |     async fn add_stop_order(&self, order: &OrderResponse) {
+    |                                    ^^^^^ help: if this is intentional, prefix it with an underscore: `_order`
+
+warning: variable does not need to be mutable
+   --> src/blockchain.rs:185:18
+    |
+185 |     async fn run(mut self, mut receiver: mpsc::UnboundedReceiver<BlockchainMessage>) {
+    |                  ----^^^^
+    |                  |
+    |                  help: remove this `mut`
+
+warning: unused variable: `address`
+   --> src/blockchain.rs:320:25
+    |
+320 |             if let Some(address) = cache.get(&cache_key) {
+    |                         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_address`
+
+warning: variable does not need to be mutable
+   --> src/notifications.rs:217:18
+    |
+217 |     async fn run(mut self, mut receiver: mpsc::UnboundedReceiver<NotificationMessage>) {
+    |                  ----^^^^
+    |                  |
+    |                  help: remove this `mut`
+
+warning: unused variable: `user_prefs`
+   --> src/notifications.rs:435:13
+    |
+435 |         let user_prefs = self.get_user_notification_preferences(&alert.user_id).await?;
+    |             ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_user_prefs`
+
+warning: unused variable: `route_id`
+   --> src/loadbalancing/mod.rs:234:49
+    |
+234 | ...   async fn send_to_matching_engine(&self, route_id: &str, order: crate::models::Order) -> Result<OrderResult, Box<dyn std::error::Err...
+    |                                               ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_route_id`
+
+warning: unused variable: `region`
+   --> src/loadbalancing/mod.rs:303:29
+    |
+303 |                 if let Some(region) = self.find_nearest_region(&location) {
+    |                             ^^^^^^ help: if this is intentional, prefix it with an underscore: `_region`
+
+warning: unused variable: `key`
+  --> src/risk_management/position.rs:82:13
+   |
+82 |         let key = (update.user_id, update.market.clone());
+   |             ^^^ help: if this is intentional, prefix it with an underscore: `_key`
+
+warning: unused variable: `user_id`
+  --> src/risk_management/margin.rs:97:9
+   |
+97 |         user_id: Uuid,
+   |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_user_id`
+
+warning: unused variable: `data`
+  --> src/testing/integration.rs:86:9
+   |
+86 |         data: Option<serde_json::Value>,
+   |         ^^^^ help: if this is intentional, prefix it with an underscore: `_data`
+
+warning: unused variable: `method`
+   --> src/testing/api_endpoints.rs:113:9
+    |
+113 |         method: Method,
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_method`
+
+warning: unused variable: `body`
+   --> src/testing/api_endpoints.rs:115:9
+    |
+115 |         body: Option<serde_json::Value>,
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_body`
+
+warning: unused variable: `headers`
+   --> src/testing/api_endpoints.rs:116:9
+    |
+116 |         headers: Option<HeaderMap>,
+    |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_headers`
+
+warning: unused variable: `execution_id`
+  --> src/algorithmic_trading/execution.rs:98:44
+   |
+98 |     async fn start_signal_processor(&self, execution_id: Uuid, strategy: &TradingStrategy) -> Result<(), Box<dyn std::error::Error>> {
+   |                                            ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_execution_id`
+
+warning: unused variable: `strategy`
+  --> src/algorithmic_trading/execution.rs:98:64
+   |
+98 |     async fn start_signal_processor(&self, execution_id: Uuid, strategy: &TradingStrategy) -> Result<(), Box<dyn std::error::Error>> {
+   |                                                                ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_strategy`
+
+warning: unused variable: `new_position`
+   --> src/algorithmic_trading/execution.rs:113:13
+    |
+113 |         let new_position = if signal.signal_type == SignalType::Buy {
+    |             ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_new_position`
+
+warning: unused variable: `signal`
+   --> src/algorithmic_trading/risk_management.rs:131:45
+    |
+131 |     async fn check_volatility_limits(&self, signal: &TradingSignal) -> Result<bool, Box<dyn std::error::Error>> {
+    |                                             ^^^^^^ help: if this is intentional, prefix it with an underscore: `_signal`
+
+warning: unused variable: `position`
+  --> src/portfolio_management/portfolio.rs:20:13
+   |
+20 |         let position = if let Some(existing_position) = portfolio.positions.get_mut(&asset) {
+   |             ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_position`
+
+warning: unused variable: `realized_pnl`
+  --> src/portfolio_management/portfolio.rs:70:17
+   |
+70 |             let realized_pnl = sale_value - cost_basis;
+   |                 ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_realized_pnl`
+
+warning: unused variable: `portfolio`
+   --> src/portfolio_management/portfolio.rs:227:42
+    |
+227 |     async fn calculate_risk_score(&self, portfolio: &Portfolio) -> Result<f64, Box<dyn std::error::Error>> {
+    |                                          ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_portfolio`
+
+warning: unused variable: `order_id`
+   --> src/portfolio_management/rebalancing.rs:166:13
+    |
+166 |         let order_id = order_response.id;
+    |             ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_order_id`
+
+warning: unused variable: `cost_basis`
+   --> src/portfolio_management/rebalancing.rs:214:25
+    |
+214 |                     let cost_basis = trade.quantity * position.average_price;
+    |                         ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_cost_basis`
+
+warning: unused variable: `portfolio`
+   --> src/portfolio_management/performance.rs:232:46
+    |
+232 |     async fn calculate_tracking_error(&self, portfolio: &PortfolioPerformance, benchmark: &PortfolioPerformance) -> Result<f64, Box<dyn s...
+    |                                              ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_portfolio`
+
+warning: unused variable: `benchmark`
+   --> src/portfolio_management/performance.rs:232:80
+    |
+232 | ...o: &PortfolioPerformance, benchmark: &PortfolioPerformance) -> Result<f64, Box<dyn std::error::Error>> {
+    |                              ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_benchmark`
+
+warning: unused variable: `portfolio`
+   --> src/portfolio_management/performance.rs:238:49
+    |
+238 |     async fn calculate_information_ratio(&self, portfolio: &PortfolioPerformance, benchmark: &PortfolioPerformance) -> Result<f64, Box<dy...
+    |                                                 ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_portfolio`
+
+warning: unused variable: `benchmark`
+   --> src/portfolio_management/performance.rs:238:83
+    |
+238 | ...o: &PortfolioPerformance, benchmark: &PortfolioPerformance) -> Result<f64, Box<dyn std::error::Error>> {
+    |                              ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_benchmark`
+
+warning: unused variable: `constraints`
+  --> src/portfolio_management/allocation.rs:92:62
+   |
+92 | ...self, assets: &[Asset], constraints: &AllocationConstraints) -> Result<HashMap<String, f64>, Box<dyn std::error::Error>> {
+   |                            ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_constraints`
+
+warning: unused variable: `constraints`
+   --> src/portfolio_management/allocation.rs:111:64
+    |
+111 | ...self, assets: &[Asset], constraints: &AllocationConstraints) -> Result<HashMap<String, f64>, Box<dyn std::error::Error>> {
+    |                            ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_constraints`
+
+warning: unused variable: `constraints`
+   --> src/portfolio_management/allocation.rs:130:66
+    |
+130 | ...self, assets: &[Asset], constraints: &AllocationConstraints) -> Result<HashMap<String, f64>, Box<dyn std::error::Error>> {
+    |                            ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_constraints`
+
+warning: unused variable: `parameters`
+   --> src/portfolio_management/allocation.rs:150:57
+    |
+150 | ...&self, assets: &[Asset], parameters: &serde_json::Value) -> Result<HashMap<String, f64>, Box<dyn std::error::Error>> {
+    |                             ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_parameters`
+
+warning: unused variable: `asset`
+   --> src/portfolio_management/allocation.rs:191:27
+    |
+191 |                 .filter(|(asset, _)| {
+    |                           ^^^^^ help: if this is intentional, prefix it with an underscore: `_asset`
+
+warning: unused variable: `portfolio`
+   --> src/portfolio_management/mod.rs:206:44
+    |
+206 |     async fn calculate_risk_metrics(&self, portfolio: &Portfolio) -> Result<RiskMetrics, Box<dyn std::error::Error>> {
+    |                                            ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_portfolio`
+
+warning: unused variable: `order_id`
+   --> src/trading.rs:693:36
+    |
+693 |     pub fn remove_order(&mut self, order_id: Uuid) {
+    |                                    ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_order_id`
+
+warning: unused variable: `config`
+   --> src/session/mod.rs:359:13
+    |
+359 |         let config = Config::default();
+    |             ^^^^^^ help: if this is intentional, prefix it with an underscore: `_config`
+
+warning: unused variable: `user_id`
+   --> src/mock_data.rs:354:35
+    |
+354 |     pub fn get_user_trades(&self, user_id: &str) -> Vec<serde_json::Value> {
+    |                                   ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_user_id`
+
+warning: unused variable: `parameters`
+  --> src/algorithmic_trading/strategies.rs:86:35
+   |
+86 |     fn validate_parameters(&self, parameters: &serde_json::Value) -> Result<(), Box<dyn std::error::Error>> {
+   |                                   ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_parameters`
+
+warning: unused variable: `parameters`
+   --> src/algorithmic_trading/strategies.rs:188:35
+    |
+188 |     fn validate_parameters(&self, parameters: &serde_json::Value) -> Result<(), Box<dyn std::error::Error>> {
+    |                                   ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_parameters`
+
+warning: unused variable: `parameters`
+   --> src/algorithmic_trading/strategies.rs:259:35
+    |
+259 |     fn validate_parameters(&self, parameters: &serde_json::Value) -> Result<(), Box<dyn std::error::Error>> {
+    |                                   ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_parameters`
+
+warning: unused variable: `parameters`
+   --> src/algorithmic_trading/strategies.rs:339:35
+    |
+339 |     fn validate_parameters(&self, parameters: &serde_json::Value) -> Result<(), Box<dyn std::error::Error>> {
+    |                                   ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_parameters`
+
+warning: unused variable: `positions`
+   --> src/algorithmic_trading/risk_management.rs:341:26
+    |
+341 |     pub fn calculate_var(positions: &HashMap<String, Decimal>, prices: &HashMap<String, Decimal>, confidence_level: f64) -> Decimal {
+    |                          ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_positions`
+
+warning: unused variable: `prices`
+   --> src/algorithmic_trading/risk_management.rs:341:64
+    |
+341 |     pub fn calculate_var(positions: &HashMap<String, Decimal>, prices: &HashMap<String, Decimal>, confidence_level: f64) -> Decimal {
+    |                                                                ^^^^^^ help: if this is intentional, prefix it with an underscore: `_prices`
+
+warning: unused variable: `confidence_level`
+   --> src/algorithmic_trading/risk_management.rs:341:99
+    |
+341 |     pub fn calculate_var(positions: &HashMap<String, Decimal>, prices: &HashMap<String, Decimal>, confidence_level: f64) -> Decimal {
+    |                                                                                                   ^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_confidence_level`
+
+warning: unused variable: `positions`
+   --> src/algorithmic_trading/risk_management.rs:352:27
+    |
+352 |     pub fn calculate_cvar(positions: &HashMap<String, Decimal>, prices: &HashMap<String, Decimal>, confidence_level: f64) -> Decimal {
+    |                           ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_positions`
+
+warning: unused variable: `prices`
+   --> src/algorithmic_trading/risk_management.rs:352:65
+    |
+352 |     pub fn calculate_cvar(positions: &HashMap<String, Decimal>, prices: &HashMap<String, Decimal>, confidence_level: f64) -> Decimal {
+    |                                                                 ^^^^^^ help: if this is intentional, prefix it with an underscore: `_prices`
+
+warning: unused variable: `confidence_level`
+   --> src/algorithmic_trading/risk_management.rs:352:100
+    |
+352 |     pub fn calculate_cvar(positions: &HashMap<String, Decimal>, prices: &HashMap<String, Decimal>, confidence_level: f64) -> Decimal {
+    |                                                                                                    ^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_confidence_level`
+
+warning: associated items `new_mock` and `run_migrations` are never used
+   --> src/database.rs:63:12
+    |
+13  | impl Database {
+    | ------------- associated items in this implementation
+...
+63  |     pub fn new_mock() -> Self {
+    |            ^^^^^^^^
+...
+104 |     pub async fn run_migrations(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: associated items `new`, `is_active`, `is_admin`, `can_trade`, `can_withdraw`, and `update_last_login` are never used
+   --> src/models/user.rs:153:12
+    |
+152 | impl User {
+    | --------- associated items in this implementation
+153 |     pub fn new(
+    |            ^^^
+...
+226 |     pub fn is_active(&self) -> bool {
+    |            ^^^^^^^^^
+...
+230 |     pub fn is_admin(&self) -> bool {
+    |            ^^^^^^^^
+...
+234 |     pub fn can_trade(&self) -> bool {
+    |            ^^^^^^^^^
+...
+238 |     pub fn can_withdraw(&self) -> bool {
+    |            ^^^^^^^^^^^^
+...
+242 |     pub fn update_last_login(&mut self, ip: String) {
+    |            ^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/models/order.rs:116:12
+    |
+115 | impl Order {
+    | ---------- associated items in this implementation
+116 |     pub fn new(
+    |            ^^^
+...
+164 |     pub fn is_filled(&self) -> bool {
+    |            ^^^^^^^^^
+...
+168 |     pub fn is_cancelled(&self) -> bool {
+    |            ^^^^^^^^^^^^
+...
+172 |     pub fn is_active(&self) -> bool {
+    |            ^^^^^^^^^
+...
+176 |     pub fn can_cancel(&self) -> bool {
+    |            ^^^^^^^^^^
+...
+180 |     pub fn fill_quantity(&mut self, quantity: Decimal) {
+    |            ^^^^^^^^^^^^^
+...
+195 |     pub fn cancel(&mut self, reason: Option<String>, cancelled_by: Option<Id>) {
+    |            ^^^^^^
+...
+204 |     pub fn update(&mut self, updates: UpdateOrderRequest, updated_by: Id) {
+    |            ^^^^^^
+
+warning: fields `full_config`, `metrics`, and `session_manager` are never read
+  --> src/api.rs:30:5
+   |
+27 | pub struct ApiServer {
+   |            --------- fields in this struct
+...
+30 |     full_config: Config,
+   |     ^^^^^^^^^^^
+31 |     metrics: Arc<Metrics>,
+   |     ^^^^^^^
+32 |     auth_middleware: Arc<AuthMiddleware>,
+33 |     session_manager: Arc<SessionManager>,
+   |     ^^^^^^^^^^^^^^^
+   |
+   = note: `ApiServer` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: field `trading_engine` is never read
+  --> src/services.rs:16:9
+   |
+14 | pub struct Services {
+   |            -------- field in this struct
+15 |     pub database: Database,
+16 |     pub trading_engine: TradingEngine,
+   |         ^^^^^^^^^^^^^^
+
+warning: methods `get_order` and `get_current_price` are never used
+   --> src/trading.rs:331:18
+    |
+121 | impl TradingEngine {
+    | ------------------ methods in this implementation
+...
+331 |     pub async fn get_order(&self, user_id: Uuid, order_id: Uuid) -> Result<Option<OrderResponse>, TradingError> {
+    |                  ^^^^^^^^^
+...
+624 |     async fn get_current_price(&self, market: &str) -> Option<Decimal> {
+    |              ^^^^^^^^^^^^^^^^^
+
+warning: variants `DatabaseError` and `ValidationError` are never constructed
+   --> src/trading.rs:639:5
+    |
+631 | pub enum TradingError {
+    |          ------------ variants in this enum
+...
+639 |     DatabaseError(String),
+    |     ^^^^^^^^^^^^^
+640 |     ValidationError(String),
+    |     ^^^^^^^^^^^^^^^
+    |
+    = note: `TradingError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: fields `market` and `timestamp` are never read
+   --> src/trading.rs:745:9
+    |
+744 | pub struct MarketData {
+    |            ---------- fields in this struct
+745 |     pub market: String,
+    |         ^^^^^^
+...
+753 |     pub timestamp: DateTime<Utc>,
+    |         ^^^^^^^^^
+    |
+    = note: `MarketData` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: struct `BitcoinConfig` is never constructed
+  --> src/blockchain.rs:18:8
+   |
+18 | struct BitcoinConfig {
+   |        ^^^^^^^^^^^^^
+
+warning: struct `EthereumConfig` is never constructed
+  --> src/blockchain.rs:25:8
+   |
+25 | struct EthereumConfig {
+   |        ^^^^^^^^^^^^^^
+
+warning: enum `BlockchainMessage` is never used
+  --> src/blockchain.rs:75:10
+   |
+75 | pub enum BlockchainMessage {
+   |          ^^^^^^^^^^^^^^^^^
+
+warning: struct `BlockchainService` is never constructed
+  --> src/blockchain.rs:85:12
+   |
+85 | pub struct BlockchainService {
+   |            ^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/blockchain.rs:92:18
+    |
+91  | impl BlockchainService {
+    | ---------------------- associated items in this implementation
+92  |     pub async fn run(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^
+...
+99  |     pub fn new(config: crate::config::Config, metrics: Arc<Metrics>) -> Self {
+    |            ^^^
+...
+112 |     pub fn process_deposit(&self, deposit: Deposit) -> Result<(), Box<dyn std::error::Error>> {
+    |            ^^^^^^^^^^^^^^^
+...
+118 |     pub fn process_withdrawal(&self, withdrawal: Withdrawal) -> Result<(), Box<dyn std::error::Error>> {
+    |            ^^^^^^^^^^^^^^^^^^
+...
+124 |     pub fn generate_address(&self, user_id: String, currency: String, blockchain: String) -> Result<(), Box<dyn std::error::Error>> {
+    |            ^^^^^^^^^^^^^^^^
+...
+130 |     pub fn sync_blockchain(&self, currency: String, blockchain: String) -> Result<(), Box<dyn std::error::Error>> {
+    |            ^^^^^^^^^^^^^^^
+...
+136 |     pub fn update_confirmations(&self, deposit_id: String, confirmations: u32) -> Result<(), Box<dyn std::error::Error>> {
+    |            ^^^^^^^^^^^^^^^^^^^^
+...
+141 |     pub fn shutdown(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |            ^^^^^^^^
+
+warning: struct `BlockchainProcessor` is never constructed
+   --> src/blockchain.rs:147:8
+    |
+147 | struct BlockchainProcessor {
+    |        ^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/blockchain.rs:156:8
+    |
+155 | impl BlockchainProcessor {
+    | ------------------------ associated items in this implementation
+156 |     fn new(config: crate::config::Config, metrics: Arc<Metrics>) -> Self {
+    |        ^^^
+...
+185 |     async fn run(mut self, mut receiver: mpsc::UnboundedReceiver<BlockchainMessage>) {
+    |              ^^^
+...
+230 |     async fn process_deposit(&self, mut deposit: Deposit) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^
+...
+275 |     async fn process_withdrawal(&self, mut withdrawal: Withdrawal) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^
+...
+314 |     async fn generate_address(&self, user_id: String, currency: String, blockchain: String) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^
+...
+348 |     async fn sync_blockchain(&self, currency: String, blockchain: String) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^
+...
+376 |     async fn update_confirmations(&self, deposit_id: String, confirmations: u32) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^
+...
+399 |     fn get_required_confirmations(&self, blockchain: &str) -> u32 {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+408 |     async fn save_deposit(&self, deposit: &Deposit, db: &Database) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^
+...
+436 |     async fn save_withdrawal(&self, withdrawal: &Withdrawal, db: &Database) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^
+...
+464 |     async fn credit_user_wallet(&self, user_id: &str, currency: &str, amount: rust_decimal::Decimal, db: &Database) -> Result<(), Box<dyn...
+    |              ^^^^^^^^^^^^^^^^^^
+...
+482 |     async fn lock_user_balance(&self, user_id: &str, currency: &str, amount: rust_decimal::Decimal, db: &Database) -> Result<(), Box<dyn ...
+    |              ^^^^^^^^^^^^^^^^^
+...
+504 |     async fn get_user_wallet(&self, user_id: &str, currency: &str, db: &Database) -> Result<Wallet, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^
+...
+530 |     async fn save_wallet_address(&self, user_id: &str, currency: &str, blockchain: &str, address: &str, db: &Database) -> Result<(), Box<...
+    |              ^^^^^^^^^^^^^^^^^^^
+...
+556 |     async fn get_pending_deposits(&self, blockchain: &str, db: &Database) -> Result<Vec<Deposit>, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^
+...
+586 |     async fn get_deposit(&self, deposit_id: &str, db: &Database) -> Result<Deposit, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^
+
+warning: enum `BlockchainClientEnum` is never used
+   --> src/blockchain.rs:615:6
+    |
+615 | enum BlockchainClientEnum {
+    |      ^^^^^^^^^^^^^^^^^^^^
+
+warning: trait `BlockchainClient` is never used
+   --> src/blockchain.rs:653:7
+    |
+653 | trait BlockchainClient: Send + Sync {
+    |       ^^^^^^^^^^^^^^^^
+
+warning: struct `TransactionInfo` is never constructed
+   --> src/blockchain.rs:661:8
+    |
+661 | struct TransactionInfo {
+    |        ^^^^^^^^^^^^^^^
+
+warning: struct `BitcoinClient` is never constructed
+   --> src/blockchain.rs:672:8
+    |
+672 | struct BitcoinClient {
+    |        ^^^^^^^^^^^^^
+
+warning: associated function `new` is never used
+   --> src/blockchain.rs:679:8
+    |
+678 | impl BitcoinClient {
+    | ------------------ associated function in this implementation
+679 |     fn new(config: BitcoinConfig) -> Self {
+    |        ^^^
+
+warning: struct `EthereumClient` is never constructed
+   --> src/blockchain.rs:721:8
+    |
+721 | struct EthereumClient {
+    |        ^^^^^^^^^^^^^^
+
+warning: associated function `new` is never used
+   --> src/blockchain.rs:727:8
+    |
+726 | impl EthereumClient {
+    | ------------------- associated function in this implementation
+727 |     fn new(config: EthereumConfig) -> Self {
+    |        ^^^
+
+warning: enum `NotificationMessage` is never used
+  --> src/notifications.rs:90:10
+   |
+90 | pub enum NotificationMessage {
+   |          ^^^^^^^^^^^^^^^^^^^
+
+warning: struct `NotificationService` is never constructed
+   --> src/notifications.rs:101:12
+    |
+101 | pub struct NotificationService {
+    |            ^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/notifications.rs:108:18
+    |
+107 | impl NotificationService {
+    | ------------------------ associated items in this implementation
+108 |     pub async fn run(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^
+...
+115 |     pub fn new(config: crate::config::Config, metrics: Arc<Metrics>) -> Self {
+    |            ^^^
+...
+128 |     pub fn send_order_update(&self, update: OrderUpdate) -> Result<(), Box<dyn std::error::Error>> {
+    |            ^^^^^^^^^^^^^^^^^
+...
+134 |     pub fn send_trade_notification(&self, trade: TradeNotification) -> Result<(), Box<dyn std::error::Error>> {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^
+...
+140 |     pub fn send_deposit_notification(&self, deposit: DepositNotification) -> Result<(), Box<dyn std::error::Error>> {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+146 |     pub fn send_withdrawal_notification(&self, withdrawal: WithdrawalNotification) -> Result<(), Box<dyn std::error::Error>> {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+152 |     pub fn send_security_alert(&self, alert: SecurityAlert) -> Result<(), Box<dyn std::error::Error>> {
+    |            ^^^^^^^^^^^^^^^^^^^
+...
+158 |     pub fn send_system_maintenance(&self, maintenance: SystemMaintenance) -> Result<(), Box<dyn std::error::Error>> {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^
+...
+164 |     pub fn shutdown(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |            ^^^^^^^^
+
+warning: struct `NotificationProcessor` is never constructed
+   --> src/notifications.rs:170:8
+    |
+170 | struct NotificationProcessor {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/notifications.rs:181:8
+    |
+180 | impl NotificationProcessor {
+    | -------------------------- associated items in this implementation
+181 |     fn new(config: crate::config::Config, metrics: Arc<Metrics>) -> Self {
+    |        ^^^
+...
+217 |     async fn run(mut self, mut receiver: mpsc::UnboundedReceiver<NotificationMessage>) {
+    |              ^^^
+...
+267 |     async fn process_order_update(&self, update: OrderUpdate) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^
+...
+309 |     async fn process_trade_notification(&self, trade: TradeNotification) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+350 |     async fn process_deposit_notification(&self, deposit: DepositNotification) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+390 |     async fn process_withdrawal_notification(&self, withdrawal: WithdrawalNotification) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+430 |     async fn process_security_alert(&self, alert: SecurityAlert) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^
+...
+459 |     async fn process_system_maintenance(&self, maintenance: SystemMaintenance) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+486 |     async fn send_email_notification(&self, user_id: &str, subject: &str, message: &str) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^
+...
+494 |     async fn send_sms_notification(&self, user_id: &str, message: &str) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^
+...
+502 |     async fn send_push_notification(&self, user_id: &str, title: &str, message: &str) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^
+...
+510 |     async fn send_websocket_notification(&self, user_id: &str, notification_type: &str, data: &impl Serialize) -> Result<(), Box<dyn std:...
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+525 |     async fn broadcast_system_notification(&self, subject: &str, message: &str) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+543 |     async fn get_user_notification_preferences(&self, user_id: &str) -> Result<UserNotificationPreferences, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+564 |     async fn get_user_email(&self, user_id: &str) -> Result<String, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^
+...
+579 |     async fn get_user_phone(&self, user_id: &str) -> Result<String, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^
+...
+594 |     async fn get_user_device_token(&self, user_id: &str) -> Result<String, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^
+...
+609 |     async fn save_notification(&self, user_id: &str, notification_type: &str, subject: &str, message: &str) -> Result<(), Box<dyn std::er...
+    |              ^^^^^^^^^^^^^^^^^
+...
+631 |     async fn save_system_notification(&self, maintenance_id: &str, subject: &str, message: &str) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+651 |     pub async fn add_websocket_connection(&self, user_id: String, sender: tokio::sync::mpsc::UnboundedSender<String>) {
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+656 |     pub async fn remove_websocket_connection(&self, user_id: &str) {
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `UserNotificationPreferences` is never constructed
+   --> src/notifications.rs:663:8
+    |
+663 | struct UserNotificationPreferences {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `EmailClient` is never constructed
+   --> src/notifications.rs:671:8
+    |
+671 | struct EmailClient {
+    |        ^^^^^^^^^^^
+
+warning: associated items `new` and `send_email` are never used
+   --> src/notifications.rs:680:8
+    |
+679 | impl EmailClient {
+    | ---------------- associated items in this implementation
+680 |     fn new(config: crate::config::EmailConfig) -> Result<Self, Box<dyn std::error::Error>> {
+    |        ^^^
+...
+690 |     async fn send_email(&self, to_email: &str, subject: &str, message: &str) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^
+
+warning: struct `SmsClient` is never constructed
+   --> src/notifications.rs:698:8
+    |
+698 | struct SmsClient {
+    |        ^^^^^^^^^
+
+warning: associated items `new` and `send_sms` are never used
+   --> src/notifications.rs:705:8
+    |
+704 | impl SmsClient {
+    | -------------- associated items in this implementation
+705 |     fn new(config: crate::config::SmsConfig) -> Result<Self, Box<dyn std::error::Error>> {
+    |        ^^^
+...
+713 |     async fn send_sms(&self, to_number: &str, message: &str) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^
+
+warning: struct `PushClient` is never constructed
+   --> src/notifications.rs:721:8
+    |
+721 | struct PushClient {
+    |        ^^^^^^^^^^
+
+warning: associated items `new` and `send_push` are never used
+   --> src/notifications.rs:727:8
+    |
+726 | impl PushClient {
+    | --------------- associated items in this implementation
+727 |     fn new(config: crate::config::PushConfig) -> Result<Self, Box<dyn std::error::Error>> {
+    |        ^^^
+...
+734 |     async fn send_push(&self, device_token: &str, title: &str, message: &str) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^
+
+warning: fields `prometheus_builder`, `start_time`, and `order_processing_times` are never read
+  --> src/monitoring.rs:10:5
+   |
+9  | pub struct Metrics {
+   |            ------- fields in this struct
+10 |     prometheus_builder: PrometheusBuilder,
+   |     ^^^^^^^^^^^^^^^^^^
+11 |     start_time: Instant,
+   |     ^^^^^^^^^^
+12 |     order_processing_times: Arc<RwLock<Vec<Duration>>>,
+   |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: multiple methods are never used
+   --> src/monitoring.rs:26:12
+    |
+15  | impl Metrics {
+    | ------------ methods in this implementation
+...
+26  |     pub fn setup_prometheus(&mut self, port: u16) -> Result<(), Box<dyn std::error::Error>> {
+    |            ^^^^^^^^^^^^^^^^
+...
+52  |     pub fn increment_orders_created(&self) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+56  |     pub fn increment_orders_cancelled(&self) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+60  |     pub fn increment_orders_filled(&self) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^
+...
+64  |     pub fn increment_orders_rejected(&self) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+68  |     pub fn increment_orders_processed(&self) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+72  |     pub fn increment_order_errors(&self) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^
+...
+76  |     pub fn record_order_processing_time(&self, duration: Duration) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+92  |     pub fn increment_trades_executed(&self) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+96  |     pub fn record_trade(&self, price: rust_decimal::Decimal, quantity: rust_decimal::Decimal) {
+    |            ^^^^^^^^^^^^
+...
+102 |     pub fn increment_market_data_updates(&self) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+106 |     pub fn record_market_data_latency(&self, latency: Duration) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+111 |     pub fn increment_users_registered(&self) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+115 |     pub fn increment_users_logged_in(&self) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+119 |     pub fn set_active_users(&self, count: u64) {
+    |            ^^^^^^^^^^^^^^^^
+...
+124 |     pub fn increment_api_requests(&self, endpoint: &str, method: &str) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^
+...
+128 |     pub fn increment_api_errors(&self, endpoint: &str, status_code: u16) {
+    |            ^^^^^^^^^^^^^^^^^^^^
+...
+132 |     pub fn record_api_response_time(&self, endpoint: &str, duration: Duration) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+137 |     pub fn increment_database_queries(&self) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+141 |     pub fn increment_database_errors(&self) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+145 |     pub fn record_database_query_time(&self, duration: Duration) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+150 |     pub fn increment_deposits_processed(&self) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+154 |     pub fn increment_withdrawals_processed(&self) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+158 |     pub fn increment_blockchain_syncs(&self, blockchain: &str) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+163 |     pub fn increment_notifications_sent(&self) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+167 |     pub fn increment_notification_errors(&self) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+171 |     pub fn increment_order_notifications(&self) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+175 |     pub fn increment_trade_notifications(&self) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+179 |     pub fn increment_deposit_notifications(&self) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+183 |     pub fn increment_withdrawal_notifications(&self) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+187 |     pub fn increment_security_alerts(&self) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+191 |     pub fn increment_system_notifications(&self) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+195 |     pub fn record_notification_processing_time(&self, duration: Duration) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+199 |     pub fn increment_addresses_generated(&self) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+203 |     pub fn record_blockchain_operation_time(&self, duration: Duration) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+208 |     pub fn record_memory_usage(&self, bytes: u64) {
+    |            ^^^^^^^^^^^^^^^^^^^
+...
+212 |     pub fn record_cpu_usage(&self, percentage: f64) {
+    |            ^^^^^^^^^^^^^^^^
+...
+216 |     pub fn record_disk_usage(&self, bytes: u64) {
+    |            ^^^^^^^^^^^^^^^^^
+...
+221 |     pub fn set_order_book_depth(&self, market: &str, bids: u64, asks: u64) {
+    |            ^^^^^^^^^^^^^^^^^^^^
+...
+226 |     pub fn record_order_book_spread(&self, market: &str, spread: rust_decimal::Decimal) {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+231 |     pub fn get_uptime(&self) -> Duration {
+    |            ^^^^^^^^^^
+...
+235 |     pub async fn get_order_processing_percentiles(&self) -> (f64, f64, f64) {
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+256 |     pub async fn health_check(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^
+
+warning: field `config` is never read
+  --> src/middleware/auth.rs:48:5
+   |
+47 | pub struct AuthMiddleware {
+   |            -------------- field in this struct
+48 |     config: Config,
+   |     ^^^^^^
+
+warning: function `auth_middleware` is never used
+   --> src/middleware/auth.rs:192:14
+    |
+192 | pub async fn auth_middleware(
+    |              ^^^^^^^^^^^^^^^
+
+warning: function `extract_claims` is never used
+   --> src/middleware/auth.rs:252:8
+    |
+252 | pub fn extract_claims(request: &Request) -> Result<UserClaims, anyhow::Error> {
+    |        ^^^^^^^^^^^^^^
+
+warning: function `require_permission` is never used
+   --> src/middleware/auth.rs:261:14
+    |
+261 | pub async fn require_permission(
+    |              ^^^^^^^^^^^^^^^^^^
+
+warning: function `require_risk_level` is never used
+   --> src/middleware/auth.rs:280:14
+    |
+280 | pub async fn require_risk_level(
+    |              ^^^^^^^^^^^^^^^^^^
+
+warning: fields `config`, `redis`, `auth_service_url`, `http_client`, and `session_cache` are never read
+  --> src/session/mod.rs:42:5
+   |
+41 | pub struct SessionManager {
+   |            -------------- fields in this struct
+42 |     config: Config,
+   |     ^^^^^^
+43 |     redis: ConnectionManager,
+   |     ^^^^^
+44 |     auth_service_url: String,
+   |     ^^^^^^^^^^^^^^^^
+45 |     http_client: reqwest::Client,
+   |     ^^^^^^^^^^^
+46 |     session_cache: Arc<RwLock<std::collections::HashMap<String, SessionData>>>,
+   |     ^^^^^^^^^^^^^
+
+warning: multiple methods are never used
+   --> src/session/mod.rs:68:18
+    |
+49  | impl SessionManager {
+    | ------------------- methods in this implementation
+...
+68  |     pub async fn create_session(
+    |                  ^^^^^^^^^^^^^^
+...
+104 |     pub async fn validate_session(&self, session_id: &str) -> Result<UserClaims, anyhow::Error> {
+    |                  ^^^^^^^^^^^^^^^^
+...
+150 |     pub async fn invalidate_session(&self, session_id: &str) -> Result<(), anyhow::Error> {
+    |                  ^^^^^^^^^^^^^^^^^^
+...
+169 |     pub async fn get_user_sessions(&self, user_id: Uuid) -> Result<Vec<Session>, anyhow::Error> {
+    |                  ^^^^^^^^^^^^^^^^^
+...
+189 |     async fn store_session_in_redis(&self, session: &Session) -> Result<(), anyhow::Error> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^
+...
+204 |     async fn get_session_from_redis(&self, session_id: &str) -> Result<Session, anyhow::Error> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^
+...
+221 |     async fn update_session_activity(&self, session_id: &str) -> Result<(), anyhow::Error> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^
+...
+243 |     async fn get_cached_session(&self, session_id: &str) -> Result<Option<SessionData>, anyhow::Error> {
+    |              ^^^^^^^^^^^^^^^^^^
+...
+249 |     async fn cache_session(&self, session_id: &str, session_data: &SessionData) -> Result<(), anyhow::Error> {
+    |              ^^^^^^^^^^^^^
+...
+256 |     async fn remove_cached_session(&self, session_id: &str) -> Result<(), anyhow::Error> {
+    |              ^^^^^^^^^^^^^^^^^^^^^
+...
+263 |     async fn validate_token_with_auth_service(&self, token: &str) -> Result<UserClaims, anyhow::Error> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+292 |     async fn notify_auth_service_session_created(&self, session: &Session) -> Result<(), anyhow::Error> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+305 |     async fn notify_auth_service_session_invalidated(&self, session_id: &str) -> Result<(), anyhow::Error> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+323 |     pub async fn cleanup_expired_sessions(&self) -> Result<(), anyhow::Error> {
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: fields `orders`, `accounts`, `trades`, `users`, and `api_keys` are never read
+  --> src/mock_data.rs:10:5
+   |
+8  | pub struct MockDataService {
+   |            --------------- fields in this struct
+9  |     markets: HashMap<String, MarketData>,
+10 |     orders: Arc<Mutex<HashMap<String, OrderData>>>,
+   |     ^^^^^^
+11 |     accounts: HashMap<String, AccountData>,
+   |     ^^^^^^^^
+12 |     trades: Vec<TradeData>,
+   |     ^^^^^^
+13 |     users: HashMap<String, UserData>,
+   |     ^^^^^
+14 |     api_keys: HashMap<String, ApiKeyData>,
+   |     ^^^^^^^^
+   |
+   = note: `MockDataService` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+  --> src/mock_data.rs:32:9
+   |
+31 | pub struct OrderData {
+   |            --------- fields in this struct
+32 |     pub id: String,
+   |         ^^
+33 |     pub user_id: String,
+   |         ^^^^^^^
+34 |     pub market: String,
+   |         ^^^^^^
+35 |     pub side: String,
+   |         ^^^^
+36 |     pub order_type: String,
+   |         ^^^^^^^^^^
+37 |     pub size: String,
+   |         ^^^^
+38 |     pub price: String,
+   |         ^^^^^
+39 |     pub filled_size: String,
+   |         ^^^^^^^^^^^
+40 |     pub remaining_size: String,
+   |         ^^^^^^^^^^^^^^
+41 |     pub status: String,
+   |         ^^^^^^
+42 |     pub created_at: DateTime<Utc>,
+   |         ^^^^^^^^^^
+43 |     pub updated_at: DateTime<Utc>,
+   |         ^^^^^^^^^^
+   |
+   = note: `OrderData` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: fields `currency`, `balance`, `locked`, and `available` are never read
+  --> src/mock_data.rs:48:9
+   |
+47 | pub struct AccountData {
+   |            ----------- fields in this struct
+48 |     pub currency: String,
+   |         ^^^^^^^^
+49 |     pub balance: String,
+   |         ^^^^^^^
+50 |     pub locked: String,
+   |         ^^^^^^
+51 |     pub available: String,
+   |         ^^^^^^^^^
+   |
+   = note: `AccountData` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: multiple fields are never read
+  --> src/mock_data.rs:56:9
+   |
+55 | pub struct TradeData {
+   |            --------- fields in this struct
+56 |     pub id: String,
+   |         ^^
+57 |     pub market: String,
+   |         ^^^^^^
+58 |     pub side: String,
+   |         ^^^^
+59 |     pub size: String,
+   |         ^^^^
+60 |     pub price: String,
+   |         ^^^^^
+61 |     pub fee: String,
+   |         ^^^
+62 |     pub fee_currency: String,
+   |         ^^^^^^^^^^^^
+63 |     pub created_at: DateTime<Utc>,
+   |         ^^^^^^^^^^
+   |
+   = note: `TradeData` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: fields `id`, `email`, `username`, `risk_level`, `permissions`, and `created_at` are never read
+  --> src/mock_data.rs:68:9
+   |
+67 | pub struct UserData {
+   |            -------- fields in this struct
+68 |     pub id: String,
+   |         ^^
+69 |     pub email: String,
+   |         ^^^^^
+70 |     pub username: String,
+   |         ^^^^^^^^
+71 |     pub risk_level: String,
+   |         ^^^^^^^^^^
+72 |     pub permissions: Vec<String>,
+   |         ^^^^^^^^^^^
+73 |     pub created_at: DateTime<Utc>,
+   |         ^^^^^^^^^^
+   |
+   = note: `UserData` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: fields `id`, `name`, `key`, `permissions`, `created_at`, and `last_used` are never read
+  --> src/mock_data.rs:78:9
+   |
+77 | pub struct ApiKeyData {
+   |            ---------- fields in this struct
+78 |     pub id: String,
+   |         ^^
+79 |     pub name: String,
+   |         ^^^^
+80 |     pub key: String,
+   |         ^^^
+81 |     pub permissions: Vec<String>,
+   |         ^^^^^^^^^^^
+82 |     pub created_at: DateTime<Utc>,
+   |         ^^^^^^^^^^
+83 |     pub last_used: Option<DateTime<Utc>>,
+   |         ^^^^^^^^^
+   |
+   = note: `ApiKeyData` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: multiple methods are never used
+   --> src/mock_data.rs:254:12
+    |
+86  | impl MockDataService {
+    | -------------------- methods in this implementation
+...
+254 |     pub fn get_orderbook(&self, market: &str) -> serde_json::Value {
+    |            ^^^^^^^^^^^^^
+...
+280 |     pub fn get_ticker(&self, market: &str) -> serde_json::Value {
+    |            ^^^^^^^^^^
+...
+333 |     pub fn get_orders(&self, user_id: &str) -> Vec<serde_json::Value> {
+    |            ^^^^^^^^^^
+...
+354 |     pub fn get_user_trades(&self, user_id: &str) -> Vec<serde_json::Value> {
+    |            ^^^^^^^^^^^^^^^
+...
+371 |     pub fn get_accounts(&self) -> Vec<serde_json::Value> {
+    |            ^^^^^^^^^^^^
+...
+382 |     pub fn get_balance(&self, currency: &str) -> Option<serde_json::Value> {
+    |            ^^^^^^^^^^^
+...
+393 |     pub fn get_deposits(&self, currency: &str) -> Vec<serde_json::Value> {
+    |            ^^^^^^^^^^^^
+...
+413 |     pub fn get_withdraws(&self, currency: &str) -> Vec<serde_json::Value> {
+    |            ^^^^^^^^^^^^^
+...
+426 |     pub fn get_user_profile(&self, user_id: &str) -> Option<serde_json::Value> {
+    |            ^^^^^^^^^^^^^^^^
+...
+439 |     pub fn get_api_keys(&self) -> Vec<serde_json::Value> {
+    |            ^^^^^^^^^^^^
+...
+452 |     pub fn create_order(&self, user_id: &str, market: &str, side: &str, order_type: &str, size: &str, price: &str) -> serde_json::Value {
+    |            ^^^^^^^^^^^^
+...
+486 |     pub fn cancel_order(&self, order_id: &str) -> Option<serde_json::Value> {
+    |            ^^^^^^^^^^^^
+
+warning: struct `NetworkManager` is never constructed
+  --> src/networking/mod.rs:37:12
+   |
+37 | pub struct NetworkManager {
+   |            ^^^^^^^^^^^^^^
+
+warning: struct `NetworkStatus` is never constructed
+  --> src/networking/mod.rs:43:12
+   |
+43 | pub struct NetworkStatus {
+   |            ^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/networking/mod.rs:52:12
+    |
+51  | impl NetworkManager {
+    | ------------------- associated items in this implementation
+52  |     pub fn new(config: NetworkConfig) -> Self {
+    |            ^^^
+...
+65  |     pub async fn initialize(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^
+...
+88  |     async fn set_cpu_affinity(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^
+...
+96  |     async fn set_numa_affinity(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^
+...
+104 |     async fn initialize_dpdk(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^
+...
+112 |     async fn initialize_solarflare(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^
+...
+120 |     pub async fn get_status(&self) -> NetworkStatus {
+    |                  ^^^^^^^^^^
+...
+124 |     pub async fn start(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^
+...
+141 |     pub async fn stop(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^
+
+warning: struct `DpdkManager` is never constructed
+   --> src/networking/mod.rs:162:16
+    |
+162 |     pub struct DpdkManager;
+    |                ^^^^^^^^^^^
+
+warning: struct `SolarflareManager` is never constructed
+   --> src/networking/mod.rs:167:16
+    |
+167 |     pub struct SolarflareManager;
+    |                ^^^^^^^^^^^^^^^^^
+
+warning: struct `ProtocolManager` is never constructed
+   --> src/networking/mod.rs:172:16
+    |
+172 |     pub struct ProtocolManager;
+    |                ^^^^^^^^^^^^^^^
+
+warning: struct `OptimizationManager` is never constructed
+   --> src/networking/mod.rs:177:16
+    |
+177 |     pub struct OptimizationManager;
+    |                ^^^^^^^^^^^^^^^^^^^
+
+warning: struct `OrderResult` is never constructed
+  --> src/loadbalancing/mod.rs:65:12
+   |
+65 | pub struct OrderResult {
+   |            ^^^^^^^^^^^
+
+warning: struct `LoadBalancer` is never constructed
+  --> src/loadbalancing/mod.rs:73:12
+   |
+73 | pub struct LoadBalancer {
+   |            ^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/loadbalancing/mod.rs:80:12
+    |
+79  | impl LoadBalancer {
+    | ----------------- associated items in this implementation
+80  |     pub fn new(config: LoadBalancerConfig) -> Self {
+    |            ^^^
+...
+88  |     pub async fn add_endpoint(&self, endpoint: MatchingEngineEndpoint) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^
+...
+99  |     pub async fn remove_endpoint(&self, endpoint_id: &str) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^
+...
+110 |     pub async fn route_order(&self, order: crate::models::Order) -> Result<OrderResult, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^
+...
+118 |     async fn route_intelligently(&self, order: crate::models::Order) -> Result<OrderResult, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^
+...
+134 |     async fn route_round_robin(&self, order: crate::models::Order) -> Result<OrderResult, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^
+...
+155 |     async fn select_optimal_route(&self, routes: &HashMap<String, RouteMetrics>, _order: &crate::models::Order) -> Result<String, Box<dyn...
+    |              ^^^^^^^^^^^^^^^^^^^^
+...
+171 |     fn calculate_route_score(&self, metrics: &RouteMetrics, _order: &crate::models::Order) -> f64 {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+...
+183 |     async fn send_to_matching_engine(&self, route_id: &str, order: crate::models::Order) -> Result<OrderResult, Box<dyn std::error::Error...
+    |              ^^^^^^^^^^^^^^^^^^^^^^^
+...
+196 |     async fn update_route_metrics(&self, route_id: &str, _result: &OrderResult) {
+    |              ^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `IntelligentRouter` is never constructed
+   --> src/loadbalancing/mod.rs:206:16
+    |
+206 |     pub struct IntelligentRouter {
+    |                ^^^^^^^^^^^^^^^^^
+
+warning: associated items `new`, `route_order`, `select_optimal_route`, and `send_to_matching_engine` are never used
+   --> src/loadbalancing/mod.rs:211:16
+    |
+210 |     impl IntelligentRouter {
+    |     ---------------------- associated items in this implementation
+211 |         pub fn new() -> Self {
+    |                ^^^
+...
+217 |         pub async fn route_order(&self, order: crate::models::Order) -> Result<OrderResult, Box<dyn std::error::Error>> {
+    |                      ^^^^^^^^^^^
+...
+229 |         async fn select_optimal_route(&self, routes: &HashMap<String, RouteMetrics>, _order: &crate::models::Order) -> Result<String, Box...
+    |                  ^^^^^^^^^^^^^^^^^^^^
+...
+234 |         async fn send_to_matching_engine(&self, route_id: &str, order: crate::models::Order) -> Result<OrderResult, Box<dyn std::error::E...
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `GeographicRouter` is never constructed
+   --> src/loadbalancing/mod.rs:249:16
+    |
+249 |     pub struct GeographicRouter {
+    |                ^^^^^^^^^^^^^^^^
+
+warning: struct `GeographicRegion` is never constructed
+   --> src/loadbalancing/mod.rs:254:16
+    |
+254 |     pub struct GeographicRegion {
+    |                ^^^^^^^^^^^^^^^^
+
+warning: associated items `new`, `add_region`, `find_nearest_region`, `calculate_distance`, and `route_order` are never used
+   --> src/loadbalancing/mod.rs:262:16
+    |
+261 |     impl GeographicRouter {
+    |     --------------------- associated items in this implementation
+262 |         pub fn new() -> Self {
+    |                ^^^
+...
+268 |         pub fn add_region(&mut self, region: GeographicRegion) {
+    |                ^^^^^^^^^^
+...
+272 |         pub fn find_nearest_region(&self, location: &GeographicLocation) -> Option<&GeographicRegion> {
+    |                ^^^^^^^^^^^^^^^^^^^
+...
+287 |         fn calculate_distance(&self, loc1: &GeographicLocation, loc2: &GeographicLocation) -> f64 {
+    |            ^^^^^^^^^^^^^^^^^^
+...
+301 |         pub async fn route_order(&self, order: crate::models::Order, user_location: Option<GeographicLocation>) -> Result<OrderResult, Bo...
+    |                      ^^^^^^^^^^^
+
+warning: struct `MetricsCollector` is never constructed
+   --> src/loadbalancing/mod.rs:330:16
+    |
+330 |     pub struct MetricsCollector {
+    |                ^^^^^^^^^^^^^^^^
+
+warning: associated items `new`, `record_latency`, `record_throughput`, `record_error`, and `get_metrics` are never used
+   --> src/loadbalancing/mod.rs:335:16
+    |
+334 |     impl MetricsCollector {
+    |     --------------------- associated items in this implementation
+335 |         pub fn new() -> Self {
+    |                ^^^
+...
+341 |         pub async fn record_latency(&self, route_id: &str, latency_ms: f64) {
+    |                      ^^^^^^^^^^^^^^
+...
+349 |         pub async fn record_throughput(&self, route_id: &str, orders_per_sec: f64) {
+    |                      ^^^^^^^^^^^^^^^^^
+...
+357 |         pub async fn record_error(&self, route_id: &str, error_rate: f64) {
+    |                      ^^^^^^^^^^^^
+...
+365 |         pub async fn get_metrics(&self, route_id: &str) -> Option<RouteMetrics> {
+    |                      ^^^^^^^^^^^
+
+warning: fields `timeout`, `cache`, and `cache_ttl` are never read
+  --> src/auth_client/client.rs:18:5
+   |
+15 | pub struct AuthClient {
+   |            ---------- fields in this struct
+...
+18 |     timeout: Duration,
+   |     ^^^^^^^
+19 |     cache: Arc<RwLock<std::collections::HashMap<String, (TokenValidationResponse, chrono::DateTime<chrono::Utc>)>>>,
+   |     ^^^^^
+20 |     cache_ttl: Duration,
+   |     ^^^^^^^^^
+   |
+   = note: `AuthClient` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: multiple methods are never used
+   --> src/auth_client/client.rs:46:18
+    |
+23  | impl AuthClient {
+    | --------------- methods in this implementation
+...
+46  |     pub async fn validate_token(
+    |                  ^^^^^^^^^^^^^^
+...
+89  |     pub async fn get_kyc_status(&self, user_id: uuid::Uuid) -> Result<KycStatusResponse, AuthClientError> {
+    |                  ^^^^^^^^^^^^^^
+...
+112 |     pub async fn perform_aml_check(&self, request: AmlCheckRequest) -> Result<AmlCheckResponse, AuthClientError> {
+    |                  ^^^^^^^^^^^^^^^^^
+...
+133 |     pub async fn assess_risk(&self, request: RiskAssessmentRequest) -> Result<RiskAssessmentResponse, AuthClientError> {
+    |                  ^^^^^^^^^^^
+...
+154 |     pub async fn get_user_profile(&self, user_id: uuid::Uuid) -> Result<UserProfileResponse, AuthClientError> {
+    |                  ^^^^^^^^^^^^^^^^
+...
+177 |     pub async fn validate_session(&self, session_id: &str, user_id: uuid::Uuid) -> Result<SessionValidationResponse, AuthClientError> {
+    |                  ^^^^^^^^^^^^^^^^
+...
+222 |     async fn get_cached_token(&self, token: &str) -> Option<TokenValidationResponse> {
+    |              ^^^^^^^^^^^^^^^^
+...
+234 |     async fn cache_token(&self, token: &str, response: &TokenValidationResponse) {
+    |              ^^^^^^^^^^^
+...
+240 |     pub async fn cleanup_cache(&self) {
+    |                  ^^^^^^^^^^^^^
+
+warning: variants `AuthenticationError`, `TokenValidationError`, `KycError`, `AmlError`, `RiskError`, and `RateLimitExceeded` are never constructed
+  --> src/auth_client/error.rs:9:5
+   |
+4  | pub enum AuthClientError {
+   |          --------------- variants in this enum
+...
+9  |     AuthenticationError(String),
+   |     ^^^^^^^^^^^^^^^^^^^
+...
+12 |     TokenValidationError(String),
+   |     ^^^^^^^^^^^^^^^^^^^^
+...
+15 |     KycError(String),
+   |     ^^^^^^^^
+...
+18 |     AmlError(String),
+   |     ^^^^^^^^
+...
+21 |     RiskError(String),
+   |     ^^^^^^^^^
+...
+30 |     RateLimitExceeded,
+   |     ^^^^^^^^^^^^^^^^^
+   |
+   = note: `AuthClientError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: struct `RiskManager` is never constructed
+  --> src/risk_management/mod.rs:14:12
+   |
+14 | pub struct RiskManager {
+   |            ^^^^^^^^^^^
+
+warning: associated function `new` is never used
+  --> src/risk_management/mod.rs:22:12
+   |
+21 | impl RiskManager {
+   | ---------------- associated function in this implementation
+22 |     pub fn new(database: crate::database::Database) -> Self {
+   |            ^^^
+
+warning: struct `PositionMonitor` is never constructed
+  --> src/risk_management/position.rs:62:12
+   |
+62 | pub struct PositionMonitor {
+   |            ^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/risk_management/position.rs:70:12
+    |
+69  | impl PositionMonitor {
+    | -------------------- associated items in this implementation
+70  |     pub fn new(database: Database) -> Self {
+    |            ^^^
+...
+80  |     pub async fn update_position(&self, update: PositionUpdate) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^
+...
+161 |     pub async fn get_user_positions(&self, user_id: Uuid) -> Result<Vec<Position>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^
+...
+173 |     pub async fn get_position(&self, user_id: Uuid, market: &str) -> Result<Option<Position>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^
+...
+180 |     pub async fn update_market_price(&self, market: String, price: Decimal) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^
+...
+196 |     async fn calculate_unrealized_pnl(&self, position: &mut Position, current_price: Decimal) {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+208 |     async fn update_position_risk(&self, position: &Position) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^
+...
+230 |     async fn calculate_risk_score(&self, position: &Position) -> f64 {
+    |              ^^^^^^^^^^^^^^^^^^^^
+...
+241 |     async fn calculate_concentration_risk(&self, _position: &Position) -> f64 {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+247 |     async fn calculate_volatility_risk(&self, _position: &Position) -> f64 {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+253 |     async fn calculate_correlation_risk(&self, _position: &Position) -> f64 {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+259 |     async fn calculate_margin_ratio(&self, position: &Position) -> f64 {
+    |              ^^^^^^^^^^^^^^^^^^^^^^
+...
+268 |     async fn calculate_liquidation_risk(&self, _position: &Position) -> f64 {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+274 |     async fn save_position(&self, _position: &Position) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^
+...
+280 |     pub async fn get_position_risk(&self, position_id: Uuid) -> Result<Option<PositionRisk>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^
+...
+286 |     pub async fn get_high_risk_positions(&self, threshold: f64) -> Result<Vec<PositionRisk>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `MarginManager` is never constructed
+  --> src/risk_management/margin.rs:67:12
+   |
+67 | pub struct MarginManager {
+   |            ^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/risk_management/margin.rs:85:12
+    |
+84  | impl MarginManager {
+    | ------------------ associated items in this implementation
+85  |     pub fn new(database: Database) -> Self {
+    |            ^^^
+...
+95  |     pub async fn calculate_margin_requirements(
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+111 |     pub async fn update_margin_account(
+    |                  ^^^^^^^^^^^^^^^^^^^^^
+...
+157 |     pub async fn calculate_margin(
+    |                  ^^^^^^^^^^^^^^^^
+...
+209 |     async fn check_margin_call(&self, account: &MarginAccount) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^
+...
+254 |     async fn recalculate_margin_metrics(&self, account: &mut MarginAccount) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+267 |     async fn get_margin_requirements(&self, market: &str) -> MarginRequirements {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^
+...
+280 |     pub async fn get_margin_account(&self, user_id: Uuid, currency: &str) -> Result<Option<MarginAccount>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^
+...
+288 |     pub async fn get_active_margin_calls(&self, user_id: Uuid) -> Result<Vec<MarginCall>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^
+...
+300 |     pub async fn get_all_active_margin_calls(&self) -> Result<Vec<MarginCall>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+312 |     pub async fn set_margin_requirements(&self, requirements: MarginRequirements) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^
+...
+319 |     pub async fn liquidate_positions(&self, user_id: Uuid) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^
+
+warning: struct `RiskLimits` is never constructed
+  --> src/risk_management/limits.rs:57:12
+   |
+57 | pub struct RiskLimits {
+   |            ^^^^^^^^^^
+
+warning: associated items `new`, `add_limit`, `check_limit`, `get_user_limits`, `get_user_violations`, and `resolve_violation` are never used
+   --> src/risk_management/limits.rs:64:12
+    |
+63  | impl RiskLimits {
+    | --------------- associated items in this implementation
+64  |     pub fn new(database: Database) -> Self {
+    |            ^^^
+...
+73  |     pub async fn add_limit(&self, limit: RiskLimit) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^
+...
+82  |     pub async fn check_limit(
+    |                  ^^^^^^^^^^^
+...
+131 |     pub async fn get_user_limits(&self, user_id: Uuid) -> Result<Vec<RiskLimit>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^
+...
+143 |     pub async fn get_user_violations(&self, user_id: Uuid) -> Result<Vec<LimitViolation>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^
+...
+155 |     pub async fn resolve_violation(&self, violation_id: Uuid) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^
+
+warning: struct `RiskAlerts` is never constructed
+  --> src/risk_management/alerts.rs:64:12
+   |
+64 | pub struct RiskAlerts {
+   |            ^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/risk_management/alerts.rs:71:12
+    |
+70  | impl RiskAlerts {
+    | --------------- associated items in this implementation
+71  |     pub fn new(database: Database) -> Self {
+    |            ^^^
+...
+80  |     pub async fn create_alert(
+    |                  ^^^^^^^^^^^^
+...
+112 |     pub async fn acknowledge_alert(&self, alert_id: Uuid) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^
+...
+124 |     pub async fn resolve_alert(&self, alert_id: Uuid) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^
+...
+136 |     pub async fn get_user_alerts(&self, user_id: Uuid) -> Result<Vec<RiskAlert>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^
+...
+148 |     pub async fn get_active_alerts(&self) -> Result<Vec<RiskAlert>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^
+...
+160 |     pub async fn get_alerts_by_severity(&self, severity: AlertSeverity) -> Result<Vec<RiskAlert>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^^^^
+...
+172 |     pub async fn add_rule(&self, rule: AlertRule) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^
+...
+181 |     pub async fn get_rules(&self) -> Result<Vec<AlertRule>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^
+...
+187 |     pub async fn check_conditions(&self, data: serde_json::Value) -> Result<Vec<RiskAlert>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^
+...
+218 |     async fn evaluate_conditions(&self, _conditions: &serde_json::Value, _data: &serde_json::Value) -> Result<bool, Box<dyn std::error::E...
+    |              ^^^^^^^^^^^^^^^^^^^
+...
+225 |     pub async fn get_statistics(&self) -> Result<serde_json::Value, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^
+
+warning: struct `RiskDashboard` is never constructed
+  --> src/risk_management/dashboard.rs:80:12
+   |
+80 | pub struct RiskDashboard {
+   |            ^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/risk_management/dashboard.rs:88:12
+    |
+87  | impl RiskDashboard {
+    | ------------------ associated items in this implementation
+88  |     pub fn new() -> Self {
+    |            ^^^
+...
+113 |     pub async fn update_metrics(&self, new_metrics: RiskMetrics) {
+    |                  ^^^^^^^^^^^^^^
+...
+118 |     pub async fn get_metrics(&self) -> RiskMetrics {
+    |                  ^^^^^^^^^^^
+...
+122 |     pub async fn add_position(&self, position: PositionRisk) {
+    |                  ^^^^^^^^^^^^
+...
+127 |     pub async fn get_positions(&self) -> Vec<PositionRisk> {
+    |                  ^^^^^^^^^^^^^
+...
+131 |     pub async fn get_high_risk_positions(&self) -> Vec<PositionRisk> {
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^
+...
+140 |     pub async fn add_alert(&self, alert: RiskAlert) {
+    |                  ^^^^^^^^^
+...
+145 |     pub async fn get_alerts(&self, unacknowledged_only: bool) -> Vec<RiskAlert> {
+    |                  ^^^^^^^^^^
+...
+154 |     pub async fn acknowledge_alert(&self, alert_id: Uuid, user_id: Uuid) -> Result<(), String> {
+    |                  ^^^^^^^^^^^^^^^^^
+...
+166 |     pub async fn update_limits(&self, new_limits: RiskLimits) {
+    |                  ^^^^^^^^^^^^^
+...
+171 |     pub async fn get_limits(&self) -> RiskLimits {
+    |                  ^^^^^^^^^^
+...
+175 |     pub async fn calculate_portfolio_risk(&self) -> RiskMetrics {
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+201 |     pub async fn check_risk_limits(&self) -> Vec<RiskAlert> {
+    |                  ^^^^^^^^^^^^^^^^^
+
+warning: struct `ComplianceManager` is never constructed
+  --> src/compliance/mod.rs:11:12
+   |
+11 | pub struct ComplianceManager {
+   |            ^^^^^^^^^^^^^^^^^
+
+warning: associated function `new` is never used
+  --> src/compliance/mod.rs:18:12
+   |
+17 | impl ComplianceManager {
+   | ---------------------- associated function in this implementation
+18 |     pub fn new() -> Self {
+   |            ^^^
+
+warning: struct `RegulatoryReporting` is never constructed
+   --> src/compliance/reporting.rs:139:12
+    |
+139 | pub struct RegulatoryReporting {
+    |            ^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/compliance/reporting.rs:147:12
+    |
+146 | impl RegulatoryReporting {
+    | ------------------------ associated items in this implementation
+147 |     pub fn new(database: Database, audit_trail: Arc<crate::compliance::audit::AuditTrail>) -> Self {
+    |            ^^^
+...
+157 |     pub async fn generate_sar(
+    |                  ^^^^^^^^^^^^
+...
+214 |     pub async fn generate_ctr(
+    |                  ^^^^^^^^^^^^
+...
+254 |     pub async fn generate_lpr(
+    |                  ^^^^^^^^^^^^
+...
+292 |     pub async fn generate_tar(
+    |                  ^^^^^^^^^^^^
+...
+328 |     pub async fn generate_uar(
+    |                  ^^^^^^^^^^^^
+...
+366 |     pub async fn generate_cr(
+    |                  ^^^^^^^^^^^
+...
+417 |     pub async fn submit_report(&self, report_id: Uuid) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^
+...
+430 |     pub async fn get_report(&self, report_id: Uuid) -> Result<Option<RegulatoryReport>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^
+...
+436 |     pub async fn get_reports_by_type(&self, report_type: &str) -> Result<Vec<RegulatoryReport>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^
+...
+457 |     pub async fn get_reports_by_status(&self, status: ReportStatus) -> Result<Vec<RegulatoryReport>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^^^
+...
+469 |     pub async fn add_report_config(&self, config: ReportConfig) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^
+...
+476 |     pub async fn get_report_configs(&self) -> Result<Vec<ReportConfig>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^
+
+warning: struct `ComplianceMonitoring` is never constructed
+ --> src/compliance/monitoring.rs:9:12
+  |
+9 | pub struct ComplianceMonitoring {
+  |            ^^^^^^^^^^^^^^^^^^^^
+
+warning: associated function `new` is never used
+  --> src/compliance/monitoring.rs:14:12
+   |
+13 | impl ComplianceMonitoring {
+   | ------------------------- associated function in this implementation
+14 |     pub fn new() -> Self {
+   |            ^^^
+
+warning: struct `AuditTrail` is never constructed
+  --> src/compliance/audit.rs:52:12
+   |
+52 | pub struct AuditTrail {
+   |            ^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/compliance/audit.rs:59:12
+    |
+58  | impl AuditTrail {
+    | --------------- associated items in this implementation
+59  |     pub fn new(database: Database) -> Self {
+    |            ^^^
+...
+68  |     pub async fn log_event(&self, event: AuditEvent) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^
+...
+82  |     pub async fn log_events(&self, events: Vec<AuditEvent>) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^
+...
+97  |     pub async fn get_events(&self, query: AuditQuery) -> Result<Vec<AuditEvent>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^
+...
+162 |     pub async fn get_event(&self, event_id: Uuid) -> Result<Option<AuditEvent>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^
+...
+168 |     pub async fn get_summary(&self, start_time: DateTime<Utc>, end_time: DateTime<Utc>) -> Result<AuditSummary, Box<dyn std::error::Error...
+    |                  ^^^^^^^^^^^
+...
+198 |     pub async fn create_log(&self, events: Vec<AuditEvent>) -> Result<AuditLog, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^
+...
+215 |     pub async fn get_log(&self, log_id: Uuid) -> Result<Option<AuditLog>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^
+...
+221 |     pub async fn export_to_csv(&self, query: AuditQuery) -> Result<String, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^
+...
+246 |     pub async fn export_to_json(&self, query: AuditQuery) -> Result<String, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^
+...
+253 |     pub async fn cleanup_old_events(&self, cutoff_date: DateTime<Utc>) -> Result<usize, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^
+...
+266 |     async fn save_event_to_database(&self, _event: &AuditEvent) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^
+...
+273 |     pub async fn get_user_events(&self, user_id: Uuid, limit: Option<usize>) -> Result<Vec<AuditEvent>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^
+...
+289 |     pub async fn get_resource_events(&self, resource_type: &str, resource_id: &str, limit: Option<usize>) -> Result<Vec<AuditEvent>, Box<...
+    |                  ^^^^^^^^^^^^^^^^^^^
+...
+305 |     pub async fn get_action_events(&self, action: &str, limit: Option<usize>) -> Result<Vec<AuditEvent>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^
+
+warning: struct `ComplianceDashboard` is never constructed
+   --> src/compliance/dashboard.rs:182:12
+    |
+182 | pub struct ComplianceDashboard {
+    |            ^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/compliance/dashboard.rs:190:12
+    |
+189 | impl ComplianceDashboard {
+    | ------------------------ associated items in this implementation
+190 |     pub fn new() -> Self {
+    |            ^^^
+...
+208 |     pub async fn update_metrics(&self, new_metrics: ComplianceMetrics) {
+    |                  ^^^^^^^^^^^^^^
+...
+213 |     pub async fn get_metrics(&self) -> ComplianceMetrics {
+    |                  ^^^^^^^^^^^
+...
+217 |     pub async fn add_kyc_application(&self, application: KYCApplication) {
+    |                  ^^^^^^^^^^^^^^^^^^^
+...
+222 |     pub async fn get_kyc_applications(&self, status: Option<KYCStatus>) -> Vec<KYCApplication> {
+    |                  ^^^^^^^^^^^^^^^^^^^^
+...
+235 |     pub async fn update_kyc_status(
+    |                  ^^^^^^^^^^^^^^^^^
+...
+254 |     pub async fn add_compliance_note(
+    |                  ^^^^^^^^^^^^^^^^^^^
+...
+268 |     pub async fn add_suspicious_activity(&self, activity: SuspiciousActivity) {
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^
+...
+273 |     pub async fn get_suspicious_activities(&self, status: Option<AlertStatus>) -> Vec<SuspiciousActivity> {
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+286 |     pub async fn update_activity_status(
+    |                  ^^^^^^^^^^^^^^^^^^^^^^
+...
+302 |     pub async fn add_investigation_note(
+    |                  ^^^^^^^^^^^^^^^^^^^^^^
+...
+316 |     pub async fn add_compliance_rule(&self, rule: ComplianceRule) {
+    |                  ^^^^^^^^^^^^^^^^^^^
+...
+321 |     pub async fn get_compliance_rules(&self, enabled_only: bool) -> Vec<ComplianceRule> {
+    |                  ^^^^^^^^^^^^^^^^^^^^
+...
+330 |     pub async fn update_compliance_rule(&self, rule_id: Uuid, updated_rule: ComplianceRule) -> Result<(), String> {
+    |                  ^^^^^^^^^^^^^^^^^^^^^^
+...
+340 |     pub async fn get_high_risk_users(&self) -> Vec<Uuid> {
+    |                  ^^^^^^^^^^^^^^^^^^^
+...
+356 |     pub async fn get_compliance_report(&self, start_date: DateTime<Utc>, end_date: DateTime<Utc>) -> ComplianceReport {
+    |                  ^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `TestRunner` is never constructed
+  --> src/testing/mod.rs:11:12
+   |
+11 | pub struct TestRunner {
+   |            ^^^^^^^^^^
+
+warning: associated items `new`, `run_all_tests`, and `print_test_results` are never used
+  --> src/testing/mod.rs:16:12
+   |
+15 | impl TestRunner {
+   | --------------- associated items in this implementation
+16 |     pub fn new(services: Arc<Services>) -> Self {
+   |            ^^^
+...
+20 |     pub async fn run_all_tests(&self) -> Result<(), Box<dyn std::error::Error>> {
+   |                  ^^^^^^^^^^^^^
+...
+63 |     fn print_test_results(&self, test_type: &str, results: &[impl std::fmt::Debug]) {
+   |        ^^^^^^^^^^^^^^^^^^
+
+warning: struct `TestSuite` is never constructed
+  --> src/testing/mod.rs:75:12
+   |
+75 | pub struct TestSuite {
+   |            ^^^^^^^^^
+
+warning: trait `Test` is never used
+  --> src/testing/mod.rs:80:11
+   |
+80 | pub trait Test {
+   |           ^^^^
+
+warning: struct `TestResult` is never constructed
+  --> src/testing/mod.rs:86:12
+   |
+86 | pub struct TestResult {
+   |            ^^^^^^^^^^
+
+warning: associated functions `success` and `failure` are never used
+   --> src/testing/mod.rs:93:12
+    |
+92  | impl TestResult {
+    | --------------- associated functions in this implementation
+93  |     pub fn success(message: String, duration_ms: u64) -> Self {
+    |            ^^^^^^^
+...
+101 |     pub fn failure(message: String, duration_ms: u64) -> Self {
+    |            ^^^^^^^
+
+warning: struct `TestResult` is never constructed
+ --> src/testing/integration.rs:8:12
+  |
+8 | pub struct TestResult {
+  |            ^^^^^^^^^^
+
+warning: associated functions `success` and `failure` are never used
+  --> src/testing/integration.rs:16:12
+   |
+15 | impl TestResult {
+   | --------------- associated functions in this implementation
+16 |     pub fn success(test_name: String, message: String, duration_ms: u64) -> Self {
+   |            ^^^^^^^
+...
+25 |     pub fn failure(test_name: String, message: String, duration_ms: u64) -> Self {
+   |            ^^^^^^^
+
+warning: struct `IntegrationTests` is never constructed
+  --> src/testing/integration.rs:48:12
+   |
+48 | pub struct IntegrationTests {
+   |            ^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/testing/integration.rs:53:12
+    |
+52  | impl IntegrationTests {
+    | --------------------- associated items in this implementation
+53  |     pub fn new(services: Arc<Services>) -> Self {
+    |            ^^^
+...
+57  |     pub async fn run_all_tests(&self) -> Vec<TestResult> {
+    |                  ^^^^^^^^^^^^^
+...
+82  |     async fn make_request(
+    |              ^^^^^^^^^^^^
+...
+104 |     async fn test_user_registration(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^^^^^
+...
+121 |     async fn test_user_login(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^
+...
+137 |     async fn test_token_validation(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^^^^
+...
+149 |     async fn test_market_data_retrieval(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+160 |     async fn test_orderbook_retrieval(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+171 |     async fn test_ticker_retrieval(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^^^^
+...
+183 |     async fn test_order_creation(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^^
+...
+202 |     async fn test_order_cancellation(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^
+...
+214 |     async fn test_order_retrieval(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^^^
+...
+227 |     async fn test_account_balance(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^^^
+...
+238 |     async fn test_account_profile(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `EndpointTestResult` is never constructed
+  --> src/testing/api_endpoints.rs:10:12
+   |
+10 | pub struct EndpointTestResult {
+   |            ^^^^^^^^^^^^^^^^^^
+
+warning: associated functions `success` and `failure` are never used
+  --> src/testing/api_endpoints.rs:19:12
+   |
+18 | impl EndpointTestResult {
+   | ----------------------- associated functions in this implementation
+19 |     pub fn success(endpoint: String, status_code: u16, response_time_ms: u64) -> Self {
+   |            ^^^^^^^
+...
+29 |     pub fn failure(endpoint: String, error_message: String, response_time_ms: u64) -> Self {
+   |            ^^^^^^^
+
+warning: struct `ApiEndpointTests` is never constructed
+  --> src/testing/api_endpoints.rs:53:12
+   |
+53 | pub struct ApiEndpointTests {
+   |            ^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/testing/api_endpoints.rs:58:12
+    |
+57  | impl ApiEndpointTests {
+    | --------------------- associated items in this implementation
+58  |     pub fn new(services: Arc<Services>) -> Self {
+    |            ^^^
+...
+62  |     pub async fn run_all_tests(&self) -> Vec<EndpointTestResult> {
+    |                  ^^^^^^^^^^^^^
+...
+111 |     async fn make_request(
+    |              ^^^^^^^^^^^^
+...
+153 |     async fn get_auth_headers(&self) -> Result<HeaderMap, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^
+...
+160 |     async fn test_health_check(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^^^
+...
+172 |     async fn test_db_health_check(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^^^^^^
+...
+185 |     async fn test_auth_register(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^^^^
+...
+203 |     async fn test_auth_login(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^
+...
+220 |     async fn test_auth_validate(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^^^^
+...
+237 |     async fn test_auth_logout(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^^
+...
+255 |     async fn test_markets_list(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^^^
+...
+267 |     async fn test_orderbook_get(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^^^^
+...
+279 |     async fn test_ticker_get(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^
+...
+291 |     async fn test_trades_get(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^
+...
+303 |     async fn test_depth_get(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^
+...
+316 |     async fn test_order_create(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^^^
+...
+341 |     async fn test_order_get(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^
+...
+359 |     async fn test_order_cancel(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^^^
+...
+377 |     async fn test_orders_list(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^^
+...
+394 |     async fn test_user_trades(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^^
+...
+412 |     async fn test_accounts_list(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^^^^
+...
+429 |     async fn test_balance_get(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^^
+...
+446 |     async fn test_deposits_list(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^^^^
+...
+463 |     async fn test_withdraws_list(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^^^^^
+...
+481 |     async fn test_profile_get(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^^
+...
+498 |     async fn test_profile_update(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^^^^^
+...
+523 |     async fn test_api_keys_list(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^^^^
+...
+540 |     async fn test_api_key_create(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^^^^^
+...
+563 |     async fn test_api_key_delete(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^^^^^
+...
+582 |     async fn test_invalid_endpoint(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^^^^^^^
+...
+594 |     async fn test_unauthorized_access(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+606 |     async fn test_invalid_json(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^^^
+...
+618 |     async fn test_rate_limiting(&self) -> EndpointTestResult {
+    |              ^^^^^^^^^^^^^^^^^^
+
+warning: struct `TestResult` is never constructed
+ --> src/testing/performance.rs:9:12
+  |
+9 | pub struct TestResult {
+  |            ^^^^^^^^^^
+
+warning: associated functions `success` and `failure` are never used
+  --> src/testing/performance.rs:17:12
+   |
+16 | impl TestResult {
+   | --------------- associated functions in this implementation
+17 |     pub fn success(test_name: String, message: String, duration_ms: u64) -> Self {
+   |            ^^^^^^^
+...
+26 |     pub fn failure(test_name: String, message: String, duration_ms: u64) -> Self {
+   |            ^^^^^^^
+
+warning: struct `PerformanceMetrics` is never constructed
+  --> src/testing/performance.rs:37:12
+   |
+37 | pub struct PerformanceMetrics {
+   |            ^^^^^^^^^^^^^^^^^^
+
+warning: struct `LoadTestConfig` is never constructed
+  --> src/testing/performance.rs:54:12
+   |
+54 | pub struct LoadTestConfig {
+   |            ^^^^^^^^^^^^^^
+
+warning: struct `PerformanceTests` is never constructed
+  --> src/testing/performance.rs:62:12
+   |
+62 | pub struct PerformanceTests {
+   |            ^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/testing/performance.rs:67:12
+    |
+66  | impl PerformanceTests {
+    | --------------------- associated items in this implementation
+67  |     pub fn new(services: Arc<Services>) -> Self {
+    |            ^^^
+...
+71  |     pub async fn run_all_tests(&self) -> Vec<TestResult> {
+    |                  ^^^^^^^^^^^^^
+...
+85  |     async fn test_api_performance_simple(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+95  |     async fn test_database_performance(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+105 |     async fn test_trading_performance(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+115 |     async fn test_memory_usage(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^
+...
+125 |     async fn test_cpu_usage(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^
+...
+135 |     async fn test_network_throughput(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^
+...
+146 |     pub async fn test_api_performance(&self, config: LoadTestConfig) -> Result<PerformanceMetrics, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^^
+...
+246 |     async fn simulate_api_request(services: &Services, _user_id: u32) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    |              ^^^^^^^^^^^^^^^^^^^^
+...
+260 |     async fn simulate_database_operations(services: &Services, _user_id: u32) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+274 |     async fn simulate_trading_operations(services: &Services, _user_id: u32) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+300 |     pub fn generate_report(&self, metrics: &[PerformanceMetrics]) -> serde_json::Value {
+    |            ^^^^^^^^^^^^^^^
+
+warning: struct `TestResult` is never constructed
+  --> src/testing/security.rs:11:12
+   |
+11 | pub struct TestResult {
+   |            ^^^^^^^^^^
+
+warning: associated functions `success` and `failure` are never used
+  --> src/testing/security.rs:19:12
+   |
+18 | impl TestResult {
+   | --------------- associated functions in this implementation
+19 |     pub fn success(test_name: String, message: String, duration_ms: u64) -> Self {
+   |            ^^^^^^^
+...
+28 |     pub fn failure(test_name: String, message: String, duration_ms: u64) -> Self {
+   |            ^^^^^^^
+
+warning: struct `SecurityTests` is never constructed
+  --> src/testing/security.rs:38:12
+   |
+38 | pub struct SecurityTests {
+   |            ^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/testing/security.rs:43:12
+    |
+42  | impl SecurityTests {
+    | ------------------ associated items in this implementation
+43  |     pub fn new(services: Arc<Services>) -> Self {
+    |            ^^^
+...
+47  |     pub async fn run_all_tests(&self) -> Vec<TestResult> {
+    |                  ^^^^^^^^^^^^^
+...
+61  |     async fn test_authentication(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^^
+...
+71  |     async fn test_authorization(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^
+...
+81  |     async fn test_input_validation(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^^^^
+...
+91  |     async fn test_sql_injection(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^
+...
+101 |     async fn test_xss(&self) -> TestResult {
+    |              ^^^^^^^^
+...
+111 |     async fn test_csrf(&self) -> TestResult {
+    |              ^^^^^^^^^
+
+warning: struct `TestResult` is never constructed
+  --> src/testing/compliance.rs:11:12
+   |
+11 | pub struct TestResult {
+   |            ^^^^^^^^^^
+
+warning: associated functions `success` and `failure` are never used
+  --> src/testing/compliance.rs:19:12
+   |
+18 | impl TestResult {
+   | --------------- associated functions in this implementation
+19 |     pub fn success(test_name: String, message: String, duration_ms: u64) -> Self {
+   |            ^^^^^^^
+...
+28 |     pub fn failure(test_name: String, message: String, duration_ms: u64) -> Self {
+   |            ^^^^^^^
+
+warning: struct `ComplianceTests` is never constructed
+  --> src/testing/compliance.rs:38:12
+   |
+38 | pub struct ComplianceTests {
+   |            ^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/testing/compliance.rs:43:12
+    |
+42  | impl ComplianceTests {
+    | -------------------- associated items in this implementation
+43  |     pub fn new(services: Arc<Services>) -> Self {
+    |            ^^^
+...
+47  |     pub async fn run_all_tests(&self) -> Vec<TestResult> {
+    |                  ^^^^^^^^^^^^^
+...
+61  |     async fn test_kyc_aml(&self) -> TestResult {
+    |              ^^^^^^^^^^^^
+...
+71  |     async fn test_regulatory_reporting(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+81  |     async fn test_audit_trail(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^
+...
+91  |     async fn test_data_privacy(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^
+...
+101 |     async fn test_financial_regulations(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+111 |     async fn test_data_retention(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^^
+
+warning: struct `TestResult` is never constructed
+  --> src/testing/e2e.rs:11:12
+   |
+11 | pub struct TestResult {
+   |            ^^^^^^^^^^
+
+warning: associated functions `success` and `failure` are never used
+  --> src/testing/e2e.rs:19:12
+   |
+18 | impl TestResult {
+   | --------------- associated functions in this implementation
+19 |     pub fn success(test_name: String, message: String, duration_ms: u64) -> Self {
+   |            ^^^^^^^
+...
+28 |     pub fn failure(test_name: String, message: String, duration_ms: u64) -> Self {
+   |            ^^^^^^^
+
+warning: struct `EndToEndTests` is never constructed
+  --> src/testing/e2e.rs:38:12
+   |
+38 | pub struct EndToEndTests {
+   |            ^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/testing/e2e.rs:43:12
+    |
+42  | impl EndToEndTests {
+    | ------------------ associated items in this implementation
+43  |     pub fn new(services: Arc<Services>) -> Self {
+    |            ^^^
+...
+47  |     pub async fn run_all_tests(&self) -> Vec<TestResult> {
+    |                  ^^^^^^^^^^^^^
+...
+62  |     async fn test_user_registration_flow(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+72  |     async fn test_user_verification_flow(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+82  |     async fn test_trading_flow(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^
+...
+92  |     async fn test_withdrawal_flow(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^^^
+...
+102 |     async fn test_deposit_flow(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^
+...
+112 |     async fn test_notification_flow(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^^^^^
+...
+122 |     async fn test_account_management_flow(&self) -> TestResult {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `BlueGreenDeployment` is never constructed
+  --> src/deployment/blue_green.rs:46:12
+   |
+46 | pub struct BlueGreenDeployment {
+   |            ^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/deployment/blue_green.rs:53:12
+    |
+52  | impl BlueGreenDeployment {
+    | ------------------------ associated items in this implementation
+53  |     pub fn new(config: Config, services: Arc<Services>) -> Self {
+    |            ^^^
+...
+74  |     pub async fn start_deployment(&self, target_version: String, target_env: Environment) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^
+...
+105 |     pub async fn shift_traffic(&self, percentage: u8) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^
+...
+125 |     pub async fn complete_deployment(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^
+...
+164 |     pub async fn rollback_deployment(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^
+...
+192 |     pub async fn get_deployment_state(&self) -> DeploymentState {
+    |                  ^^^^^^^^^^^^^^^^^^^^
+...
+197 |     pub async fn is_deployment_healthy(&self) -> bool {
+    |                  ^^^^^^^^^^^^^^^^^^^^^
+...
+203 |     async fn deploy_application(&self, version: &str, environment: &Environment) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^
+...
+221 |     async fn start_health_monitoring(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^
+...
+260 |     async fn perform_health_check(url: &str) -> Result<bool, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^
+...
+271 |     async fn update_load_balancer_config(&self, traffic_percentage: u8) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+283 |     async fn cleanup_old_environment(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^
+...
+295 |     async fn rollback_traffic(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^
+...
+306 |     async fn cleanup_failed_deployment(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `MonitoringStack` is never constructed
+  --> src/deployment/monitoring.rs:55:12
+   |
+55 | pub struct MonitoringStack {
+   |            ^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/deployment/monitoring.rs:63:12
+    |
+62  | impl MonitoringStack {
+    | -------------------- associated items in this implementation
+63  |     pub fn new(config: MonitoringConfig, services: Arc<Services>) -> Self {
+    |            ^^^
+...
+73  |     pub async fn start(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^
+...
+90  |     pub async fn stop(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^
+...
+103 |     pub async fn collect_metrics(&self) -> Result<Vec<MetricValue>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^
+...
+130 |     pub async fn get_metrics(&self, start_time: chrono::DateTime<chrono::Utc>, end_time: chrono::DateTime<chrono::Utc>) -> Vec<MetricValu...
+    |                  ^^^^^^^^^^^
+...
+139 |     pub async fn get_active_alerts(&self) -> Vec<Alert> {
+    |                  ^^^^^^^^^^^^^^^^^
+...
+148 |     pub async fn acknowledge_alert(&self, alert_id: uuid::Uuid) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^
+...
+162 |     pub async fn resolve_alert(&self, alert_id: uuid::Uuid) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^
+...
+176 |     async fn start_metrics_collection(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+195 |     async fn start_alert_monitoring(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^
+...
+214 |     async fn start_health_monitoring(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^
+...
+232 |     async fn collect_system_metrics(&self, timestamp: chrono::DateTime<chrono::Utc>) -> Result<Vec<MetricValue>, Box<dyn std::error::Erro...
+    |              ^^^^^^^^^^^^^^^^^^^^^^
+...
+266 |     async fn collect_application_metrics(&self, timestamp: chrono::DateTime<chrono::Utc>) -> Result<Vec<MetricValue>, Box<dyn std::error:...
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+300 |     async fn collect_business_metrics(&self, timestamp: chrono::DateTime<chrono::Utc>) -> Result<Vec<MetricValue>, Box<dyn std::error::Er...
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+334 |     async fn collect_and_store_metrics(services: &Services, metrics: &Arc<RwLock<Vec<MetricValue>>>) -> Result<(), Box<dyn std::error::Er...
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+345 |     async fn check_alerts(_services: &Services, _alerts: &Arc<RwLock<Vec<Alert>>>) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^
+...
+356 |     async fn check_health(_services: &Services, _alerts: &Arc<RwLock<Vec<Alert>>>) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^
+...
+367 |     async fn get_cpu_usage(&self) -> Result<f64, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^
+...
+373 |     async fn get_memory_usage(&self) -> Result<f64, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^
+...
+379 |     async fn get_disk_usage(&self) -> Result<f64, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^
+...
+385 |     async fn get_active_connections(&self) -> Result<u32, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^
+...
+391 |     async fn get_request_rate(&self) -> Result<f64, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^
+...
+397 |     async fn get_trading_volume(&self) -> Result<f64, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^
+...
+403 |     async fn get_active_orders(&self) -> Result<u32, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^
+...
+409 |     async fn get_user_count(&self) -> Result<u32, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^
+...
+415 |     async fn collect_metrics_internal(_services: &Services, timestamp: chrono::DateTime<chrono::Utc>) -> Result<Vec<MetricValue>, Box<dyn...
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `BackupSystem` is never constructed
+  --> src/deployment/backup.rs:71:12
+   |
+71 | pub struct BackupSystem {
+   |            ^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/deployment/backup.rs:78:12
+    |
+77  | impl BackupSystem {
+    | ----------------- associated items in this implementation
+78  |     pub fn new(config: BackupConfig, services: Arc<Services>) -> Self {
+    |            ^^^
+...
+87  |     pub async fn start(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^
+...
+104 |     pub async fn stop(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^
+...
+117 |     pub async fn create_full_backup(&self) -> Result<uuid::Uuid, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^
+...
+172 |     pub async fn create_incremental_backup(&self) -> Result<uuid::Uuid, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+227 |     pub async fn restore_backup(&self, config: RestoreConfig) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^
+...
+262 |     pub async fn list_backups(&self) -> Vec<BackupMetadata> {
+    |                  ^^^^^^^^^^^^
+...
+268 |     pub async fn get_backup(&self, backup_id: uuid::Uuid) -> Option<BackupMetadata> {
+    |                  ^^^^^^^^^^
+...
+274 |     pub async fn delete_backup(&self, backup_id: uuid::Uuid) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^
+...
+303 |     async fn start_backup_scheduler(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^
+...
+322 |     async fn start_cleanup_scheduler(&self) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^
+...
+340 |     async fn run_scheduled_backup(
+    |              ^^^^^^^^^^^^^^^^^^^^
+...
+402 |     async fn cleanup_old_backups(
+    |              ^^^^^^^^^^^^^^^^^^^
+...
+433 |     async fn determine_backup_type(backups: &Arc<RwLock<Vec<BackupMetadata>>>) -> BackupType {
+    |              ^^^^^^^^^^^^^^^^^^^^^
+...
+449 |     async fn perform_backup(&self, backup_id: &uuid::Uuid, backup_type: BackupType) -> Result<(u64, String), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^
+...
+454 |     async fn perform_backup_internal(
+    |              ^^^^^^^^^^^^^^^^^^^^^^^
+...
+493 |     async fn perform_restore(&self, backup: &BackupMetadata, config: &RestoreConfig) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^
+...
+528 |     async fn create_backup_archive(_services: &Services, backup_type: BackupType) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^
+...
+541 |     async fn compress_data(data: &[u8]) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^
+...
+547 |     async fn encrypt_data(data: &[u8], _key: &str) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^
+...
+553 |     async fn decrypt_data(data: &[u8], _key: &str) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^
+...
+559 |     async fn decompress_data(data: &[u8]) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^
+...
+565 |     async fn calculate_checksum(data: &[u8]) -> Result<String, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^
+...
+575 |     async fn extract_backup(_data: &[u8], _restore_directory: &str) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^
+
+warning: struct `CICDPipeline` is never constructed
+  --> src/deployment/cicd.rs:68:12
+   |
+68 | pub struct CICDPipeline {
+   |            ^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/deployment/cicd.rs:75:12
+    |
+74  | impl CICDPipeline {
+    | ----------------- associated items in this implementation
+75  |     pub fn new(config: CICDConfig, services: Arc<Services>) -> Self {
+    |            ^^^
+...
+84  |     pub async fn start_pipeline(&self, build_config: BuildConfig) -> Result<uuid::Uuid, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^
+...
+166 |     pub async fn get_pipeline_run(&self, pipeline_id: uuid::Uuid) -> Option<PipelineRun> {
+    |                  ^^^^^^^^^^^^^^^^
+...
+172 |     pub async fn list_pipeline_runs(&self) -> Vec<PipelineRun> {
+    |                  ^^^^^^^^^^^^^^^^^^
+...
+178 |     pub async fn cancel_pipeline(&self, pipeline_id: uuid::Uuid) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^
+...
+208 |     async fn execute_pipeline(
+    |              ^^^^^^^^^^^^^^^^
+...
+256 |     async fn execute_stage<F, Fut>(
+    |              ^^^^^^^^^^^^^
+...
+318 |     async fn checkout_code(config: &CICDConfig) -> Result<(), String> {
+    |              ^^^^^^^^^^^^^
+...
+334 |     async fn build_application(_config: &CICDConfig) -> Result<(), String> {
+    |              ^^^^^^^^^^^^^^^^^
+...
+351 |     async fn run_tests(_config: &CICDConfig) -> Result<(), String> {
+    |              ^^^^^^^^^
+...
+368 |     async fn security_scan(_config: &CICDConfig) -> Result<(), String> {
+    |              ^^^^^^^^^^^^^
+...
+385 |     async fn deploy_application(config: &CICDConfig) -> Result<(), String> {
+    |              ^^^^^^^^^^^^^^^^^^
+
+warning: struct `AlgorithmicTradingSystem` is never constructed
+  --> src/algorithmic_trading/mod.rs:22:12
+   |
+22 | pub struct AlgorithmicTradingSystem {
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/algorithmic_trading/mod.rs:31:12
+    |
+30  | impl AlgorithmicTradingSystem {
+    | ----------------------------- associated items in this implementation
+31  |     pub fn new() -> Self {
+    |            ^^^
+...
+42  |     pub async fn add_strategy(&self, strategy: TradingStrategy) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^
+...
+49  |     pub async fn get_strategy(&self, strategy_id: Uuid) -> Result<Option<TradingStrategy>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^
+...
+55  |     pub async fn list_strategies(&self) -> Result<Vec<TradingStrategy>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^
+...
+61  |     pub async fn start_strategy(&self, strategy_id: Uuid) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^
+...
+84  |     pub async fn stop_strategy(&self, execution_id: Uuid) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^
+...
+94  |     pub async fn run_backtest(&self, strategy_id: Uuid, config: BacktestConfig) -> Result<Uuid, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^
+...
+108 |     pub async fn get_backtest_result(&self, backtest_id: Uuid) -> Result<Option<BacktestResult>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^
+...
+114 |     pub async fn generate_signals(&self, strategy_id: Uuid) -> Result<Vec<TradingSignal>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^
+...
+129 |     pub async fn get_active_executions(&self) -> Result<Vec<StrategyExecution>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^^^
+...
+138 |     pub async fn get_execution_stats(&self, execution_id: Uuid) -> Result<Option<ExecutionStats>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^
+...
+156 |     async fn run_backtest_internal(&self, strategy: &TradingStrategy, config: &BacktestConfig) -> Result<BacktestResult, Box<dyn std::err...
+    |              ^^^^^^^^^^^^^^^^^^^^^
+...
+174 |     async fn generate_signals_for_strategy(&self, strategy: &TradingStrategy) -> Result<Vec<TradingSignal>, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: trait `StrategyImplementation` is never used
+ --> src/algorithmic_trading/strategies.rs:7:11
+  |
+7 | pub trait StrategyImplementation: Send + Sync {
+  |           ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `MarketData` is never constructed
+  --> src/algorithmic_trading/strategies.rs:16:12
+   |
+16 | pub struct MarketData {
+   |            ^^^^^^^^^^
+
+warning: struct `MovingAverageCrossoverStrategy` is never constructed
+  --> src/algorithmic_trading/strategies.rs:29:12
+   |
+29 | pub struct MovingAverageCrossoverStrategy {
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `new` and `calculate_moving_average` are never used
+  --> src/algorithmic_trading/strategies.rs:36:12
+   |
+35 | impl MovingAverageCrossoverStrategy {
+   | ----------------------------------- associated items in this implementation
+36 |     pub fn new(short_period: u32, long_period: u32, market: String) -> Self {
+   |            ^^^
+...
+44 |     fn calculate_moving_average(&self, prices: &[Decimal], period: u32) -> Option<Decimal> {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `MeanReversionStrategy` is never constructed
+  --> src/algorithmic_trading/strategies.rs:97:12
+   |
+97 | pub struct MeanReversionStrategy {
+   |            ^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `new`, `calculate_bollinger_bands`, `calculate_sma`, and `calculate_variance` are never used
+   --> src/algorithmic_trading/strategies.rs:104:12
+    |
+103 | impl MeanReversionStrategy {
+    | -------------------------- associated items in this implementation
+104 |     pub fn new(lookback_period: u32, std_dev_threshold: f64, market: String) -> Self {
+    |            ^^^
+...
+112 |     fn calculate_bollinger_bands(&self, prices: &[Decimal]) -> Option<(Decimal, Decimal, Decimal)> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+130 |     fn calculate_sma(&self, prices: &[Decimal], period: u32) -> Option<Decimal> {
+    |        ^^^^^^^^^^^^^
+...
+139 |     fn calculate_variance(&self, prices: &[Decimal], period: u32, mean: Decimal) -> Option<f64> {
+    |        ^^^^^^^^^^^^^^^^^^
+
+warning: struct `MomentumStrategy` is never constructed
+   --> src/algorithmic_trading/strategies.rs:201:12
+    |
+201 | pub struct MomentumStrategy {
+    |            ^^^^^^^^^^^^^^^^
+
+warning: associated items `new` and `calculate_momentum` are never used
+   --> src/algorithmic_trading/strategies.rs:208:12
+    |
+207 | impl MomentumStrategy {
+    | --------------------- associated items in this implementation
+208 |     pub fn new(momentum_period: u32, threshold: f64, market: String) -> Self {
+    |            ^^^
+...
+216 |     fn calculate_momentum(&self, prices: &[Decimal]) -> Option<f64> {
+    |        ^^^^^^^^^^^^^^^^^^
+
+warning: struct `GridTradingStrategy` is never constructed
+   --> src/algorithmic_trading/strategies.rs:272:12
+    |
+272 | pub struct GridTradingStrategy {
+    |            ^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `new` and `calculate_grid_levels` are never used
+   --> src/algorithmic_trading/strategies.rs:279:12
+    |
+278 | impl GridTradingStrategy {
+    | ------------------------ associated items in this implementation
+279 |     pub fn new(grid_levels: u32, grid_spacing: f64, market: String) -> Self {
+    |            ^^^
+...
+287 |     fn calculate_grid_levels(&self, current_price: Decimal) -> Vec<Decimal> {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `StrategyFactory` is never constructed
+   --> src/algorithmic_trading/strategies.rs:351:12
+    |
+351 | pub struct StrategyFactory;
+    |            ^^^^^^^^^^^^^^^
+
+warning: associated function `create_strategy` is never used
+   --> src/algorithmic_trading/strategies.rs:354:12
+    |
+353 | impl StrategyFactory {
+    | -------------------- associated function in this implementation
+354 |     pub fn create_strategy(strategy_type: StrategyType, parameters: serde_json::Value, market: String) -> Result<Box<dyn StrategyImplemen...
+    |            ^^^^^^^^^^^^^^^
+
+warning: struct `BacktestingEngine` is never constructed
+  --> src/algorithmic_trading/backtesting.rs:59:12
+   |
+59 | pub struct BacktestingEngine {
+   |            ^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/algorithmic_trading/backtesting.rs:67:12
+    |
+66  | impl BacktestingEngine {
+    | ---------------------- associated items in this implementation
+67  |     pub fn new(config: BacktestConfig) -> Self {
+    |            ^^^
+...
+83  |     pub async fn run_backtest(&mut self, strategy: &TradingStrategy, historical_data: &[MarketData]) -> Result<BacktestResult, Box<dyn st...
+    |                  ^^^^^^^^^^^^
+...
+152 |     async fn generate_signals_for_data_point(&self, strategy: &TradingStrategy, data_point: &MarketData) -> Result<Vec<TradingSignal>, Bo...
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+165 |     async fn execute_signal(&mut self, signal: TradingSignal, data_point: &MarketData) -> Result<Option<BacktestTrade>, Box<dyn std::erro...
+    |              ^^^^^^^^^^^^^^
+...
+201 |     fn update_portfolio(&mut self, trade: &BacktestTrade) {
+    |        ^^^^^^^^^^^^^^^^
+...
+231 |     fn calculate_total_equity(&self, current_price: Decimal) -> Decimal {
+    |        ^^^^^^^^^^^^^^^^^^^^^^
+...
+240 |     fn calculate_position_size(&self, signal: &TradingSignal, current_price: Decimal) -> Result<Decimal, Box<dyn std::error::Error>> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^
+...
+254 |     fn apply_slippage(&self, price: Decimal, signal_type: SignalType) -> Decimal {
+    |        ^^^^^^^^^^^^^^
+...
+265 |     fn calculate_sharpe_ratio(&self) -> f64 {
+    |        ^^^^^^^^^^^^^^^^^^^^^^
+...
+302 |     fn calculate_win_rate(&self) -> f64 {
+    |        ^^^^^^^^^^^^^^^^^^
+...
+315 |     fn calculate_profit_factor(&self) -> f64 {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `Portfolio` is never constructed
+   --> src/algorithmic_trading/backtesting.rs:336:12
+    |
+336 | pub struct Portfolio {
+    |            ^^^^^^^^^
+
+warning: struct `BacktestReportGenerator` is never constructed
+   --> src/algorithmic_trading/backtesting.rs:343:12
+    |
+343 | pub struct BacktestReportGenerator;
+    |            ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated functions `generate_report`, `calculate_var_95`, `calculate_cvar_95`, `calculate_calmar_ratio`, and `calculate_sortino_ratio` are never used
+   --> src/algorithmic_trading/backtesting.rs:347:12
+    |
+345 | impl BacktestReportGenerator {
+    | ---------------------------- associated functions in this implementation
+346 |     /// Generate comprehensive backtest report
+347 |     pub fn generate_report(result: &BacktestResult) -> serde_json::Value {
+    |            ^^^^^^^^^^^^^^^
+...
+374 |     fn calculate_var_95(equity_curve: &[EquityPoint]) -> f64 {
+    |        ^^^^^^^^^^^^^^^^
+...
+400 |     fn calculate_cvar_95(equity_curve: &[EquityPoint]) -> f64 {
+    |        ^^^^^^^^^^^^^^^^^
+...
+427 |     fn calculate_calmar_ratio(result: &BacktestResult) -> f64 {
+    |        ^^^^^^^^^^^^^^^^^^^^^^
+...
+439 |     fn calculate_sortino_ratio(equity_curve: &[EquityPoint]) -> f64 {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `StrategyExecutionEngine` is never constructed
+ --> src/algorithmic_trading/execution.rs:8:12
+  |
+8 | pub struct StrategyExecutionEngine {
+  |            ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/algorithmic_trading/execution.rs:15:12
+    |
+14  | impl StrategyExecutionEngine {
+    | ---------------------------- associated items in this implementation
+15  |     pub fn new(trading_engine: Arc<TradingEngine>) -> Self {
+    |            ^^^
+...
+24  |     pub async fn start_execution(&self, strategy: &TradingStrategy) -> Result<Uuid, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^
+...
+50  |     pub async fn stop_execution(&self, execution_id: Uuid) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^
+...
+59  |     pub async fn process_signals(&self, execution_id: Uuid, signals: Vec<TradingSignal>) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^
+...
+86  |     pub async fn get_execution_status(&self, execution_id: Uuid) -> Result<Option<ActiveExecution>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^^
+...
+92  |     pub async fn get_active_executions(&self) -> Result<Vec<ActiveExecution>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^^^
+...
+98  |     async fn start_signal_processor(&self, execution_id: Uuid, strategy: &TradingStrategy) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^
+...
+108 |     async fn validate_signal_risk(&self, signal: &TradingSignal, execution: &ActiveExecution) -> Result<bool, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^
+...
+128 |     async fn execute_signal(&self, signal: TradingSignal, execution: &mut ActiveExecution) -> Result<Option<Order>, Box<dyn std::error::E...
+    |              ^^^^^^^^^^^^^^
+...
+176 |     fn calculate_position_size(&self, signal: &TradingSignal) -> Result<Decimal, Box<dyn std::error::Error>> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^
+...
+190 |     async fn update_execution_positions(&self, execution: &mut ActiveExecution, signal: &TradingSignal, quantity: &Decimal) {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `new` and `update_positions` are never used
+   --> src/algorithmic_trading/execution.rs:237:12
+    |
+236 | impl RiskMetrics {
+    | ---------------- associated items in this implementation
+237 |     pub fn new() -> Self {
+    |            ^^^
+...
+248 |     pub fn update_positions(&mut self, positions: &std::collections::HashMap<String, Decimal>) {
+    |            ^^^^^^^^^^^^^^^^
+
+warning: struct `OrderManager` is never constructed
+   --> src/algorithmic_trading/execution.rs:258:12
+    |
+258 | pub struct OrderManager {
+    |            ^^^^^^^^^^^^
+
+warning: associated items `new`, `add_pending_order`, `update_order_status`, `get_pending_orders`, and `get_order_history` are never used
+   --> src/algorithmic_trading/execution.rs:264:12
+    |
+263 | impl OrderManager {
+    | ----------------- associated items in this implementation
+264 |     pub fn new() -> Self {
+    |            ^^^
+...
+272 |     pub async fn add_pending_order(&self, order: Order, signal: TradingSignal) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^
+...
+286 |     pub async fn update_order_status(&self, order_id: Uuid, status: OrderState) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^
+...
+315 |     pub async fn get_pending_orders(&self) -> Result<Vec<PendingOrder>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^
+...
+321 |     pub async fn get_order_history(&self) -> Result<Vec<OrderHistoryEntry>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^
+
+warning: struct `SignalGenerator` is never constructed
+  --> src/algorithmic_trading/signals.rs:27:12
+   |
+27 | pub struct SignalGenerator {
+   |            ^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/algorithmic_trading/signals.rs:33:12
+    |
+32  | impl SignalGenerator {
+    | -------------------- associated items in this implementation
+33  |     pub fn new() -> Self {
+    |            ^^^
+...
+41  |     pub async fn generate_signals(&self, market_data: &[MarketData], strategy: &TradingStrategy) -> Result<Vec<TradingSignal>, Box<dyn st...
+    |                  ^^^^^^^^^^^^^^^^
+...
+61  |     async fn calculate_indicators(&self, data_point: &MarketData) -> Result<std::collections::HashMap<String, f64>, Box<dyn std::error::E...
+    |              ^^^^^^^^^^^^^^^^^^^^
+...
+90  |     async fn generate_strategy_signals(&self, data_point: &MarketData, indicators: &std::collections::HashMap<String, f64>, strategy: &Tr...
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+229 |     fn apply_filters(&self, signals: Vec<TradingSignal>) -> Result<Vec<TradingSignal>, Box<dyn std::error::Error>> {
+    |        ^^^^^^^^^^^^^
+...
+240 |     async fn calculate_rsi(&self, _data_point: &MarketData) -> Result<f64, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^
+...
+245 |     async fn calculate_macd(&self, _data_point: &MarketData) -> Result<(f64, f64, f64), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^
+...
+250 |     async fn calculate_sma(&self, _data_point: &MarketData, _period: u32) -> Result<f64, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^
+...
+255 |     async fn calculate_bollinger_bands(&self, _data_point: &MarketData) -> Result<(f64, f64, f64), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `TechnicalIndicator` is never constructed
+   --> src/algorithmic_trading/signals.rs:263:12
+    |
+263 | pub struct TechnicalIndicator {
+    |            ^^^^^^^^^^^^^^^^^^
+
+warning: trait `SignalFilter` is never used
+   --> src/algorithmic_trading/signals.rs:271:11
+    |
+271 | pub trait SignalFilter: Send + Sync {
+    |           ^^^^^^^^^^^^
+
+warning: struct `StrengthFilter` is never constructed
+   --> src/algorithmic_trading/signals.rs:278:12
+    |
+278 | pub struct StrengthFilter {
+    |            ^^^^^^^^^^^^^^
+
+warning: associated function `new` is never used
+   --> src/algorithmic_trading/signals.rs:283:12
+    |
+282 | impl StrengthFilter {
+    | ------------------- associated function in this implementation
+283 |     pub fn new(min_strength: f64) -> Self {
+    |            ^^^
+
+warning: struct `VolumeFilter` is never constructed
+   --> src/algorithmic_trading/signals.rs:302:12
+    |
+302 | pub struct VolumeFilter {
+    |            ^^^^^^^^^^^^
+
+warning: associated function `new` is never used
+   --> src/algorithmic_trading/signals.rs:307:12
+    |
+306 | impl VolumeFilter {
+    | ----------------- associated function in this implementation
+307 |     pub fn new(min_volume: Decimal) -> Self {
+    |            ^^^
+
+warning: struct `SignalAggregator` is never constructed
+   --> src/algorithmic_trading/signals.rs:325:12
+    |
+325 | pub struct SignalAggregator;
+    |            ^^^^^^^^^^^^^^^^
+
+warning: associated functions `aggregate_signals` and `combine_signals` are never used
+   --> src/algorithmic_trading/signals.rs:329:12
+    |
+327 | impl SignalAggregator {
+    | --------------------- associated functions in this implementation
+328 |     /// Aggregate multiple signals for the same market
+329 |     pub fn aggregate_signals(signals: Vec<TradingSignal>) -> Vec<TradingSignal> {
+    |            ^^^^^^^^^^^^^^^^^
+...
+344 |     fn combine_signals(signals: Vec<TradingSignal>) -> TradingSignal {
+    |        ^^^^^^^^^^^^^^^
+
+warning: struct `AlgorithmicRiskManager` is never constructed
+ --> src/algorithmic_trading/risk_management.rs:8:12
+  |
+8 | pub struct AlgorithmicRiskManager {
+  |            ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/algorithmic_trading/risk_management.rs:16:12
+    |
+15  | impl AlgorithmicRiskManager {
+    | --------------------------- associated items in this implementation
+16  |     pub fn new() -> Self {
+    |            ^^^
+...
+26  |     pub async fn validate_signal(&self, signal: &TradingSignal, execution: &ActiveExecution) -> Result<bool, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^
+...
+51  |     async fn check_position_limits(&self, signal: &TradingSignal, execution: &ActiveExecution) -> Result<bool, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^
+...
+89  |     async fn check_drawdown_limits(&self, execution: &ActiveExecution) -> Result<bool, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^
+...
+108 |     async fn check_correlation_limits(&self, signal: &TradingSignal, execution: &ActiveExecution) -> Result<bool, Box<dyn std::error::Err...
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+131 |     async fn check_volatility_limits(&self, signal: &TradingSignal) -> Result<bool, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^
+...
+142 |     fn calculate_signal_quantity(&self, signal: &TradingSignal) -> Result<Decimal, Box<dyn std::error::Error>> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+151 |     async fn create_risk_alert(&self, user_id: Uuid, alert_type: RiskAlertType, message: String) {
+    |              ^^^^^^^^^^^^^^^^^
+...
+167 |     pub async fn get_risk_alerts(&self, user_id: Uuid) -> Result<Vec<RiskAlert>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^
+...
+176 |     pub async fn acknowledge_alert(&self, alert_id: Uuid) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^
+...
+185 |     pub async fn set_position_limits(&self, market: String, limits: PositionLimit) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^
+...
+192 |     pub async fn set_drawdown_limits(&self, user_id: Uuid, limits: DrawdownLimit) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^
+...
+199 |     pub async fn update_correlation_matrix(&self, correlations: HashMap<(String, String), f64>) -> Result<(), Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `CorrelationMatrix` is never constructed
+   --> src/algorithmic_trading/risk_management.rs:248:12
+    |
+248 | pub struct CorrelationMatrix {
+    |            ^^^^^^^^^^^^^^^^^
+
+warning: associated items `new`, `get_correlation`, `update_correlations`, and `calculate_portfolio_correlation` are never used
+   --> src/algorithmic_trading/risk_management.rs:254:12
+    |
+253 | impl CorrelationMatrix {
+    | ---------------------- associated items in this implementation
+254 |     pub fn new() -> Self {
+    |            ^^^
+...
+261 |     pub fn get_correlation(&self, market1: &str, market2: &str) -> Option<f64> {
+    |            ^^^^^^^^^^^^^^^
+...
+270 |     pub fn update_correlations(&mut self, correlations: HashMap<(String, String), f64>) {
+    |            ^^^^^^^^^^^^^^^^^^^
+...
+275 |     pub fn calculate_portfolio_correlation(&self, positions: &HashMap<String, Decimal>) -> f64 {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `PortfolioRiskCalculator` is never constructed
+   --> src/algorithmic_trading/risk_management.rs:337:12
+    |
+337 | pub struct PortfolioRiskCalculator;
+    |            ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated functions `calculate_var`, `calculate_cvar`, `calculate_sharpe_ratio`, and `calculate_beta` are never used
+   --> src/algorithmic_trading/risk_management.rs:341:12
+    |
+339 | impl PortfolioRiskCalculator {
+    | ---------------------------- associated functions in this implementation
+340 |     /// Calculate portfolio Value at Risk (VaR)
+341 |     pub fn calculate_var(positions: &HashMap<String, Decimal>, prices: &HashMap<String, Decimal>, confidence_level: f64) -> Decimal {
+    |            ^^^^^^^^^^^^^
+...
+352 |     pub fn calculate_cvar(positions: &HashMap<String, Decimal>, prices: &HashMap<String, Decimal>, confidence_level: f64) -> Decimal {
+    |            ^^^^^^^^^^^^^^
+...
+358 |     pub fn calculate_sharpe_ratio(returns: &[f64], risk_free_rate: f64) -> f64 {
+    |            ^^^^^^^^^^^^^^^^^^^^^^
+...
+377 |     pub fn calculate_beta(portfolio_returns: &[f64], market_returns: &[f64]) -> f64 {
+    |            ^^^^^^^^^^^^^^
+
+warning: struct `PortfolioManagementSystem` is never constructed
+  --> src/portfolio_management/mod.rs:20:12
+   |
+20 | pub struct PortfolioManagementSystem {
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/portfolio_management/mod.rs:28:12
+    |
+27  | impl PortfolioManagementSystem {
+    | ------------------------------ associated items in this implementation
+28  |     pub fn new() -> Self {
+    |            ^^^
+...
+38  |     pub async fn create_portfolio(&self, user_id: Uuid, name: String, initial_capital: Decimal) -> Result<Uuid, Box<dyn std::error::Error...
+    |                  ^^^^^^^^^^^^^^^^
+...
+62  |     pub async fn get_portfolio(&self, portfolio_id: Uuid) -> Result<Option<Portfolio>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^
+...
+68  |     pub async fn get_user_portfolios(&self, user_id: Uuid) -> Result<Vec<Portfolio>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^
+...
+77  |     pub async fn update_positions(&self, portfolio_id: Uuid, positions: std::collections::HashMap<String, PortfolioPosition>) -> Result<(...
+    |                  ^^^^^^^^^^^^^^^^
+...
+90  |     pub async fn set_target_allocation(&self, portfolio_id: Uuid, allocation: std::collections::HashMap<String, f64>) -> Result<(), Box<d...
+    |                  ^^^^^^^^^^^^^^^^^^^^^
+...
+100 |     pub async fn trigger_rebalancing(&self, portfolio_id: Uuid) -> Result<Uuid, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^
+...
+127 |     pub async fn get_rebalancing_status(&self, job_id: Uuid) -> Result<Option<RebalancingJob>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^^^^
+...
+133 |     pub async fn get_portfolio_performance(&self, portfolio_id: Uuid, period: PerformancePeriod) -> Result<PortfolioPerformance, Box<dyn ...
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+138 |     pub async fn get_portfolio_analytics(&self, portfolio_id: Uuid) -> Result<PortfolioAnalytics, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^
+...
+157 |     async fn recalculate_portfolio_value(&self, portfolio: &mut Portfolio) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+166 |     async fn start_rebalancing(&self, job_id: Uuid) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^
+...
+183 |     async fn calculate_diversification_score(&self, portfolio: &Portfolio) -> Result<f64, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+206 |     async fn calculate_risk_metrics(&self, portfolio: &Portfolio) -> Result<RiskMetrics, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^
+...
+218 |     async fn analyze_allocation(&self, portfolio: &Portfolio) -> Result<AllocationAnalysis, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^
+
+warning: struct `PortfolioOperations` is never constructed
+ --> src/portfolio_management/portfolio.rs:7:12
+  |
+7 | pub struct PortfolioOperations {
+  |            ^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/portfolio_management/portfolio.rs:12:12
+    |
+11  | impl PortfolioOperations {
+    | ------------------------ associated items in this implementation
+12  |     pub fn new(trading_engine: Arc<crate::trading::TradingEngine>) -> Self {
+    |            ^^^
+...
+17  |     pub async fn add_position(&self, portfolio: &mut Portfolio, asset: String, quantity: Decimal, price: Decimal) -> Result<(), Box<dyn s...
+    |                  ^^^^^^^^^^^^
+...
+62  |     pub async fn remove_position(&self, portfolio: &mut Portfolio, asset: String, quantity: Decimal, price: Decimal) -> Result<(), Box<dy...
+    |                  ^^^^^^^^^^^^^^^
+...
+98  |     pub async fn update_prices(&self, portfolio: &mut Portfolio, prices: HashMap<String, Decimal>) -> Result<(), Box<dyn std::error::Erro...
+    |                  ^^^^^^^^^^^^^
+...
+116 |     pub async fn execute_trade(&self, portfolio: &mut Portfolio, asset: String, side: OrderSide, quantity: Decimal, price: Decimal) -> Re...
+    |                  ^^^^^^^^^^^^^
+...
+130 |     pub async fn get_portfolio_summary(&self, portfolio: &Portfolio) -> Result<PortfolioSummary, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^^^
+...
+160 |     pub async fn calculate_metrics(&self, portfolio: &Portfolio) -> Result<PortfolioMetrics, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^
+...
+193 |     async fn recalculate_portfolio_value(&self, portfolio: &mut Portfolio) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+204 |     async fn calculate_diversification_score(&self, portfolio: &Portfolio) -> Result<f64, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+227 |     async fn calculate_risk_score(&self, portfolio: &Portfolio) -> Result<f64, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `RebalancingEngine` is never constructed
+ --> src/portfolio_management/rebalancing.rs:7:12
+  |
+7 | pub struct RebalancingEngine {
+  |            ^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/portfolio_management/rebalancing.rs:12:12
+    |
+11  | impl RebalancingEngine {
+    | ---------------------- associated items in this implementation
+12  |     pub fn new(trading_engine: Arc<crate::trading::TradingEngine>) -> Self {
+    |            ^^^
+...
+17  |     pub async fn calculate_rebalancing_trades(&self, portfolio: &Portfolio) -> Result<Vec<RequiredTrade>, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+78  |     pub async fn execute_rebalancing_trades(&self, portfolio: &mut Portfolio, trades: Vec<RequiredTrade>) -> Result<Vec<Order>, Box<dyn s...
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+112 |     async fn execute_trade(&self, portfolio: &mut Portfolio, trade: RequiredTrade) -> Result<Option<Order>, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^
+...
+176 |     async fn update_portfolio_position(&self, portfolio: &mut Portfolio, trade: &RequiredTrade) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+241 |     async fn recalculate_portfolio_value(&self, portfolio: &mut Portfolio) -> Result<(), Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+253 |     fn determine_trade_priority(&self, deviation: f64) -> TradePriority {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+263 |     pub fn is_rebalancing_needed(&self, portfolio: &Portfolio) -> bool {
+    |            ^^^^^^^^^^^^^^^^^^^^^
+...
+290 |     pub async fn get_rebalancing_summary(&self, portfolio: &Portfolio) -> Result<RebalancingSummary, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^
+...
+311 |     async fn calculate_total_deviation(&self, portfolio: &Portfolio) -> Result<f64, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+337 |     async fn calculate_estimated_cost(&self, trades: &[RequiredTrade]) -> Result<Decimal, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `PerformanceTracker` is never constructed
+ --> src/portfolio_management/performance.rs:7:12
+  |
+7 | pub struct PerformanceTracker {
+  |            ^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/portfolio_management/performance.rs:12:12
+    |
+11  | impl PerformanceTracker {
+    | ----------------------- associated items in this implementation
+12  |     pub fn new() -> Self {
+    |            ^^^
+...
+19  |     pub async fn record_performance(&self, portfolio_id: Uuid, total_value: Decimal, timestamp: DateTime<Utc>) -> Result<(), Box<dyn std:...
+    |                  ^^^^^^^^^^^^^^^^^^
+...
+48  |     pub async fn get_performance(&self, portfolio_id: Uuid, period: PerformancePeriod) -> Result<PortfolioPerformance, Box<dyn std::error...
+    |                  ^^^^^^^^^^^^^^^
+...
+67  |     async fn filter_data_by_period(&self, data: Vec<PerformanceDataPoint>, period: PerformancePeriod) -> Result<Vec<PerformanceDataPoint>...
+    |              ^^^^^^^^^^^^^^^^^^^^^
+...
+86  |     async fn calculate_performance_metrics(&self, data: &[PerformanceDataPoint]) -> Result<PortfolioPerformance, Box<dyn std::error::Erro...
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+126 |     async fn calculate_sharpe_ratio(&self, returns: &[f64]) -> Result<f64, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^
+...
+149 |     async fn calculate_max_drawdown(&self, data: &[PerformanceDataPoint]) -> Result<f64, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^
+...
+174 |     async fn calculate_volatility(&self, returns: &[f64]) -> Result<f64, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^
+...
+189 |     async fn calculate_var_95(&self, returns: &[f64]) -> Result<f64, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^
+...
+204 |     pub async fn get_performance_comparison(&self, portfolio_ids: Vec<Uuid>, period: PerformancePeriod) -> Result<Vec<PortfolioPerformanc...
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+216 |     pub async fn get_benchmark_comparison(&self, portfolio_id: Uuid, benchmark_data: Vec<PerformanceDataPoint>, period: PerformancePeriod...
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+232 |     async fn calculate_tracking_error(&self, portfolio: &PortfolioPerformance, benchmark: &PortfolioPerformance) -> Result<f64, Box<dyn s...
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+238 |     async fn calculate_information_ratio(&self, portfolio: &PortfolioPerformance, benchmark: &PortfolioPerformance) -> Result<f64, Box<dy...
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `AllocationManager` is never constructed
+ --> src/portfolio_management/allocation.rs:6:12
+  |
+6 | pub struct AllocationManager {
+  |            ^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> src/portfolio_management/allocation.rs:12:12
+    |
+11  | impl AllocationManager {
+    | ---------------------- associated items in this implementation
+12  |     pub fn new() -> Self {
+    |            ^^^
+...
+20  |     pub async fn create_strategy(&self, name: String, strategy_type: AllocationStrategyType, parameters: serde_json::Value) -> Result<(),...
+    |                  ^^^^^^^^^^^^^^^
+...
+35  |     pub async fn get_optimal_allocation(&self, strategy_name: &str, assets: Vec<Asset>, constraints: AllocationConstraints) -> Result<Has...
+    |                  ^^^^^^^^^^^^^^^^^^^^^^
+...
+65  |     async fn equal_weight_allocation(&self, assets: &[Asset]) -> Result<HashMap<String, f64>, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^
+...
+77  |     async fn market_cap_weight_allocation(&self, assets: &[Asset]) -> Result<HashMap<String, f64>, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+92  |     async fn risk_parity_allocation(&self, assets: &[Asset], constraints: &AllocationConstraints) -> Result<HashMap<String, f64>, Box<dyn...
+    |              ^^^^^^^^^^^^^^^^^^^^^^
+...
+111 |     async fn mean_variance_allocation(&self, assets: &[Asset], constraints: &AllocationConstraints) -> Result<HashMap<String, f64>, Box<d...
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+130 |     async fn black_litterman_allocation(&self, assets: &[Asset], constraints: &AllocationConstraints) -> Result<HashMap<String, f64>, Box...
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+150 |     async fn custom_allocation(&self, assets: &[Asset], parameters: &serde_json::Value) -> Result<HashMap<String, f64>, Box<dyn std::erro...
+    |              ^^^^^^^^^^^^^^^^^
+...
+163 |     pub async fn validate_allocation(&self, allocation: &HashMap<String, f64>, constraints: &AllocationConstraints) -> Result<ValidationR...
+    |                  ^^^^^^^^^^^^^^^^^^^
+...
+208 |     pub async fn get_allocation_recommendations(&self, portfolio: &Portfolio, market_data: &[Asset]) -> Result<Vec<AllocationRecommendati...
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+263 |     async fn analyze_current_allocation(&self, portfolio: &Portfolio) -> Result<HashMap<String, f64>, Box<dyn std::error::Error>> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `OptimizationEngine` is never constructed
+   --> src/portfolio_management/allocation.rs:279:12
+    |
+279 | pub struct OptimizationEngine {
+    |            ^^^^^^^^^^^^^^^^^^
+
+warning: associated items `new` and `optimize` are never used
+   --> src/portfolio_management/allocation.rs:284:12
+    |
+283 | impl OptimizationEngine {
+    | ----------------------- associated items in this implementation
+284 |     pub fn new() -> Self {
+    |            ^^^
+...
+293 |     pub async fn optimize(&self, method: &str, problem: OptimizationProblem) -> Result<OptimizationResult, Box<dyn std::error::Error>> {
+    |                  ^^^^^^^^
+
+warning: trait `OptimizationMethod` is never used
+   --> src/portfolio_management/allocation.rs:302:11
+    |
+302 | pub trait OptimizationMethod: Send + Sync {
+    |           ^^^^^^^^^^^^^^^^^^
+
+warning: struct `QuadraticOptimizer` is never constructed
+   --> src/portfolio_management/allocation.rs:308:12
+    |
+308 | pub struct QuadraticOptimizer;
+    |            ^^^^^^^^^^^^^^^^^^
+
+warning: struct `GeneticOptimizer` is never constructed
+   --> src/portfolio_management/allocation.rs:323:12
+    |
+323 | pub struct GeneticOptimizer;
+    |            ^^^^^^^^^^^^^^^^
+
+warning: struct `OptimizationProblem` is never constructed
+   --> src/portfolio_management/allocation.rs:413:12
+    |
+413 | pub struct OptimizationProblem {
+    |            ^^^^^^^^^^^^^^^^^^^
+
+
+running 8 tests
+........
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+</div>
+</body>
+</html>

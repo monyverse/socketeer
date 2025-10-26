@@ -1,0 +1,342 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:16-alpine
+    container_name: orbitex-postgres
+    environment:
+      POSTGRES_DB: orbitex_development
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./orbitex-clean/db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - orbitex-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    # Optional: Sidekiq for background jobs
+  sidekiq:
+    image: orbitex-sidekiq
+    container_name: orbitex_sidekiq
+    environment:
+      RAILS_ENV: development
+      DATABASE_URL: postgresql://postgres:password@postgres:5432/orbitex_development
+      REDIS_URL: redis://:password@redis:6379/0
+      DATABASE_ADAPTER: postgresql
+      DATABASE_HOST: postgres
+      DATABASE_USER: postgres
+      DATABASE_PASS: password
+      DATABASE_PORT: 5432
+      TIMEZONE: UTC
+    networks:
+      - orbitex-network
+    volumes:
+      - .:/home/app
+      - sidekiq_bundle:/opt/vendor/bundle
+    command: bundle exec sidekiq
+    restart: unless-stopped
+   # Optional: Database admin tool
+  adminer:
+    image: adminer:4.8.1
+    ports:
+      - "8080:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+      ADMINER_DESIGN: hydra
+    networks:
+     - orbitex-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: orbitex-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - orbitex-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # InfluxDB for time-series data
+  influxdb:
+    image: influxdb:2.7
+    container_name: orbitex-influxdb
+    ports:
+      - "8086:8086"
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=admin
+      - DOCKER_INFLUXDB_INIT_PASSWORD=password123
+      - DOCKER_INFLUXDB_INIT_ORG=orbitex
+      - DOCKER_INFLUXDB_INIT_BUCKET=orbitex_development
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=PWnEnoqXMgBz6bt_VLni_0AKduAe-fWK118EzMi9M0o4gtjJRsBMlK6r0fkhJpN06GZLe7u0HIogROThp1A47w==
+    volumes:
+      - influxdb_data:/var/lib/influxdb2
+    networks:
+      - orbitex-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8086/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # Orbisigner Auth Service
+  orbisigner:
+    build:
+      context: ./orbisigner
+      dockerfile: Dockerfile
+      args:
+        RAILS_ENV: development
+    container_name: orbitex-orbisigner
+    ports:
+      - "3330:3330"
+    environment:
+      - RAILS_ENV=development
+      - RACK_ENV=development
+      - PORT=3330
+      - DATABASE_URL=postgresql://postgres:password@postgres:5432/orbisigner_development
+      - REDIS_URL=redis://redis:6379/0
+      - SECRET_KEY_BASE=your_secret_key_base_here_change_in_production
+      - JWT_SECRET=your_jwt_secret_here_change_in_production
+      - JWT_ALGORITHM=HS256
+      - JWT_ISSUER=orbisigner
+      - JWT_AUDIENCE=orbitex
+      - RAILS_LOG_TO_STDOUT=true
+      - RAILS_SERVE_STATIC_FILES=true
+      - SKIP_DB_HEALTH_CHECK=false
+      - SKIP_MIGRATIONS=false
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - orbitex-network
+    volumes:
+      - ./orbisigner:/home/app
+      - orbisigner_bundle:/home/app/vendor/bundle
+      - orbisigner_tmp:/home/app/tmp
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3330/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  # Orbitex-Clean Backend
+  orbitex-clean:
+    build:
+      context: ./orbitex-clean
+      dockerfile: Dockerfile
+    container_name: orbitex-orbitex-clean
+    ports:
+      - "3333:3333"
+    environment:
+      - RAILS_ENV=development
+      - RACK_ENV=development
+      - PORT=3333
+      - DATABASE_URL=postgresql://postgres:password@postgres:5432/orbitex_development
+      - REDIS_URL=redis://redis:6379/1
+      - INFLUXDB_URL=http://influxdb:8086
+      - INFLUXDB_TOKEN=PWnEnoqXMgBz6bt_VLni_0AKduAe-fWK118EzMi9M0o4gtjJRsBMlK6r0fkhJpN06GZLe7u0HIogROThp1A47w==
+      - INFLUXDB_ORG=orbitex
+      - INFLUXDB_BUCKET=orbitex_development
+      - SECRET_KEY_BASE=your_secret_key_base_here_change_in_production
+      - JWT_SECRET=your_jwt_secret_here_change_in_production
+      - JWT_ALGORITHM=HS256
+      - JWT_ISSUER=orbisigner
+      - JWT_AUDIENCE=orbitex
+      - ORBISIGNER_URL=http://orbisigner:3330
+      - RAILS_LOG_TO_STDOUT=true
+      - RAILS_SERVE_STATIC_FILES=true
+      - SKIP_DB_HEALTH_CHECK=false
+      - SKIP_MIGRATIONS=false
+      - MINIMUM_MEMBER_LEVEL_FOR_DEPOSIT=0
+      - MINIMUM_MEMBER_LEVEL_FOR_WITHDRAW=0
+      - MINIMUM_MEMBER_LEVEL_FOR_TRADING=0
+      - ENABLE_ACCOUNT_WITHDRAWAL_API=true
+      - RABBITMQ_HOST=rabbitmq
+      - RABBITMQ_PORT=5672
+      - RABBITMQ_USER=orbitex
+      - RABBITMQ_PASSWORD=orbitex123
+      - EVENT_API_RABBITMQ_HOST=rabbitmq
+      - EVENT_API_RABBITMQ_PORT=5672
+      - EVENT_API_RABBITMQ_USERNAME=orbitex
+      - EVENT_API_RABBITMQ_PASSWORD=orbitex123
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      influxdb:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      orbisigner:
+        condition: service_healthy
+    networks:
+      - orbitex-network
+    volumes:
+      - ./orbitex-clean:/home/app
+      - orbitex_bundle:/home/app/vendor/bundle
+      - orbitex_tmp:/home/app/tmp
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3333/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+
+  # Frontend Application
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: orbitex-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=http://localhost:3333
+      - NEXT_PUBLIC_AUTH_SERVICE_URL=http://localhost:3330/api/v2/identity
+      - NEXT_PUBLIC_WS_URL=ws://localhost:8081/public
+      - NEXT_PUBLIC_APP_NAME=Orbitex Exchange
+      - NEXT_PUBLIC_APP_VERSION=3.0.0
+      - NEXT_PUBLIC_ENVIRONMENT=development
+    depends_on:
+      orbitex-clean:
+        condition: service_healthy
+      orbisigner:
+        condition: service_healthy
+    networks:
+      - orbitex-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  # RabbitMQ Message Broker
+  rabbitmq:
+    image: rabbitmq:3.12-management
+    container_name: orbitex-rabbitmq
+    ports:
+      - "5672:5672"   # AMQP port
+      - "15672:15672" # Management UI
+    environment:
+      - RABBITMQ_DEFAULT_USER=orbitex
+      - RABBITMQ_DEFAULT_PASS=orbitex123
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - orbitex-network
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  # Socketeer WebSocket Service
+  socketeer:
+    build:
+      context: ./socketeer
+      dockerfile: Dockerfile
+    container_name: orbitex-socketeer
+    ports:
+      - "8081:8081"  # WebSocket server
+      - "4242:4242"  # Metrics endpoint
+    environment:
+      - SOCKETEER_HOST=0.0.0.0
+      - SOCKETEER_PORT=8081
+      - RABBITMQ_HOST=rabbitmq
+      - RABBITMQ_PORT=5672
+      - RABBITMQ_USER=orbitex
+      - RABBITMQ_PASSWORD=orbitex123
+      - API_CORS_ORIGINS=http://localhost:3000,http://localhost:3001,http://localhost:8080,http://localhost:8081
+      - EXCHANGE_NAME=orbitex.events.socketeer
+      - LOG_LEVEL=info
+      - SOCKETEER_RBAC_ADMIN=admin,superadmin
+      - SOCKETEER_RBAC_SYS=admin,superadmin,operator
+      - SOCKETEER_RBAC_ACCOUNTING=accountant,operator
+      - JWT_PUBLIC_KEY=
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      orbitex-clean:
+        condition: service_healthy
+    networks:
+      - orbitex-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4242/metrics"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  # Nginx Reverse Proxy (Optional)
+  #nginx:
+  #  image: nginx:alpine
+   # container_name: orbitex-nginx
+ #   ports:
+  #    - "80:80"
+   #   - "443:443"
+  #  volumes:
+   #   - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    #  - ./ssl:/etc/nginx/ssl:ro
+  #  depends_on:
+   #   - frontend
+   #   - orbitex-clean
+   #   - orbisigner
+   #   - socketeer
+   # networks:
+   #   - orbitex-network
+   # profiles:
+   #   - production
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  influxdb_data:
+    driver: local
+  rabbitmq_data:
+    driver: local
+  orbisigner_bundle:
+    driver: local
+  orbisigner_tmp:
+    driver: local
+  orbitex_bundle:
+    driver: local
+  orbitex_tmp:
+    driver: local
+  sidekiq_bundle:
+    driver: local
+    
+
+networks:
+  orbitex-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

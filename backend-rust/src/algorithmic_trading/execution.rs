@@ -95,7 +95,7 @@ impl StrategyExecutionEngine {
     }
 
     // Internal methods
-    async fn start_signal_processor(&self, execution_id: Uuid, strategy: &TradingStrategy) -> Result<(), Box<dyn std::error::Error>> {
+    async fn start_signal_processor(&self, _execution_id: Uuid, _strategy: &TradingStrategy) -> Result<(), Box<dyn std::error::Error>> {
         // TODO: Implement continuous signal processing loop
         // This would typically involve:
         // 1. Fetching market data
@@ -110,7 +110,7 @@ impl StrategyExecutionEngine {
         let current_position = execution.current_positions.get(&signal.market).unwrap_or(&Decimal::ZERO);
         let signal_quantity = self.calculate_position_size(signal)?;
         
-        let new_position = if signal.signal_type == SignalType::Buy {
+        let _new_position = if signal.signal_type == SignalType::Buy {
             current_position + signal_quantity
         } else {
             current_position - signal_quantity

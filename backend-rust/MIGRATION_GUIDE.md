@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document outlines the migration strategy from the existing Ruby/Rails Peatio backend to a high-performance Rust-based exchange system optimized for HFT (High-Frequency Trading).
+This document outlines the migration strategy from the existing Ruby/Rails Orbitex backend to a high-performance Rust-based exchange system optimized for HFT (High-Frequency Trading).
 
 ## Migration Phases
 

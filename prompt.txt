@@ -1,0 +1,1 @@
+First error build new images first and also add @socketeer/ @admin-dashboard/  @frontend/ make sure rabbitmq image, redis image, postgres 16 image,  influxdb image are connected and working with @orbitex-clean/  @orbisigner/   @socketeer/  and  deploy@docker-deploy.sh @docker-compose.full.yml 

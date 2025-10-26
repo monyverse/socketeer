@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  socketeer:
+    image: orbitexexchange-socketeer:latest
+    container_name: orbitex-socketeer
+    ports:
+      - "3333:3333"  # WebSocket server
+      - "4242:4242"  # Metrics endpoint
+    environment:
+      - SOCKETEER_HOST=0.0.0.0
+      - SOCKETEER_PORT=8081
+      - RABBITMQ_HOST=localhost
+      - RABBITMQ_PORT=5672
+      - RABBITMQ_USER=orbitex
+      - RABBITMQ_PASSWORD=orbitex123
+      - API_CORS_ORIGINS=http://localhost:3000,http://localhost:3001,http://localhost:8080,http://localhost:8081
+      - EXCHANGE_NAME=orbitex.events.socketeer
+      - LOG_LEVEL=info
+      - SOCKETEER_RBAC_ADMIN=admin,superadmin
+      - SOCKETEER_RBAC_SYS=admin,superadmin,operator
+      - SOCKETEER_RBAC_ACCOUNTING=accountant,operator
+    depends_on:
+      - rabbitmq
+    networks:
+      - orbitex-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4242/metrics"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  rabbitmq:
+    image: rabbitmq:3.12-management
+    container_name: orbitex-rabbitmq
+    ports:
+      - "5672:5672"   # AMQP port
+      - "15672:15672" # Management UI
+    environment:
+      - RABBITMQ_DEFAULT_USER=orbitex
+      - RABBITMQ_DEFAULT_PASS=orbitex123
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - orbitex-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  orbitex-network:
+    driver: bridge
+    external: false
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+
+volumes:
+  rabbitmq_data:
+    driver: local

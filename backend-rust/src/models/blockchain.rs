@@ -2,7 +2,19 @@ use serde::{Deserialize, Serialize};
 use sqlx::FromRow;
 use uuid::Uuid;
 use chrono::{DateTime, Utc};
-use crate::models::{BaseModel, Id, Decimal, Timestamp, BlockchainType};
+use crate::models::{BaseModel, Id, Decimal, Timestamp};
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub enum BlockchainType {
+    Bitcoin,
+    Ethereum,
+    BinanceSmartChain,
+    Polygon,
+    Arbitrum,
+    Optimism,
+    Solana,
+    Other(String),
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
 pub struct Blockchain {

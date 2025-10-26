@@ -17,7 +17,7 @@ impl PortfolioOperations {
     pub async fn add_position(&self, portfolio: &mut Portfolio, asset: String, quantity: Decimal, price: Decimal) -> Result<(), Box<dyn std::error::Error>> {
         let current_value = quantity * price;
         
-        let position = if let Some(existing_position) = portfolio.positions.get_mut(&asset) {
+        let _position = if let Some(existing_position) = portfolio.positions.get_mut(&asset) {
             // Update existing position
             let total_quantity = existing_position.quantity + quantity;
             let total_cost = (existing_position.quantity * existing_position.average_price) + (quantity * price);
@@ -67,7 +67,7 @@ impl PortfolioOperations {
 
             let sale_value = quantity * price;
             let cost_basis = quantity * position.average_price;
-            let realized_pnl = sale_value - cost_basis;
+            let _realized_pnl = sale_value - cost_basis;
 
             // Update position
             position.quantity -= quantity;
@@ -224,7 +224,7 @@ impl PortfolioOperations {
         Ok(diversification_score)
     }
 
-    async fn calculate_risk_score(&self, portfolio: &Portfolio) -> Result<f64, Box<dyn std::error::Error>> {
+    async fn calculate_risk_score(&self, _portfolio: &Portfolio) -> Result<f64, Box<dyn std::error::Error>> {
         // TODO: Implement actual risk scoring
         // This would typically involve:
         // 1. Volatility calculation

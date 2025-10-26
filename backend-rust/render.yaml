@@ -1,0 +1,43 @@
+databases:
+  - name: orbitex-postgres
+    databaseName: orbitex_production
+    user: orbitex_user
+    plan: free
+
+  - name: orbitex-redis
+    plan: free
+
+services:
+  - type: web
+    name: orbitex-backend
+    env: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: orbitex-postgres
+          property: connectionString
+      - key: REDIS_URL
+        fromDatabase:
+          name: orbitex-redis
+          property: connectionString
+      - key: RUST_LOG
+        value: info
+      - key: RUST_BACKTRACE
+        value: 1
+      - key: PORT
+        value: 3000
+      - key: RUN_MODE
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: API_KEY_SECRET
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      - key: AUTH_SERVICE_URL
+        value: https://your-auth-service.onrender.com
+    healthCheckPath: /health
+    autoDeploy: true

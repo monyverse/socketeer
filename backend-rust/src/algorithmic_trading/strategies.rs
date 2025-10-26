@@ -83,7 +83,7 @@ impl StrategyImplementation for MovingAverageCrossoverStrategy {
         Ok(signals)
     }
 
-    fn validate_parameters(&self, parameters: &serde_json::Value) -> Result<(), Box<dyn std::error::Error>> {
+    fn validate_parameters(&self, _parameters: &serde_json::Value) -> Result<(), Box<dyn std::error::Error>> {
         // Validate that short_period < long_period
         if self.short_period >= self.long_period {
             return Err("Short period must be less than long period".into());
@@ -185,7 +185,7 @@ impl StrategyImplementation for MeanReversionStrategy {
         Ok(signals)
     }
 
-    fn validate_parameters(&self, parameters: &serde_json::Value) -> Result<(), Box<dyn std::error::Error>> {
+    fn validate_parameters(&self, _parameters: &serde_json::Value) -> Result<(), Box<dyn std::error::Error>> {
         if self.lookback_period == 0 {
             return Err("Lookback period must be greater than 0".into());
         }
@@ -256,7 +256,7 @@ impl StrategyImplementation for MomentumStrategy {
         Ok(signals)
     }
 
-    fn validate_parameters(&self, parameters: &serde_json::Value) -> Result<(), Box<dyn std::error::Error>> {
+    fn validate_parameters(&self, _parameters: &serde_json::Value) -> Result<(), Box<dyn std::error::Error>> {
         if self.momentum_period == 0 {
             return Err("Momentum period must be greater than 0".into());
         }
@@ -336,7 +336,7 @@ impl StrategyImplementation for GridTradingStrategy {
         Ok(signals)
     }
 
-    fn validate_parameters(&self, parameters: &serde_json::Value) -> Result<(), Box<dyn std::error::Error>> {
+    fn validate_parameters(&self, _parameters: &serde_json::Value) -> Result<(), Box<dyn std::error::Error>> {
         if self.grid_levels == 0 {
             return Err("Grid levels must be greater than 0".into());
         }

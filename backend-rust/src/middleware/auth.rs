@@ -295,6 +295,81 @@ pub async fn require_risk_level(
     Ok(next.run(request).await)
 }
 
+// Authentication extractor for Axum handlers
+pub async fn auth_extractor(
+    headers: axum::http::HeaderMap,
+    State(state): State<Arc<crate::api::ApiServer>>,
+) -> Result<UserClaims, (StatusCode, axum::Json<serde_json::Value>)> {
+    // Extract token from Authorization header
+    let auth_header = match headers.get("Authorization") {
+        Some(h) => h.to_str().ok(),
+        None => {
+            return Err((
+                StatusCode::UNAUTHORIZED,
+                axum::Json(serde_json::json!({"error": "Authorization header missing"})),
+            ))
+        }
+    };
+
+    let token = match auth_header {
+        Some(h) => h.strip_prefix("Bearer "),
+        None => {
+            return Err((
+                StatusCode::UNAUTHORIZED,
+                axum::Json(serde_json::json!({"error": "Bearer token missing"})),
+            ))
+        }
+    };
+
+    let token = match token {
+        Some(t) => t,
+        None => {
+            return Err((
+                StatusCode::UNAUTHORIZED,
+                axum::Json(serde_json::json!({"error": "Bearer token missing"})),
+            ))
+        }
+    };
+
+    // Call external auth service to validate token
+    let auth_service_url = state.full_config.auth_service_url.clone();
+    let client = reqwest::Client::new();
+    let res = client
+        .post(format!("{}/api/v1/auth/validate_token", auth_service_url))
+        .json(&serde_json::json!({"token": token}))
+        .send()
+        .await
+        .map_err(|e| {
+            (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                axum::Json(serde_json::json!({"error": format!("Auth service communication error: {}", e)})),
+            )
+        })?;
+
+    let auth_response: TokenValidationResponse = res.json().await.map_err(|e| {
+        (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            axum::Json(serde_json::json!({"error": format!("Failed to parse auth service response: {}", e)})),
+        )
+    })?;
+
+    if auth_response.valid {
+        if let Some(user_claims) = auth_response.claims {
+            Ok(user_claims)
+        } else {
+            Err((
+                StatusCode::UNAUTHORIZED,
+                axum::Json(serde_json::json!({"error": "Invalid token: No user claims returned"})),
+            ))
+        }
+    } else {
+        Err((
+            StatusCode::UNAUTHORIZED,
+            axum::Json(serde_json::json!({"error": auth_response.error.unwrap_or_else(|| "Invalid token".to_string())})),
+        ))
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

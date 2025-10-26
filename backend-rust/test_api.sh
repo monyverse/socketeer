@@ -1,66 +1,65 @@
 #!/bin/bash
 
-# Orbitex Backend API Test Script
-echo "🚀 Testing Orbitex Backend API Endpoints"
-echo "=========================================="
+# Test script for Orbitex Backend API
 
-BASE_URL="http://localhost:3000"
+BASE_URL="https://orbitex-backend-976099405307.us-central1.run.app"
+AUTH_URL="https://orbitex-auth-service-976099405307.us-central1.run.app"
 
-# Test health endpoints
-echo -e "\n📊 Health Checks:"
-echo "-----------------"
-echo "Health Check:"
-curl -s -X GET "$BASE_URL/health" | jq .
+echo "=== Testing Orbitex Backend API ==="
+echo "Base URL: $BASE_URL"
+echo "Auth URL: $AUTH_URL"
+echo
 
-echo -e "\nDatabase Health Check:"
-curl -s -X GET "$BASE_URL/health/db" | jq .
+echo "1. Testing Health Check:"
+curl -s "$BASE_URL/health" | jq .
+echo
 
-# Test market data endpoints
-echo -e "\n📈 Market Data:"
-echo "---------------"
-echo "Markets:"
-curl -s -X GET "$BASE_URL/api/v2/markets" | jq .
+echo "2. Testing Database Health Check:"
+curl -s "$BASE_URL/health/db" | jq .
+echo
 
-echo -e "\nOrderbook (BTC-USD):"
-curl -s -X GET "$BASE_URL/api/v2/markets/BTC-USD/orderbook" | jq .
+echo "3. Testing Public Markets:"
+curl -s "$BASE_URL/api/v2/public/markets" | jq .
+echo
 
-echo -e "\nTicker (BTC-USD):"
-curl -s -X GET "$BASE_URL/api/v2/markets/BTC-USD/ticker" | jq .
+echo "4. Testing Public Currencies:"
+curl -s "$BASE_URL/api/v2/public/currencies" | jq .
+echo
 
-echo -e "\nTrades (BTC-USD):"
-curl -s -X GET "$BASE_URL/api/v2/markets/BTC-USD/trades" | jq .
+echo "5. Testing Auth Service Health:"
+curl -s "$AUTH_URL/health" | jq .
+echo
 
-# Test trading endpoints
-echo -e "\n💱 Trading:"
-echo "-----------"
-echo "Orders:"
-curl -s -X GET "$BASE_URL/api/v2/orders" | jq .
+echo "6. Testing Auth Service Endpoints:"
+curl -s "$AUTH_URL/" | jq .
+echo
 
-echo -e "\nUser Trades:"
-curl -s -X GET "$BASE_URL/api/v2/trades" | jq .
+echo "7. Testing Login:"
+LOGIN_RESPONSE=$(curl -s -X POST "$AUTH_URL/auth/login" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"superadmin@orbitex.com","password":"password"}')
+echo "$LOGIN_RESPONSE" | jq .
+echo
 
-# Test account endpoints
-echo -e "\n💰 Account:"
-echo "------------"
-echo "Accounts:"
-curl -s -X GET "$BASE_URL/api/v2/accounts" | jq .
+echo "8. Extracting token and testing authenticated endpoint:"
+TOKEN=$(echo "$LOGIN_RESPONSE" | jq -r '.access_token')
+echo "Token: $TOKEN"
+echo
 
-echo -e "\nBalance (USD):"
-curl -s -X GET "$BASE_URL/api/v2/accounts/USD/balance" | jq .
+if [ "$TOKEN" != "null" ] && [ "$TOKEN" != "" ]; then
+    echo "9. Testing Account Balances with authentication:"
+    curl -s -H "Authorization: Bearer $TOKEN" "$BASE_URL/api/v2/account/balances" | jq .
+    echo
+    
+    echo "10. Testing Account Deposits with authentication:"
+    curl -s -H "Authorization: Bearer $TOKEN" "$BASE_URL/api/v2/account/deposits" | jq .
+    echo
+    
+    echo "11. Testing Market Orders with authentication:"
+    curl -s -H "Authorization: Bearer $TOKEN" "$BASE_URL/api/v2/market/orders" | jq .
+    echo
+else
+    echo "❌ Failed to get token from login response"
+fi
 
-echo -e "\nDeposits (USD):"
-curl -s -X GET "$BASE_URL/api/v2/accounts/USD/deposits" | jq .
-
-echo -e "\nWithdraws (USD):"
-curl -s -X GET "$BASE_URL/api/v2/accounts/USD/withdraws" | jq .
-
-# Test user endpoints
-echo -e "\n👤 User:"
-echo "--------"
-echo "Profile:"
-curl -s -X GET "$BASE_URL/api/v2/user/profile" | jq .
-
-echo -e "\nAPI Keys:"
-curl -s -X GET "$BASE_URL/api/v2/user/api-keys" | jq .
-
-echo -e "\n✅ API Testing Complete!"
+echo "=== API Test Complete ==="

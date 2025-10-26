@@ -6,10 +6,12 @@ pub mod account;
 pub mod wallet;
 pub mod deposit;
 pub mod withdraw;
+pub mod withdraw_limit;
 pub mod currency;
 pub mod blockchain;
 pub mod notification;
 pub mod api_key;
+pub mod beneficiary;
 
 pub use user::*;
 pub use market::*;
@@ -19,10 +21,12 @@ pub use account::*;
 pub use wallet::*;
 pub use deposit::*;
 pub use withdraw::*;
+pub use withdraw_limit::*;
 pub use currency::*;
 pub use blockchain::*;
 pub use notification::*;
 pub use api_key::*;
+pub use beneficiary::*;
 
 use serde::{Deserialize, Serialize};
 use sqlx::FromRow;
@@ -151,4 +155,35 @@ pub enum BlockchainType {
     Optimism,
     Solana,
     Other(String),
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, sqlx::Type)]
+#[sqlx(type_name = "transfer_direction", rename_all = "lowercase")]
+pub enum TransferDirection {
+    Inbound,
+    Outbound,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, sqlx::Type)]
+#[sqlx(type_name = "transfer_status", rename_all = "lowercase")]
+pub enum TransferStatus {
+    Pending,
+    Processing,
+    Completed,
+    Failed,
+    Cancelled,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct InternalTransfer {
+    pub id: Id,
+    pub currency: String,
+    pub amount: Decimal,
+    pub fee: Decimal,
+    pub sender_id: String,
+    pub receiver_id: String,
+    pub direction: TransferDirection,
+    pub status: TransferStatus,
+    pub created_at: Timestamp,
+    pub updated_at: Timestamp,
 }

@@ -128,7 +128,7 @@ impl AlgorithmicRiskManager {
     }
 
     /// Check volatility limits
-    async fn check_volatility_limits(&self, signal: &TradingSignal) -> Result<bool, Box<dyn std::error::Error>> {
+    async fn check_volatility_limits(&self, _signal: &TradingSignal) -> Result<bool, Box<dyn std::error::Error>> {
         // TODO: Implement volatility-based position sizing
         // This would typically involve:
         // 1. Calculating historical volatility
@@ -338,7 +338,7 @@ pub struct PortfolioRiskCalculator;
 
 impl PortfolioRiskCalculator {
     /// Calculate portfolio Value at Risk (VaR)
-    pub fn calculate_var(positions: &HashMap<String, Decimal>, prices: &HashMap<String, Decimal>, confidence_level: f64) -> Decimal {
+    pub fn calculate_var(_positions: &HashMap<String, Decimal>, _prices: &HashMap<String, Decimal>, _confidence_level: f64) -> Decimal {
         // TODO: Implement actual VaR calculation
         // This would typically involve:
         // 1. Historical simulation
@@ -349,7 +349,7 @@ impl PortfolioRiskCalculator {
     }
 
     /// Calculate portfolio Expected Shortfall (CVaR)
-    pub fn calculate_cvar(positions: &HashMap<String, Decimal>, prices: &HashMap<String, Decimal>, confidence_level: f64) -> Decimal {
+    pub fn calculate_cvar(_positions: &HashMap<String, Decimal>, _prices: &HashMap<String, Decimal>, _confidence_level: f64) -> Decimal {
         // TODO: Implement actual CVaR calculation
         Decimal::new(-7500, 0) // Placeholder: -$7,500 CVaR
     }

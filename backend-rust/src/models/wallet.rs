@@ -1,8 +1,6 @@
 use serde::{Deserialize, Serialize};
 use sqlx::FromRow;
-use uuid::Uuid;
-use chrono::{DateTime, Utc};
-use crate::models::{BaseModel, Id, Decimal, Timestamp, WalletState};
+use crate::models::{Id, Decimal, Timestamp, WalletState};
 
 #[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
 pub struct Wallet {

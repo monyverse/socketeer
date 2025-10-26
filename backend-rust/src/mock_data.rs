@@ -3,6 +3,7 @@ use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 use chrono::{DateTime, Utc};
 use rust_decimal::Decimal;
+use serde::{Deserialize, Serialize};
 
 #[derive(Clone)]
 pub struct MockDataService {
@@ -83,7 +84,72 @@ pub struct ApiKeyData {
     pub last_used: Option<DateTime<Utc>>,
 }
 
+// Demo data structures for loading from JSON
+#[derive(Deserialize, Clone)]
+pub struct DemoMarket {
+    pub id: String,
+    pub name: String,
+    pub base_unit: String,
+    pub quote_unit: String,
+    pub base_currency: String,
+    pub quote_currency: String,
+    pub min_amount: String,
+    pub min_price: String,
+    pub max_price: String,
+    pub state: String,
+}
+
+#[derive(Deserialize, Clone)]
+pub struct DemoAccount {
+    pub currency: String,
+    pub balance: String,
+    pub locked: String,
+    pub available: String,
+}
+
+#[derive(Deserialize, Clone)]
+pub struct DemoOrder {
+    pub id: String,
+    pub market: String,
+    pub side: String,
+    pub ord_type: String,
+    pub origin_volume: String,
+    pub price: String,
+    pub executed_volume: String,
+    pub remaining_volume: String,
+    pub state: String,
+    pub created_at: String,
+    pub updated_at: String,
+}
+
+#[derive(Deserialize, Clone)]
+pub struct DemoTrade {
+    pub id: String,
+    pub market: String,
+    pub side: String,
+    pub amount: String,
+    pub price: String,
+    pub fee: String,
+    pub fee_currency: String,
+    pub created_at: String,
+}
+
+#[derive(Deserialize)]
+pub struct DemoData {
+    pub markets: Vec<DemoMarket>,
+    pub accounts: Vec<DemoAccount>,
+    pub orders: Vec<DemoOrder>,
+    pub trades: Vec<DemoTrade>,
+}
+
 impl MockDataService {
+    fn load_demo_data() -> Result<DemoData, Box<dyn std::error::Error>> {
+        let demo_data_path = "demo_data.json";
+        let content = std::fs::read_to_string(demo_data_path)?;
+        let demo_data: DemoData = serde_json::from_str(&content)?;
+        Ok(demo_data)
+    }
+
     pub fn new() -> Self {
         let mut markets = HashMap::new();
         let mut orders = HashMap::new();
@@ -91,128 +157,200 @@ impl MockDataService {
         let mut trades = Vec::new();
         let mut users = HashMap::new();
         let mut api_keys = HashMap::new();
+        
+        // Try to load comprehensive demo data
+        if let Ok(demo_data) = Self::load_demo_data() {
+            println!("📊 Loading comprehensive demo data...");
+            
+            // Load markets
+            for market in demo_data.markets {
+                markets.insert(market.id.clone(), MarketData {
+                    symbol: market.id.clone(),
+                    name: market.name,
+                    base_currency: market.base_currency,
+                    quote_currency: market.quote_currency,
+                    min_order_size: market.min_amount,
+                    max_order_size: "1000000.00".to_string(),
+                    price_increment: "0.01".to_string(),
+                    size_increment: "0.00000001".to_string(),
+                    status: market.state,
+                });
+            }
+            
+            // Load accounts
+            for account in demo_data.accounts {
+                accounts.insert(account.currency.clone(), AccountData {
+                    currency: account.currency,
+                    balance: account.balance,
+                    locked: account.locked,
+                    available: account.available,
+                });
+            }
+            
+            // Load orders
+            for order in demo_data.orders {
+                orders.insert(order.id.clone(), OrderData {
+                    id: order.id,
+                    user_id: "admin@orbisigner.io".to_string(),
+                    market: order.market,
+                    side: order.side,
+                    order_type: order.ord_type,
+                    size: order.origin_volume,
+                    price: order.price,
+                    filled_size: order.executed_volume,
+                    remaining_size: order.remaining_volume,
+                    status: order.state,
+                    created_at: chrono::DateTime::parse_from_rfc3339(&order.created_at)
+                        .unwrap_or_default()
+                        .with_timezone(&chrono::Utc),
+                    updated_at: chrono::DateTime::parse_from_rfc3339(&order.updated_at)
+                        .unwrap_or_default()
+                        .with_timezone(&chrono::Utc),
+                });
+            }
+            
+            // Load trades
+            for trade in demo_data.trades {
+                trades.push(TradeData {
+                    id: trade.id,
+                    market: trade.market,
+                    side: trade.side,
+                    size: trade.amount,
+                    price: trade.price,
+                    fee: trade.fee,
+                    fee_currency: trade.fee_currency,
+                    created_at: chrono::DateTime::parse_from_rfc3339(&trade.created_at)
+                        .unwrap_or_default()
+                        .with_timezone(&chrono::Utc),
+                });
+            }
+            
+            println!("✅ Loaded {} markets, {} accounts, {} orders, {} trades", 
+                markets.len(), accounts.len(), orders.len(), trades.len());
+        } else {
+            println!("⚠️ Could not load demo data, using default data");
+            
+            // Initialize sample markets
+            markets.insert("BTC-USD".to_string(), MarketData {
+                symbol: "BTC-USD".to_string(),
+                name: "Bitcoin / US Dollar".to_string(),
+                base_currency: "BTC".to_string(),
+                quote_currency: "USD".to_string(),
+                min_order_size: "0.001".to_string(),
+                max_order_size: "1000".to_string(),
+                price_increment: "0.01".to_string(),
+                size_increment: "0.001".to_string(),
+                status: "online".to_string(),
+            });
 
-        // Initialize sample markets
-        markets.insert("BTC-USD".to_string(), MarketData {
-            symbol: "BTC-USD".to_string(),
-            name: "Bitcoin / US Dollar".to_string(),
-            base_currency: "BTC".to_string(),
-            quote_currency: "USD".to_string(),
-            min_order_size: "0.001".to_string(),
-            max_order_size: "1000".to_string(),
-            price_increment: "0.01".to_string(),
-            size_increment: "0.001".to_string(),
-            status: "online".to_string(),
-        });
+            markets.insert("ETH-USD".to_string(), MarketData {
+                symbol: "ETH-USD".to_string(),
+                name: "Ethereum / US Dollar".to_string(),
+                base_currency: "ETH".to_string(),
+                quote_currency: "USD".to_string(),
+                min_order_size: "0.01".to_string(),
+                max_order_size: "10000".to_string(),
+                price_increment: "0.01".to_string(),
+                size_increment: "0.01".to_string(),
+                status: "online".to_string(),
+            });
 
-        markets.insert("ETH-USD".to_string(), MarketData {
-            symbol: "ETH-USD".to_string(),
-            name: "Ethereum / US Dollar".to_string(),
-            base_currency: "ETH".to_string(),
-            quote_currency: "USD".to_string(),
-            min_order_size: "0.01".to_string(),
-            max_order_size: "10000".to_string(),
-            price_increment: "0.01".to_string(),
-            size_increment: "0.01".to_string(),
-            status: "online".to_string(),
-        });
+            markets.insert("SOL-USD".to_string(), MarketData {
+                symbol: "SOL-USD".to_string(),
+                name: "Solana / US Dollar".to_string(),
+                base_currency: "SOL".to_string(),
+                quote_currency: "USD".to_string(),
+                min_order_size: "0.1".to_string(),
+                max_order_size: "50000".to_string(),
+                price_increment: "0.01".to_string(),
+                size_increment: "0.1".to_string(),
+                status: "online".to_string(),
+            });
 
-        markets.insert("SOL-USD".to_string(), MarketData {
-            symbol: "SOL-USD".to_string(),
-            name: "Solana / US Dollar".to_string(),
-            base_currency: "SOL".to_string(),
-            quote_currency: "USD".to_string(),
-            min_order_size: "0.1".to_string(),
-            max_order_size: "50000".to_string(),
-            price_increment: "0.01".to_string(),
-            size_increment: "0.1".to_string(),
-            status: "online".to_string(),
-        });
+            // Initialize sample orders
+            orders.insert("ord_001".to_string(), OrderData {
+                id: "ord_001".to_string(),
+                user_id: "user_123".to_string(),
+                market: "BTC-USD".to_string(),
+                side: "buy".to_string(),
+                order_type: "limit".to_string(),
+                size: "0.5".to_string(),
+                price: "45000.00".to_string(),
+                filled_size: "0.3".to_string(),
+                remaining_size: "0.2".to_string(),
+                status: "partial".to_string(),
+                created_at: Utc::now() - chrono::Duration::hours(2),
+                updated_at: Utc::now() - chrono::Duration::minutes(30),
+            });
 
-        // Initialize sample orders
-        orders.insert("ord_001".to_string(), OrderData {
-            id: "ord_001".to_string(),
-            user_id: "user_123".to_string(),
-            market: "BTC-USD".to_string(),
-            side: "buy".to_string(),
-            order_type: "limit".to_string(),
-            size: "0.5".to_string(),
-            price: "45000.00".to_string(),
-            filled_size: "0.3".to_string(),
-            remaining_size: "0.2".to_string(),
-            status: "partial".to_string(),
-            created_at: Utc::now() - chrono::Duration::hours(2),
-            updated_at: Utc::now() - chrono::Duration::minutes(30),
-        });
+            orders.insert("ord_002".to_string(), OrderData {
+                id: "ord_002".to_string(),
+                user_id: "user_123".to_string(),
+                market: "ETH-USD".to_string(),
+                side: "sell".to_string(),
+                order_type: "market".to_string(),
+                size: "2.0".to_string(),
+                price: "0.00".to_string(),
+                filled_size: "2.0".to_string(),
+                remaining_size: "0.0".to_string(),
+                status: "filled".to_string(),
+                created_at: Utc::now() - chrono::Duration::hours(1),
+                updated_at: Utc::now() - chrono::Duration::minutes(15),
+            });
 
-        orders.insert("ord_002".to_string(), OrderData {
-            id: "ord_002".to_string(),
-            user_id: "user_123".to_string(),
-            market: "ETH-USD".to_string(),
-            side: "sell".to_string(),
-            order_type: "market".to_string(),
-            size: "2.0".to_string(),
-            price: "0.00".to_string(),
-            filled_size: "2.0".to_string(),
-            remaining_size: "0.0".to_string(),
-            status: "filled".to_string(),
-            created_at: Utc::now() - chrono::Duration::hours(1),
-            updated_at: Utc::now() - chrono::Duration::minutes(15),
-        });
+            // Initialize sample accounts
+            accounts.insert("USD".to_string(), AccountData {
+                currency: "USD".to_string(),
+                balance: "25000.00".to_string(),
+                locked: "9000.00".to_string(),
+                available: "16000.00".to_string(),
+            });
 
-        // Initialize sample accounts
-        accounts.insert("USD".to_string(), AccountData {
-            currency: "USD".to_string(),
-            balance: "25000.00".to_string(),
-            locked: "9000.00".to_string(),
-            available: "16000.00".to_string(),
-        });
+            accounts.insert("BTC".to_string(), AccountData {
+                currency: "BTC".to_string(),
+                balance: "1.25".to_string(),
+                locked: "0.2".to_string(),
+                available: "1.05".to_string(),
+            });
 
-        accounts.insert("BTC".to_string(), AccountData {
-            currency: "BTC".to_string(),
-            balance: "1.25".to_string(),
-            locked: "0.2".to_string(),
-            available: "1.05".to_string(),
-        });
+            accounts.insert("ETH".to_string(), AccountData {
+                currency: "ETH".to_string(),
+                balance: "15.5".to_string(),
+                locked: "0.0".to_string(),
+                available: "15.5".to_string(),
+            });
 
-        accounts.insert("ETH".to_string(), AccountData {
-            currency: "ETH".to_string(),
-            balance: "15.5".to_string(),
-            locked: "0.0".to_string(),
-            available: "15.5".to_string(),
-        });
+            // Initialize sample trades
+            trades.push(TradeData {
+                id: "trd_001".to_string(),
+                market: "BTC-USD".to_string(),
+                side: "buy".to_string(),
+                size: "0.3".to_string(),
+                price: "45000.00".to_string(),
+                fee: "13.50".to_string(),
+                fee_currency: "USD".to_string(),
+                created_at: Utc::now() - chrono::Duration::minutes(30),
+            });
 
-        // Initialize sample trades
-        trades.push(TradeData {
-            id: "trd_001".to_string(),
-            market: "BTC-USD".to_string(),
-            side: "buy".to_string(),
-            size: "0.3".to_string(),
-            price: "45000.00".to_string(),
-            fee: "13.50".to_string(),
-            fee_currency: "USD".to_string(),
-            created_at: Utc::now() - chrono::Duration::minutes(30),
-        });
+            trades.push(TradeData {
+                id: "trd_002".to_string(),
+                market: "ETH-USD".to_string(),
+                side: "sell".to_string(),
+                size: "2.0".to_string(),
+                price: "3200.00".to_string(),
+                fee: "6.40".to_string(),
+                fee_currency: "USD".to_string(),
+                created_at: Utc::now() - chrono::Duration::minutes(15),
+            });
 
-        trades.push(TradeData {
-            id: "trd_002".to_string(),
-            market: "ETH-USD".to_string(),
-            side: "sell".to_string(),
-            size: "2.0".to_string(),
-            price: "3200.00".to_string(),
-            fee: "6.40".to_string(),
-            fee_currency: "USD".to_string(),
-            created_at: Utc::now() - chrono::Duration::minutes(15),
-        });
-
-        // Initialize sample users
-        users.insert("user_123".to_string(), UserData {
-            id: "user_123".to_string(),
-            email: "trader@example.com".to_string(),
-            username: "crypto_trader".to_string(),
-            risk_level: "moderate".to_string(),
-            permissions: vec!["trade".to_string(), "withdraw".to_string(), "api_access".to_string()],
-            created_at: Utc::now() - chrono::Duration::days(30),
+            // Initialize sample users
+            users.insert("user_123".to_string(), UserData {
+                id: "user_123".to_string(),
+                email: "trader@example.com".to_string(),
+                username: "crypto_trader".to_string(),
+                risk_level: "moderate".to_string(),
+                permissions: vec!["trade".to_string(), "withdraw".to_string(), "api_access".to_string()],
+                created_at: Utc::now() - chrono::Duration::days(30),
         });
 
         // Initialize sample API keys
@@ -497,5 +635,61 @@ impl MockDataService {
         } else {
             None
         }
+    }
+
+    pub fn get_currencies(&self) -> Vec<serde_json::Value> {
+        vec![
+            json!({
+                "id": "BTC",
+                "name": "Bitcoin",
+                "symbol": "BTC",
+                "type": "coin",
+                "deposit_enabled": true,
+                "withdrawal_enabled": true,
+                "deposit_fee": "0.0",
+                "withdrawal_fee": "0.0005",
+                "min_withdrawal_amount": "0.001",
+                "withdrawal_limit_24h": "10.0",
+                "withdrawal_limit_72h": "50.0",
+                "base_factor": 8,
+                "precision": 8,
+                "position": 1,
+                "icon_url": "https://example.com/btc.png"
+            }),
+            json!({
+                "id": "ETH",
+                "name": "Ethereum",
+                "symbol": "ETH",
+                "type": "coin",
+                "deposit_enabled": true,
+                "withdrawal_enabled": true,
+                "deposit_fee": "0.0",
+                "withdrawal_fee": "0.01",
+                "min_withdrawal_amount": "0.01",
+                "withdrawal_limit_24h": "100.0",
+                "withdrawal_limit_72h": "500.0",
+                "base_factor": 18,
+                "precision": 8,
+                "position": 2,
+                "icon_url": "https://example.com/eth.png"
+            }),
+            json!({
+                "id": "USD",
+                "name": "US Dollar",
+                "symbol": "USD",
+                "type": "fiat",
+                "deposit_enabled": true,
+                "withdrawal_enabled": true,
+                "deposit_fee": "0.0",
+                "withdrawal_fee": "0.0",
+                "min_withdrawal_amount": "10.0",
+                "withdrawal_limit_24h": "10000.0",
+                "withdrawal_limit_72h": "50000.0",
+                "base_factor": 2,
+                "precision": 2,
+                "position": 3,
+                "icon_url": "https://example.com/usd.png"
+            })
+        ]
     }
 }

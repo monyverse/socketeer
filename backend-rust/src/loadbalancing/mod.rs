@@ -231,7 +231,7 @@ pub mod router {
             routes.keys().next().cloned().ok_or_else(|| "No routes available".into())
         }
 
-        async fn send_to_matching_engine(&self, route_id: &str, order: crate::models::Order) -> Result<OrderResult, Box<dyn std::error::Error>> {
+        async fn send_to_matching_engine(&self, _route_id: &str, order: crate::models::Order) -> Result<OrderResult, Box<dyn std::error::Error>> {
             Ok(OrderResult {
                 order_id: order.base.id,
                 success: true,

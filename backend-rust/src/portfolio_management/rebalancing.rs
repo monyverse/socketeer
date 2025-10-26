@@ -163,7 +163,7 @@ impl RebalancingEngine {
         };
         
         let order_response = self.trading_engine.create_order(order.user_id, create_request).await?;
-        let order_id = order_response.id;
+        let _order_id = order_response.id;
         
         // Order was created successfully
         // Update portfolio position

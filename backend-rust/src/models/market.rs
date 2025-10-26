@@ -1,8 +1,6 @@
 use serde::{Deserialize, Serialize};
 use sqlx::FromRow;
-use uuid::Uuid;
-use chrono::{DateTime, Utc};
-use crate::models::{BaseModel, Id, Decimal, Timestamp};
+use crate::models::{Id, Decimal, Timestamp};
 
 #[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
 pub struct Market {

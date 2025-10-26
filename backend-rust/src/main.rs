@@ -5,6 +5,8 @@ mod config;
 mod database;
 mod models;
 mod api;
+mod api_v2;
+mod admin_api_v2;
 mod services;
 mod trading;
 mod blockchain;
@@ -24,7 +26,7 @@ mod risk_management;
 mod compliance;
 
 // Phase 3F: Production Deployment Modules
-mod testing;
+// mod testing;
 mod deployment;
 mod algorithmic_trading;
 mod portfolio_management;
@@ -83,16 +85,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
 
     // Initialize services
-    let services = match Services::new(database, config.clone(), metrics.clone()).await {
-        Ok(svc) => {
-            info!("✅ Services initialized successfully");
-            Arc::new(svc)
-        }
-        Err(e) => {
-            error!("❌ Failed to initialize services: {}", e);
-            return Err(e.into());
-        }
-    };
+    let services = Services::new(database);
+    let services = Arc::new(services);
 
     // Initialize API server
     let api_server = match ApiServer::new(

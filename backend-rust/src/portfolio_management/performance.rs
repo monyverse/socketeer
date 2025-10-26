@@ -229,13 +229,13 @@ impl PerformanceTracker {
     }
 
     /// Calculate tracking error
-    async fn calculate_tracking_error(&self, portfolio: &PortfolioPerformance, benchmark: &PortfolioPerformance) -> Result<f64, Box<dyn std::error::Error>> {
+    async fn calculate_tracking_error(&self, _portfolio: &PortfolioPerformance, _benchmark: &PortfolioPerformance) -> Result<f64, Box<dyn std::error::Error>> {
         // TODO: Implement tracking error calculation
         Ok(0.0)
     }
 
     /// Calculate information ratio
-    async fn calculate_information_ratio(&self, portfolio: &PortfolioPerformance, benchmark: &PortfolioPerformance) -> Result<f64, Box<dyn std::error::Error>> {
+    async fn calculate_information_ratio(&self, _portfolio: &PortfolioPerformance, _benchmark: &PortfolioPerformance) -> Result<f64, Box<dyn std::error::Error>> {
         // TODO: Implement information ratio calculation
         Ok(0.0)
     }

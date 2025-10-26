@@ -3,9 +3,9 @@ version: '3.8'
 services:
   # PostgreSQL Database
   postgres:
-    image: postgres:15-alpine
+    image: postgres:16-alpine
     environment:
-      POSTGRES_DB: orbitex
+      POSTGRES_DB: orbitex_development
       POSTGRES_USER: orbitex
       POSTGRES_PASSWORD: password
     volumes:
@@ -37,8 +37,8 @@ services:
   rabbitmq:
     image: rabbitmq:3-management-alpine
     environment:
-      RABBITMQ_DEFAULT_USER: guest
-      RABBITMQ_DEFAULT_PASS: guest
+      RABBITMQ_DEFAULT_USER: orbitex
+      RABBITMQ_DEFAULT_PASS: orbitex123
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
     ports:

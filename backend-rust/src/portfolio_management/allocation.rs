@@ -89,7 +89,7 @@ impl AllocationManager {
     }
 
     /// Risk parity allocation
-    async fn risk_parity_allocation(&self, assets: &[Asset], constraints: &AllocationConstraints) -> Result<HashMap<String, f64>, Box<dyn std::error::Error>> {
+    async fn risk_parity_allocation(&self, assets: &[Asset], _constraints: &AllocationConstraints) -> Result<HashMap<String, f64>, Box<dyn std::error::Error>> {
         // TODO: Implement risk parity optimization
         // This would typically involve:
         // 1. Calculating asset volatilities
@@ -108,7 +108,7 @@ impl AllocationManager {
     }
 
     /// Mean-variance optimization allocation
-    async fn mean_variance_allocation(&self, assets: &[Asset], constraints: &AllocationConstraints) -> Result<HashMap<String, f64>, Box<dyn std::error::Error>> {
+    async fn mean_variance_allocation(&self, assets: &[Asset], _constraints: &AllocationConstraints) -> Result<HashMap<String, f64>, Box<dyn std::error::Error>> {
         // TODO: Implement mean-variance optimization
         // This would typically involve:
         // 1. Estimating expected returns
@@ -127,7 +127,7 @@ impl AllocationManager {
     }
 
     /// Black-Litterman allocation
-    async fn black_litterman_allocation(&self, assets: &[Asset], constraints: &AllocationConstraints) -> Result<HashMap<String, f64>, Box<dyn std::error::Error>> {
+    async fn black_litterman_allocation(&self, assets: &[Asset], _constraints: &AllocationConstraints) -> Result<HashMap<String, f64>, Box<dyn std::error::Error>> {
         // TODO: Implement Black-Litterman model
         // This would typically involve:
         // 1. Market equilibrium returns
@@ -147,7 +147,7 @@ impl AllocationManager {
     }
 
     /// Custom allocation based on parameters
-    async fn custom_allocation(&self, assets: &[Asset], parameters: &serde_json::Value) -> Result<HashMap<String, f64>, Box<dyn std::error::Error>> {
+    async fn custom_allocation(&self, assets: &[Asset], _parameters: &serde_json::Value) -> Result<HashMap<String, f64>, Box<dyn std::error::Error>> {
         // TODO: Implement custom allocation logic based on parameters
         let mut allocation = HashMap::new();
         let weight = 100.0 / assets.len() as f64;
@@ -188,7 +188,7 @@ impl AllocationManager {
         // Check sector constraints
         for (sector, max_sector_weight) in &constraints.sector_limits {
             let sector_weight: f64 = allocation.iter()
-                .filter(|(asset, _)| {
+                .filter(|(_asset, _)| {
                     // TODO: Get asset sector information
                     true // Placeholder
                 })

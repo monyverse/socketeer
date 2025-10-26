@@ -203,7 +203,7 @@ impl PortfolioManagementSystem {
         Ok(diversification_score)
     }
 
-    async fn calculate_risk_metrics(&self, portfolio: &Portfolio) -> Result<RiskMetrics, Box<dyn std::error::Error>> {
+    async fn calculate_risk_metrics(&self, _portfolio: &Portfolio) -> Result<RiskMetrics, Box<dyn std::error::Error>> {
         // TODO: Implement actual risk calculation
         Ok(RiskMetrics {
             var_95: Decimal::new(-5000, 0),
